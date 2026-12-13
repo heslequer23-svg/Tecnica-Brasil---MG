@@ -17,6 +17,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { QualityMatrixSection } from "@/components/QualityMatrixSection";
+import { SAFETY_PILLARS } from "@/data/qualityMatrix";
 
 const SECTORS = [
   {
@@ -242,7 +244,45 @@ export default function SetoresPage() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border border-white/15 bg-navy-deep/90 p-6 sm:flex-row sm:items-center">
+        {/* Non-Negotiable Safety Pillars */}
+        <div className="mt-14 border-t border-white/15 pt-14">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-tech uppercase">
+                Segurança Inegociável · SSMA
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-white uppercase sm:text-3xl">
+                A integridade da equipe acima de qualquer prazo
+              </h2>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-slate-300 sm:text-sm">
+              Gestão de segurança ativa em oficina, campo e paradas gerais industriais — com foco
+              absoluto em zero acidentes.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SAFETY_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="border border-white/15 bg-navy-deep/85 p-5"
+              >
+                <div className="h-[2px] w-8 bg-cyan-tech" aria-hidden="true" />
+                <h3 className="mt-3.5 font-tech text-xs font-semibold text-white uppercase">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">{pillar.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Full RQPS/EPS, ABENDI/FBTS/ABRACO & Rede RBC Metrology Tables */}
+        <div className="mt-14">
+          <QualityMatrixSection variant="dark" />
+        </div>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border border-white/15 bg-navy-deep/90 p-6 sm:flex-row sm:items-center">
           <div>
             <div className="font-tech text-xs font-semibold text-cyan-tech uppercase">
               Histórico de Obras

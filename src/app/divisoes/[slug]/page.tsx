@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import { DIVISIONS, getDivisionBySlug } from "@/data/divisions";
+import { QualityMatrixSection } from "@/components/QualityMatrixSection";
 import { assetPath } from "@/lib/assets";
 
 export function generateStaticParams() {
@@ -258,6 +259,9 @@ export default async function DivisionDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Quality, RQPS/EPS, Inspectors & RBC Metrology Matrix for Industrial Division */}
+      {division.slug === "industrial" && <QualityMatrixSection variant="light" />}
 
       {/* Sibling Divisions Navigation */}
       <section className="bg-surface-tech/80 py-14">

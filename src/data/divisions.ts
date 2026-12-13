@@ -31,9 +31,9 @@ export const DIVISIONS: DivisionData[] = [
     name: "Técnica Brasil - MG Industrial",
     shortName: "Industrial",
     tagline:
-      "Caldeiraria pesada, spools industriais, cálculo estrutural FEA e estruturas metálicas e em PRFV",
+      "Caldeiraria pesada, PRFV e PEAD, fabricação de spools, cálculo estrutural FEA e retrofit industrial",
     summary:
-      "Unidade voltada à fabricação industrial pesada e engenharia estrutural sob encomenda, operando pipe shops de alta capacidade para spools em aço carbono, aço liga e aço inox, vasos, tanques, dutos e estruturas metálicas ou em compósitos (PRFV), com qualificação integral de soldagem, brasagem e fusão plástica sob ASME Seção IX (ed. 2025).",
+      "Unidade voltada à fabricação industrial pesada, compósitos em PRFV e engenharia estrutural sob encomenda — do projeto à operação. Operamos pipe shops de alta capacidade para spools em aço carbono, aço liga, inox e PEAD, além de vasos, tanques, filtros, lavadores, trocadores e estruturas metálicas ou em PRFV sob ASME Seção IX (ed. 2025).",
     heroImage: "/media/obras/obra-01-torre-processo.jpg",
     heroImageAlt: "Torre de processo e estruturas industriais em planta pesada",
     officialLogo: "/media/logo-engenharia-industrial.jpg",
@@ -75,34 +75,34 @@ export const DIVISIONS: DivisionData[] = [
     ],
     services: [
       {
-        title: "Fabricação de Spools em Pipe Shop",
+        title: "Fabricação de Spools em Aço Carbono, Liga, Inox e PEAD",
         detail:
-          "Produção seriada e sob desenho de spools de 2\" a 38\" em aço carbono, aço liga e aço inox sob Classes de Inspeção 01, 02 e 04, em aderência aos códigos ASME B31 e ASME Seção IX.",
+          "Produção seriada e sob desenho em pipe shop (2\" a 38\") com acervo de 9 faixas RQPS/EPS (P11, P5, P9, Inox 304L/317L/347, A106 Gr. B, A333 Gr. 6 e Super Austenítico) e fusão de PEAD sob ASME B31 e ASME Seção IX.",
       },
       {
-        title: "Caldeiraria Pesada e Vasos de Pressão",
+        title: "Caldeiraria Pesada e Equipamentos de Processo",
         detail:
-          "Fabricação e recuperação de tanques, silos, chutes de transferência, lavadores, dutos de grande diâmetro e equipamentos pressurizados sob ASME Seção VIII e NR-13.",
+          "Fabricação e recuperação de tanques, filtros, lavadores de gases, trocadores, vasos de pressão, silos, chutes e dutos de grande diâmetro conforme ASME Seção VIII e NR-13.",
       },
       {
-        title: "Estruturas Metálicas e em PRFV (Compósitos)",
+        title: "Soluções Completas em PRFV (Compósitos)",
         detail:
-          "Detalhamento, fabricação e montagem de piperacks, plataformas de acesso, mezaninos, passarelas e estruturas metálicas ou em PRFV (Polímero Reforçado com Fibra de Vidro) para ambientes quimicamente agressivos.",
+          "Desenvolvimento, fabricação sob medida, laminação estrutural, reparos e montagem in loco de equipamentos, tubulações, conexões e plataformas em PRFV com alta resistência química e mecânica para plantas químicas e de fertilizantes.",
       },
       {
-        title: "Engenharia Estrutural e Cálculo por Elementos Finitos (FEA)",
+        title: "Planejamento, Engenharia Estrutural (FEA) e Engenharia Reversa",
         detail:
-          "Elaboração de memórias de cálculo estrutural (ELU e ELS), simulação estática e dinâmica/modal em CAD 3D (Frame Analysis), verificação de vento (ABNT NBR 6123:2023) e quadro de reações nas bases.",
+          "Gerenciamento do ciclo de vida do projeto, memórias de cálculo estrutural (ELU/ELS), análise estática/modal em elementos finitos (CAD 3D), ações de vento (ABNT NBR 6123:2023), quadro de reações nas bases e nacionalização de equipamentos.",
       },
       {
-        title: "Qualificação de Soldagem, Brasagem e Fusão Plástica",
+        title: "Retrofit Industrial e Adequação Normativa",
         detail:
-          "Qualificação de procedimentos (EPS/RQPS) e profissionais conforme ASME Seção IX (BPVC ed. 2025, obrigatória desde janeiro de 2026), cobrindo juntas metálicas e termoplásticas industriais.",
+          "Modernização estrutural e de processo de ativos existentes, adequação integral às normas atuais (ASME, AWS, ABNT e NRs) e extensão de vida útil operacional.",
       },
       {
-        title: "Controle de Qualidade, END e Data Book",
+        title: "Controle de Qualidade, END, Metrologia RBC e Data Book",
         detail:
-          "Rastreabilidade de corridas de material, ensaios não destrutivos (LP, PM, Ultrassom), emissão de ART (CONFEA nº 1.137/2023) e entrega de Data Book completo.",
+          "Inspetores qualificados ABENDI/FBTS/ABRACO, instrumentos calibrados na Rede RBC, ensaios não destrutivos (LP, PM, Ultrassom, Estanqueidade e Radiografia), emissão de ART (CONFEA nº 1.137/2023) e Data Book completo.",
       },
     ],
     deliverables: [
@@ -134,9 +134,9 @@ export const DIVISIONS: DivisionData[] = [
     standards: ["NR-12", "NR-13", "NR-18", "NR-33", "NR-35", "ISO 9001"],
     services: [
       {
-        title: "Paradas Programadas de Planta",
+        title: "Paradas Gerais Industriais (Caldeiraria e PRFV)",
         detail:
-          "Planejamento de histograma, mobilização ágil e execução integrada de manutenção mecânica, caldeiraria e tubulação dentro de janelas críticas.",
+          "Planejamento de histograma, mobilização ágil e execução integrada de manutenção mecânica, caldeiraria, laminação e reparos em PRFV e tubulações dentro de janelas críticas com meta de zero acidentes.",
       },
       {
         title: "Manutenção Preventiva e Preditiva",
@@ -188,9 +188,9 @@ export const DIVISIONS: DivisionData[] = [
           "Fabricação de eixos, flanges especiais, buchas, mancais, engrenagens e conjuntos mecânicos com tolerâncias centesimais.",
       },
       {
-        title: "Recuperação Dimensional e Revestimentos",
+        title: "Engenharia Reversa e Nacionalização de Peças",
         detail:
-          "Recuperação por soldagem especial, usinagem de restabelecimento geométrico e revestimentos anti-desgaste para ambientes severos.",
+          "Levantamento dimensional de precisão, redimensionamento técnico, fabricação e recuperação por soldagem especial ou revestimentos anti-desgaste para nacionalização de componentes críticos.",
       },
       {
         title: "Montagem e Alinhamento de Equipamentos",
@@ -198,9 +198,9 @@ export const DIVISIONS: DivisionData[] = [
           "Instalação de bombas, redutores, transportadores, britadores e conjuntos rotativos com alinhamento preciso e comissionamento.",
       },
       {
-        title: "Metrologia e Controle Dimensional",
+        title: "Metrologia Rastreada (Rede RBC) e Controle Dimensional",
         detail:
-          "Verificação metrológica certificada em todas as etapas de usinagem e montagem, assegurando intercambiabilidade perfeita em campo.",
+          "Verificação metrológica com instrumentos calibrados em laboratórios credenciados pela Rede RBC em todas as etapas de usinagem e montagem, assegurando intercambiabilidade perfeita em campo.",
       },
     ],
     deliverables: [

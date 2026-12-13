@@ -11,10 +11,10 @@ const SPECIALTIES = [
     fullLabel: "MOD-01 // USINAGEM",
     cnae: "CNAE 25.39-0-01 · 25.39-0-02",
     description:
-      "Fabricação e recuperação de componentes mecânicos complexos com controle dimensional rigoroso, tornearia pesada, fresamento e revestimento metálico.",
+      "Fabricação, engenharia reversa (nacionalização de equipamentos) e recuperação de componentes mecânicos com controle metrológico rastreado na Rede RBC.",
     specs: [
-      { label: "Tolerância", value: "±0,01 mm sob controle metrológico" },
-      { label: "Processos", value: "Tornearia, fresamento, mandrilhamento e revestimento" },
+      { label: "Tolerância & Metrologia", value: "±0,01 mm com instrumentos calibrados na Rede RBC" },
+      { label: "Processos", value: "Tornearia, fresamento, mandrilhamento e engenharia reversa" },
       { label: "Entrega", value: "Relatório dimensional certificado por peça" },
     ],
     icon: Crosshair,
@@ -25,19 +25,19 @@ const SPECIALTIES = [
     fullLabel: "MOD-02 // CALDEIRARIA",
     cnae: "CNAE 25.13-6-00 · 33.11-2-00 · 22.29-3-02",
     description:
-      "Estruturas metálicas e em PRFV, spools industriais, vasos, dutos, tanques e engenharia estrutural (FEA) com soldagem qualificada sob códigos ASME.",
+      "Estruturas metálicas e em PRFV, spools em aço carbono, liga, inox e PEAD, tanques, filtros, vasos, trocadores, cálculo FEA e retrofit industrial.",
     specs: [
       {
         label: "Normas Aplicáveis",
         value: "ASME Sec. IX (ed. 2025/2026) · ASME Sec. VIII · ASME B31 · AWS D1.1 · NBR 8800 / 6123:2023",
       },
       {
-        label: "Qualificação",
-        value: "Procedimentos e profissionais de soldagem, brasagem e fusão plástica (BPVC Sec. IX)",
+        label: "Acervo RQPS / EPS",
+        value: "9 faixas de ligas (P11, P5, P9, Inox 304L/317L/347, A106 Gr. B, A333 Gr. 6 e Super Austenítico)",
       },
       {
         label: "Engenharia & Qualidade",
-        value: "Memória de cálculo ELU/ELS, análise FEA, cargas em bases, END e Data Book",
+        value: "PRFV/PEAD, cálculo FEA, inspetores ABENDI/FBTS/ABRACO, Rede RBC e Data Book",
       },
     ],
     icon: Flame,
@@ -48,11 +48,11 @@ const SPECIALTIES = [
     fullLabel: "MOD-03 // MANUTENÇÃO INDUSTRIAL",
     cnae: "CNAE 33.14-7-04 · 78.20-5-00",
     description:
-      "Paradas programadas, manutenção preventiva, preditiva e corretiva para máxima disponibilidade operacional de ativos, compressores e linhas críticas.",
+      "Paradas gerais industriais, manutenção preventiva, preditiva e corretiva em ativos metálicos e PRFV, laminação e reparos in loco com PGR/PCMSO rigorosos.",
     specs: [
-      { label: "Regime", value: "Paradas programadas e suporte contínuo em planta" },
-      { label: "Ativos", value: "Mecânica pesada, compressores, tanques e caldeiras" },
-      { label: "Equipes", value: "Profissionais habilitados em todas as NRs" },
+      { label: "Regime", value: "Paradas gerais programadas e suporte contínuo em planta" },
+      { label: "Ativos", value: "Caldeiraria, PRFV, compressores, tanques, vasos e caldeiras" },
+      { label: "Segurança", value: "PGR/PCMSO, APR, NRs e foco em zero acidentes em paradas" },
     ],
     icon: Wrench,
   },

@@ -101,6 +101,38 @@ export default function QuemSomosPage() {
             </div>
           </div>
 
+          {/* Mission & Vision Executive Strip */}
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="border border-line border-l-2 border-l-cyan-tech bg-white/95 p-7">
+              <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
+                Missão e Objetivos
+              </span>
+              <h2 className="mt-2 font-display text-lg font-extrabold text-navy uppercase">
+                Excelência em engenharia, durabilidade e eficiência operacional
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                Prover soluções duráveis em engenharia pesada, caldeiraria, materiais e equipamentos
+                em PRFV, usinagem e manutenção industrial que resistam aos ambientes mais
+                agressivos — como indústrias químicas, fertilizantes, mineração e siderurgia —
+                mantendo padrões inegociáveis de segurança e qualidade.
+              </p>
+            </div>
+
+            <div className="border border-line border-l-2 border-l-navy bg-white/95 p-7">
+              <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
+                Visão Institucional
+              </span>
+              <h2 className="mt-2 font-display text-lg font-extrabold text-navy uppercase">
+                Referência nacional em engenharia pesada, PRFV e caldeiraria
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                Consolidar o Grupo Técnica Brasil - MG como principal referência nacional em
+                soluções integradas de engenharia — do projeto e cálculo estrutural à fabricação,
+                montagem eletromecânica e paradas gerais com zero acidentes.
+              </p>
+            </div>
+          </div>
+
           {/* Emblem Structural Pillars */}
           <div className="mt-16">
             <div className="max-w-2xl">
