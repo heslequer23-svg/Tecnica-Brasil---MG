@@ -39,7 +39,7 @@ export function BackgroundGearWatermark() {
       >
         <div
           className={`absolute top-1/2 left-1/2 w-[90vmin] max-w-[820px] -translate-x-1/2 -translate-y-1/2 lg:left-[62%] transition-opacity duration-300 ${
-            darkSurface ? "opacity-[0.26]" : "opacity-[0.18]"
+            darkSurface ? "opacity-[0.34]" : "opacity-[0.30]"
           }`}
         >
           <GearViewport3D

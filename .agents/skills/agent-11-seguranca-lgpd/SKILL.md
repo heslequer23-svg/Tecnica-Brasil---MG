@@ -11,7 +11,7 @@ description: >-
 - Auditar segurança de ponta a ponta no front-end e nas futuras rotas de back-end (`/api/cotacao`).
 - Garantir que nenhum segredo, token, credencial ou chave privada seja versionado no Git (`.env*` sempre no `.gitignore`).
 - Proteger o fluxo de upload de arquivos técnicos (`PDF`, `DWG`, `STEP`, `ZIP`) contra extensões maliciosas, MIME spoofing e excesso de tamanho (limite 25 MB).
-- Garantir conformidade com a **LGPD** (sigilo técnico NDA, coleta mínima de dados B2B, aviso claro de finalidade no formulário).
+- Garantir conformidade com a **LGPD**, **Cookies** e **Política de Privacidade** (sigilo técnico NDA, coleta mínima de dados B2B, aviso claro de finalidade no formulário e gestão de consentimento de cookies caso scripts de analytics sejam adicionados).
 
 ## Checklist de Verificação
 1. Auditar dependências periodicamente (`npm audit`) e manter Next.js e Three.js livres de CVEs críticas.

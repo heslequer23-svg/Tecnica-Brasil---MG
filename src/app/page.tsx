@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, RotateCcw, Building2, Wrench, ShieldCheck, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Building2, Wrench, ShieldCheck, Mail } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { assetPath } from "@/lib/assets";
+import { GroupUmbrellaSection } from "@/components/GroupUmbrellaSection";
 
 const HERO_INDICATORS = [
   {
@@ -61,17 +62,6 @@ const SITE_SECTIONS = [
 
 export default function HomePage() {
   const { reducedMotion } = useGear();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoEnded, setVideoEnded] = useState(false);
-
-  const handleReplay = () => {
-    setVideoEnded(false);
-    const vid = videoRef.current;
-    if (vid) {
-      vid.currentTime = 0;
-      vid.play().catch(() => {});
-    }
-  };
 
   return (
     <div className="relative">
@@ -135,40 +125,29 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: Official Animated Logo Opening Film */}
+            {/* Right: Clean Continuous-Loop Brand Animation */}
             <div className="lg:col-span-5">
-              <div className="border border-line bg-white/95">
-                <div className="flex items-center justify-between border-b border-line bg-surface-tech px-4 py-2 font-tech text-[10px] font-semibold tracking-[0.12em] text-navy uppercase">
-                  <span className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 bg-cyan-tech" aria-hidden="true" />
-                    IDENTIDADE INSTITUCIONAL // ANIMAÇÃO OFICIAL
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleReplay}
-                    className="inline-flex items-center gap-1 text-ink-muted hover:text-navy"
-                    aria-label="Rever animação oficial da marca"
-                  >
-                    <RotateCcw strokeWidth={1.5} className="h-3 w-3 text-cyan-tech" />
-                    <span>REVER</span>
-                  </button>
-                </div>
-
+              <div className="relative border border-line bg-white">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                   <video
-                    ref={videoRef}
                     src={assetPath("/media/logo-intro.mp4")}
                     autoPlay={!reducedMotion}
+                    loop
                     muted
                     playsInline
-                    onEnded={() => setVideoEnded(true)}
+                    aria-label="Animação institucional da marca Técnica Brasil - MG Industrial"
                     className="h-full w-full object-contain"
                   />
-                  {videoEnded && (
-                    <div className="pointer-events-none absolute right-3 bottom-3 border border-line bg-white/90 px-2.5 py-1 font-tech text-[10px] font-semibold tracking-[0.1em] text-navy uppercase">
-                      TÉCNICA BRASIL - MG INDUSTRIAL
-                    </div>
-                  )}
+                  {/* Subtle CAD corner registration brackets */}
+                  <div
+                    className="pointer-events-none absolute inset-3 border border-navy/10"
+                    aria-hidden="true"
+                  >
+                    <span className="absolute -top-px -left-px h-2.5 w-2.5 border-t-2 border-l-2 border-cyan-tech" />
+                    <span className="absolute -top-px -right-px h-2.5 w-2.5 border-t-2 border-r-2 border-cyan-tech" />
+                    <span className="absolute -bottom-px -left-px h-2.5 w-2.5 border-b-2 border-l-2 border-cyan-tech" />
+                    <span className="absolute -bottom-px -right-px h-2.5 w-2.5 border-b-2 border-r-2 border-cyan-tech" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -194,6 +173,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Corporate Umbrella Group Ecosystem (6 Integrated Divisions + Loop Video) */}
+      <GroupUmbrellaSection compact={true} showLogoShowcase={true} />
 
       {/* Executive Directory to Dedicated Pages */}
       <section className="py-16 lg:py-20 bg-surface-tech/65">

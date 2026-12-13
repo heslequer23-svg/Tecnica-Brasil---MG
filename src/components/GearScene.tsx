@@ -257,34 +257,34 @@ export function GearScene({
     }
   });
 
-  const rotorColor = darkSurface ? "#1A3D6B" : "#0B2240";
-  const rotorEdgeColor = focusPart === "rotor" ? "#00B4E5" : darkSurface ? "#38BDF8" : "#1D4476";
-  const gearEmissive = focusPart === "gear" ? "#00B4E5" : "#003C54";
-  const gearEmissiveIntensity = focusPart === "gear" ? 0.38 : 0.08;
-  const coreHighlightIntensity = focusPart === "core" ? 0.95 : 0.25;
+  const rotorColor = darkSurface ? "#1A3D6B" : "#07182E";
+  const rotorEdgeColor = focusPart === "rotor" ? "#00B4E5" : darkSurface ? "#38BDF8" : "#0B2240";
+  const gearEmissive = focusPart === "gear" ? "#00B4E5" : "#002A3D";
+  const gearEmissiveIntensity = focusPart === "gear" ? 0.38 : 0.1;
+  const coreHighlightIntensity = focusPart === "core" ? 0.95 : 0.3;
 
   return (
     <>
-      <ambientLight intensity={darkSurface ? 0.72 : 0.86} />
-      <directionalLight position={[5, 7, 8]} intensity={1.35} color="#FFFFFF" />
-      <directionalLight position={[-6, -4, 5]} intensity={0.75} color="#00B4E5" />
-      <directionalLight position={[0, -6, -5]} intensity={0.45} color="#94A3B8" />
+      <ambientLight intensity={darkSurface ? 0.72 : 0.68} />
+      <directionalLight position={[5, 7, 8]} intensity={1.25} color="#FFFFFF" />
+      <directionalLight position={[-6, -4, 5]} intensity={0.85} color="#00B4E5" />
+      <directionalLight position={[0, -6, -5]} intensity={0.5} color="#64748B" />
 
       <group ref={assemblyRef} scale={0.72}>
         {/* Layer 1: Outer 12-tooth Industrial Gear (#00B4E5) */}
         <group ref={gearLayerRef}>
           <mesh geometry={geometries.gearGeo}>
             <meshStandardMaterial
-              color="#00B4E5"
-              metalness={0.32}
+              color={darkSurface ? "#00B4E5" : "#0099CC"}
+              metalness={0.38}
               roughness={0.28}
               emissive={gearEmissive}
               emissiveIntensity={gearEmissiveIntensity}
             />
             <Edges
               threshold={20}
-              color={focusPart === "gear" ? "#FFFFFF" : "#0B2240"}
-              opacity={focusPart === "gear" ? 0.85 : 0.22}
+              color={focusPart === "gear" ? "#FFFFFF" : "#07182E"}
+              opacity={focusPart === "gear" ? 0.85 : 0.45}
               transparent
             />
           </mesh>

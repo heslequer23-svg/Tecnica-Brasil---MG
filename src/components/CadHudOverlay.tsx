@@ -39,9 +39,9 @@ export function CadHudOverlay({
   bottomLeftLabel,
   darkSurface = false,
 }: CadHudOverlayProps) {
-  const strokePrimary = darkSurface ? "rgba(255,255,255,0.22)" : "rgba(11,34,64,0.16)";
-  const strokeAccent = "#00B4E5";
-  const textFill = darkSurface ? "rgba(255,255,255,0.68)" : "rgba(11,34,64,0.62)";
+  const strokePrimary = darkSurface ? "rgba(255,255,255,0.28)" : "rgba(11,34,64,0.28)";
+  const strokeAccent = "#0099CC";
+  const textFill = darkSurface ? "rgba(255,255,255,0.75)" : "rgba(11,34,64,0.74)";
 
   const shiftX = (pointer.x * 5).toFixed(1);
   const shiftY = (pointer.y * 5).toFixed(1);
