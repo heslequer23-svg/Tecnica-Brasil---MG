@@ -39,10 +39,12 @@ const SPECIALTY_OPTIONS = [
 
 const SEGMENT_OPTIONS = [
   "Mineração",
+  "Fertilizantes",
+  "Química",
+  "Petroquímica",
   "Siderurgia",
   "Papel e Celulose",
   "Energia",
-  "Petroquímica",
   "Indústria em Geral",
 ];
 

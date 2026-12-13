@@ -54,7 +54,7 @@ const SECTORS = [
   {
     name: "Indústria em Geral",
     scope:
-      "Fertilizantes, cimento, química e manufatura pesada com soluções sob medida de fabricação e manutenção contínua.",
+      "Química, fertilizantes (PRFV, PEAD e ligas especiais), cimento e manufatura pesada com soluções sob medida de fabricação e manutenção contínua.",
     icon: Cog,
   },
 ];
@@ -178,6 +178,51 @@ export default function SetoresPage() {
               </article>
             );
           })}
+        </div>
+
+        {/* Direct Highlight Bar for Chemical & Fertilizer Plants (PRFV / PEAD / Alloys) */}
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="flex flex-col justify-between gap-3 border border-cyan-tech/35 bg-navy-deep/90 p-5 sm:flex-row sm:items-center">
+            <div>
+              <div className="font-tech text-[11px] font-semibold tracking-[0.12em] text-cyan-tech uppercase">
+                Atuação Especializada · Polo Araxá - MG &amp; Brasil
+              </div>
+              <div className="mt-1 font-display text-sm font-extrabold text-white uppercase">
+                Fertilizantes &amp; Beneficiamento Mineral
+              </div>
+              <p className="mt-1 text-xs text-slate-300">
+                Tanques, lavadores, dutos em PRFV/PEAD, caldeiraria pesada e paradas gerais.
+              </p>
+            </div>
+            <Link
+              href="/contato?segmento=Fertilizantes"
+              className="inline-flex shrink-0 items-center gap-1.5 border border-cyan-tech/50 px-3.5 py-2 font-tech text-[11px] font-semibold text-cyan-tech uppercase transition-colors hover:bg-cyan-tech hover:text-navy"
+            >
+              <span>Cotar Fertilizantes</span>
+              <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="flex flex-col justify-between gap-3 border border-cyan-tech/35 bg-navy-deep/90 p-5 sm:flex-row sm:items-center">
+            <div>
+              <div className="font-tech text-[11px] font-semibold tracking-[0.12em] text-cyan-tech uppercase">
+                Ambientes Quimicamente Agressivos
+              </div>
+              <div className="mt-1 font-display text-sm font-extrabold text-white uppercase">
+                Indústria Química &amp; Processos Corrosivos
+              </div>
+              <p className="mt-1 text-xs text-slate-300">
+                Equipamentos em PRFV, inox 304L/317L/347, Super Austenítico e soldagem ASME IX.
+              </p>
+            </div>
+            <Link
+              href={`/contato?segmento=${encodeURIComponent("Química")}`}
+              className="inline-flex shrink-0 items-center gap-1.5 border border-cyan-tech/50 px-3.5 py-2 font-tech text-[11px] font-semibold text-cyan-tech uppercase transition-colors hover:bg-cyan-tech hover:text-navy"
+            >
+              <span>Cotar Química</span>
+              <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Plant Infrastructure & Quality Standards */}
