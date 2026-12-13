@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { assetPath } from "@/lib/assets";
 import { GroupUmbrellaSection } from "@/components/GroupUmbrellaSection";
@@ -76,7 +76,7 @@ export default function HomePage() {
                 em todo o Brasil.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/contato"
                   className="group inline-flex items-center gap-2.5 border border-navy bg-navy px-6 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
@@ -88,9 +88,19 @@ export default function HomePage() {
                   />
                 </Link>
 
+                <a
+                  href="https://wa.me/5512982063230?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20engenheiro%20da%20T%C3%A9cnica%20Brasil%20-%20MG%20Industrial%20sobre%20um%20escopo%20t%C3%A9cnico."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-cyan-tech bg-white/95 px-5 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:bg-cyan-tech hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                >
+                  <MessageSquare strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
+                  <span>Fale com um Engenheiro</span>
+                </a>
+
                 <Link
                   href="/obras"
-                  className="inline-flex items-center gap-2 border border-line bg-white/95 px-6 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                  className="inline-flex items-center gap-2 border border-line bg-white/95 px-5 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
                 >
                   <span>Ver Histórico de Obras</span>
                 </Link>
