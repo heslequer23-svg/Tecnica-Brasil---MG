@@ -34,6 +34,7 @@ const GearContext = createContext<GearContextValue | null>(null);
 
 function routeToSectionId(pathname: string): ActiveSectionId {
   if (pathname.startsWith("/quem-somos")) return "quem-somos";
+  if (pathname.startsWith("/divisoes")) return "divisoes";
   if (pathname.startsWith("/especialidades")) return "especialidades";
   if (pathname.startsWith("/setores")) return "setores";
   if (pathname.startsWith("/obras")) return "obras";
@@ -64,11 +65,12 @@ export function GearProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const routeAngles: Record<ActiveSectionId, number> = {
       hero: 0,
-      "quem-somos": 45,
-      especialidades: 90,
-      setores: 150,
-      obras: 210,
-      contato: 270,
+      "quem-somos": 35,
+      divisoes: 75,
+      especialidades: 120,
+      setores: 170,
+      obras: 220,
+      contato: 280,
     };
     setFocusPart("all");
     setLockToTargetAngle(false);

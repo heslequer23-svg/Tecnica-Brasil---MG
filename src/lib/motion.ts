@@ -8,6 +8,7 @@ export const MECHANICAL_TRANSITION = {
 export type ActiveSectionId =
   | "hero"
   | "quem-somos"
+  | "divisoes"
   | "especialidades"
   | "setores"
   | "obras"

@@ -25,6 +25,7 @@ const FOCUS_LABELS: Record<EmblemFocusPart, string> = {
 const SECTION_CODES: Record<ActiveSectionId, string> = {
   hero: "SEC-00 // ABERTURA",
   "quem-somos": "SEC-01 // QUEM SOMOS",
+  divisoes: "SEC-01 // DIVISÕES",
   especialidades: "SEC-02 // ESPECIALIDADES",
   setores: "SEC-03 // SETORES",
   obras: "SEC-04 // OBRAS",

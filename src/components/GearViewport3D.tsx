@@ -45,6 +45,7 @@ export interface GearViewport3DProps {
   lockToTargetAngle?: boolean;
   topLeftLabel?: string;
   bottomLeftLabel?: string;
+  showHud?: boolean;
   isPaused: boolean;
   reducedMotion: boolean;
   darkSurface?: boolean;
@@ -62,6 +63,7 @@ export function GearViewport3D({
   lockToTargetAngle = false,
   topLeftLabel,
   bottomLeftLabel,
+  showHud = true,
   isPaused,
   reducedMotion,
   darkSurface = false,
@@ -152,15 +154,17 @@ export function GearViewport3D({
         )}
       </div>
 
-      <CadHudOverlay
-        angleDeg={angleDeg}
-        pointer={pointerState}
-        activeSection={activeSection}
-        focusPart={focusPart}
-        topLeftLabel={topLeftLabel}
-        bottomLeftLabel={bottomLeftLabel}
-        darkSurface={darkSurface}
-      />
+      {showHud && (
+        <CadHudOverlay
+          angleDeg={angleDeg}
+          pointer={pointerState}
+          activeSection={activeSection}
+          focusPart={focusPart}
+          topLeftLabel={topLeftLabel}
+          bottomLeftLabel={bottomLeftLabel}
+          darkSurface={darkSurface}
+        />
+      )}
     </div>
   );
 }

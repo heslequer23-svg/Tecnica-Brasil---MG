@@ -259,12 +259,11 @@ export function ContactSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-line pb-8 lg:flex-row lg:items-end">
           <div>
-            <div className="flex items-center gap-3 font-tech text-xs font-semibold tracking-[0.16em] text-cyan-dark uppercase">
-              <span>05 // CONTATO TÉCNICO</span>
-              <span className="h-[1px] w-12 bg-cyan-tech" aria-hidden="true" />
-            </div>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-4xl">
-              SOLICITE UMA COTAÇÃO TÉCNICA B2B
+            <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
+              Contato Técnico e Comercial
+            </span>
+            <h1 className="mt-2.5 font-display text-3xl font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-4xl">
+              Solicite uma cotação técnica B2B
             </h1>
           </div>
 
@@ -278,9 +277,9 @@ export function ContactSection({
           {/* Left Column: Official Company Info */}
           <div className="flex flex-col justify-between border border-line bg-white lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between border-b border-line bg-navy px-6 py-4 font-tech text-xs font-semibold tracking-[0.14em] text-white uppercase">
-                <span>BASE OPERACIONAL // ARAXÁ - MG</span>
-                <span className="text-cyan-tech">MATRIZ</span>
+              <div className="flex items-center justify-between border-b border-line bg-navy px-6 py-4 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase">
+                <span>Base Operacional · Araxá - MG</span>
+                <span className="text-cyan-tech">Matriz</span>
               </div>
 
               <div className="divide-y divide-line px-6">
@@ -385,9 +384,9 @@ export function ContactSection({
 
           {/* Right Column: B2B Technical RFQ Form */}
           <div className="border border-line bg-white lg:col-span-7">
-            <div className="flex items-center justify-between border-b border-line bg-surface-tech px-6 py-4 font-tech text-xs font-semibold tracking-[0.14em] text-navy uppercase">
-              <span>FORMULÁRIO DE ESPECIFICAÇÃO TÉCNICA B2B (RFQ)</span>
-              <span className="text-cyan-dark">REV. 02</span>
+            <div className="flex items-center justify-between border-b border-line bg-surface-tech px-6 py-4 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase">
+              <span>Formulário de Cotação Técnica</span>
+              <span className="text-cyan-dark">Atendimento B2B</span>
             </div>
 
             {submittedProtocol && formSummary ? (
