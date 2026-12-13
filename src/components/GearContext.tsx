@@ -36,6 +36,7 @@ function routeToSectionId(pathname: string): ActiveSectionId {
   if (pathname.startsWith("/quem-somos")) return "quem-somos";
   if (pathname.startsWith("/especialidades")) return "especialidades";
   if (pathname.startsWith("/setores")) return "setores";
+  if (pathname.startsWith("/obras")) return "obras";
   if (pathname.startsWith("/contato")) return "contato";
   return "hero";
 }
@@ -65,7 +66,8 @@ export function GearProvider({ children }: { children: React.ReactNode }) {
       hero: 0,
       "quem-somos": 45,
       especialidades: 90,
-      setores: 180,
+      setores: 150,
+      obras: 210,
       contato: 270,
     };
     setFocusPart("all");

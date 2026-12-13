@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Building2, Wrench, ShieldCheck, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Building2, Wrench, ShieldCheck, FolderKanban, Mail } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { assetPath } from "@/lib/assets";
 import { GroupUmbrellaSection } from "@/components/GroupUmbrellaSection";
@@ -31,7 +31,7 @@ const SITE_SECTIONS = [
     href: "/quem-somos",
     title: "Quem Somos",
     description:
-      "História de mais de 30 anos em ambientes industriais severos, anatomia técnica do emblema e ecossistema do Grupo Técnica Brasil - MG.",
+      "História de mais de 30 anos em ambientes industriais severos, anatomia técnica do emblema e ecossistema do Grupo.",
     icon: Building2,
   },
   {
@@ -47,11 +47,19 @@ const SITE_SECTIONS = [
     href: "/setores",
     title: "Setores & Conformidade",
     description:
-      "Atuação em Mineração, Siderurgia, Papel e Celulose, Energia, Petroquímica e Indústria em Geral sob normas ISO, NR, ASME e AWS.",
+      "Mineração, Siderurgia, Papel e Celulose, Energia, Petroquímica e Indústria em Geral sob normas ISO, NR, ASME e AWS.",
     icon: ShieldCheck,
   },
   {
     code: "04",
+    href: "/obras",
+    title: "Histórico de Obras",
+    description:
+      "Acervo comprovado: 4.984 t de spools fabricados, +1.032.000 H/H executados em 10 grandes contratos e registros de campo.",
+    icon: FolderKanban,
+  },
+  {
+    code: "05",
     href: "/contato",
     title: "Contato Técnico",
     description:
@@ -196,7 +204,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 border-t border-l border-line sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 border-t border-l border-line sm:grid-cols-2 lg:grid-cols-5">
             {SITE_SECTIONS.map((sec) => {
               const Icon = sec.icon;
               return (

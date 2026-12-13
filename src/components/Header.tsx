@@ -13,8 +13,9 @@ interface HeaderProps {
 const NAV_ITEMS: { id: ActiveSectionId; href: string; label: string }[] = [
   { id: "quem-somos", href: "/quem-somos", label: "01. QUEM SOMOS" },
   { id: "especialidades", href: "/especialidades", label: "02. ESPECIALIDADES" },
-  { id: "setores", href: "/setores", label: "03. SETORES & CONFORMIDADE" },
-  { id: "contato", href: "/contato", label: "04. CONTATO" },
+  { id: "setores", href: "/setores", label: "03. SETORES" },
+  { id: "obras", href: "/obras", label: "04. OBRAS" },
+  { id: "contato", href: "/contato", label: "05. CONTATO" },
 ];
 
 export function Header({ activeSection }: HeaderProps) {

@@ -27,7 +27,8 @@ const SECTION_CODES: Record<ActiveSectionId, string> = {
   "quem-somos": "SEC-01 // QUEM SOMOS",
   especialidades: "SEC-02 // ESPECIALIDADES",
   setores: "SEC-03 // SETORES",
-  contato: "SEC-04 // CONTATO",
+  obras: "SEC-04 // OBRAS",
+  contato: "SEC-05 // CONTATO",
 };
 
 export function CadHudOverlay({

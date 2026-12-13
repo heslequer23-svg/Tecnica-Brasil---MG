@@ -264,17 +264,18 @@ export default function SetoresPage() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border border-white/15 bg-navy-deep/90 p-6 sm:flex-row sm:items-center">
           <div>
             <div className="font-tech text-[11px] font-semibold tracking-[0.14em] text-cyan-tech uppercase">
-              PRÓXIMA ETAPA // 04. CONTATO TÉCNICO
+              PRÓXIMA ETAPA // 04. HISTÓRICO DE OBRAS
             </div>
             <p className="mt-1 text-sm text-slate-300">
-              Envie seu projeto ou memorial técnico para nossa equipe de engenharia em Araxá - MG.
+              Explore 4.984 toneladas em spools fabricados, +1 milhão de H/H executados e registros
+              reais de campo.
             </p>
           </div>
           <Link
-            href="/contato"
+            href="/obras"
             className="inline-flex items-center gap-2 border border-cyan-tech bg-cyan-tech px-5 py-3 font-tech text-xs font-semibold tracking-[0.14em] text-navy uppercase transition-colors hover:bg-white hover:border-white"
           >
-            <span>SOLICITAR COTAÇÃO TÉCNICA</span>
+            <span>VER HISTÓRICO DE OBRAS</span>
             <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-navy" />
           </Link>
         </div>

@@ -260,7 +260,7 @@ export function ContactSection({
         <div className="flex flex-col justify-between gap-6 border-b border-line pb-8 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-3 font-tech text-xs font-semibold tracking-[0.16em] text-cyan-dark uppercase">
-              <span>04 // CONTATO TÉCNICO</span>
+              <span>05 // CONTATO TÉCNICO</span>
               <span className="h-[1px] w-12 bg-cyan-tech" aria-hidden="true" />
             </div>
             <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-4xl">

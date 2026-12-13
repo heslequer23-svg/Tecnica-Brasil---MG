@@ -7,7 +7,8 @@ const FOOTER_LINKS = [
   { href: "/quem-somos", label: "01. Quem Somos" },
   { href: "/especialidades", label: "02. Especialidades" },
   { href: "/setores", label: "03. Setores & Conformidade" },
-  { href: "/contato", label: "04. Contato Técnico" },
+  { href: "/obras", label: "04. Histórico de Obras" },
+  { href: "/contato", label: "05. Contato Técnico" },
 ];
 
 const DIVISIONS = ["INDUSTRIAL", "MANUTENÇÃO", "AUTOMAÇÃO", "CIVIL", "ELÉTRICA", "MECÂNICA"];
