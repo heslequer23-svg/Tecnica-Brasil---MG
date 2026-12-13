@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, RotateCcw, Building2, Wrench, ShieldCheck, Mail } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { MECHANICAL_EASE } from "@/lib/motion";
+import { assetPath } from "@/lib/assets";
 
 const HERO_INDICATORS = [
   {
@@ -178,7 +179,7 @@ export default function HomePage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                   <video
                     ref={videoRef}
-                    src="/media/logo-intro.mp4"
+                    src={assetPath("/media/logo-intro.mp4")}
                     autoPlay={!reducedMotion}
                     muted
                     playsInline

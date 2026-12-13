@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Hexagon, Triangle, Cog, Play, X, ArrowRight } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { MECHANICAL_EASE } from "@/lib/motion";
+import { assetPath } from "@/lib/assets";
 
 const PILLARS = [
   {
@@ -231,7 +232,7 @@ export default function QuemSomosPage() {
             <div className="border-t border-line bg-surface-tech p-4 sm:p-6">
               <div className="mx-auto max-w-3xl border border-line bg-white">
                 <video
-                  src="/media/grupo-corporativo.mp4"
+                  src={assetPath("/media/grupo-corporativo.mp4")}
                   controls
                   autoPlay
                   muted

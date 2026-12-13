@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { MECHANICAL_EASE } from "@/lib/motion";
+import { assetPath } from "@/lib/assets";
 
 const SECTORS = [
   {
@@ -190,7 +191,7 @@ export default function SetoresPage() {
 
             <div className="relative flex-1 overflow-hidden">
               <img
-                src="/media/fachada-industrial.jpg"
+                src={assetPath("/media/fachada-industrial.jpg")}
                 alt="Fachada institucional da planta industrial da Técnica Brasil - MG Industrial"
                 className="h-full min-h-[240px] w-full object-cover"
               />
