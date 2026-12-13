@@ -319,17 +319,25 @@ export function ContactSection({
                   <Phone strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-cyan-tech" />
                   <div>
                     <div className="font-tech text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
-                      TELEFONE / PLANTÃO TÉCNICO
+                      TELEFONE / WHATSAPP COMERCIAL
                     </div>
                     <a
-                      href="tel:+551296662068"
+                      href="tel:+5512982063230"
                       className="mt-1 inline-block text-sm font-medium text-navy hover:text-cyan-dark"
                     >
-                      (12) 9666-2068
+                      +55 (12) 98206-3230
                     </a>
-                    <p className="mt-0.5 text-xs text-ink-muted">
-                      Atendimento técnico para demandas fabris e paradas programadas.
-                    </p>
+                    <div className="mt-2">
+                      <a
+                        href="https://wa.me/5512982063230?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20cota%C3%A7%C3%A3o%20t%C3%A9cnica%20com%20a%20T%C3%A9cnica%20Brasil%20-%20MG%20Industrial."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border border-navy bg-navy px-3 py-1.5 font-tech text-[10px] font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted"
+                      >
+                        <span>ATENDIMENTO VIA WHATSAPP</span>
+                        <ArrowRight strokeWidth={1.5} className="h-3 w-3 text-cyan-tech" />
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -337,11 +345,14 @@ export function ContactSection({
                   <Mail strokeWidth={1.5} className="mt-0.5 h-5 w-5 shrink-0 text-cyan-tech" />
                   <div>
                     <div className="font-tech text-[11px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
-                      CANAL DE ENGENHARIA &amp; ORÇAMENTOS
+                      E-MAIL COMERCIAL &amp; ORÇAMENTOS
                     </div>
-                    <p className="mt-1 text-sm font-medium text-navy">
-                      engenharia@tecnicabrasilmg.com.br
-                    </p>
+                    <a
+                      href="mailto:comercial@tecnicabrasilmg.com.br"
+                      className="mt-1 inline-block text-sm font-medium text-navy hover:text-cyan-dark"
+                    >
+                      comercial@tecnicabrasilmg.com.br
+                    </a>
                     <p className="mt-0.5 text-xs text-ink-muted">
                       Envio direto de memoriais e desenhos técnicos pelo formulário ao lado.
                     </p>

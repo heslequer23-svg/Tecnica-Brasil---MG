@@ -29,6 +29,7 @@ export function Footer() {
             <div className="mt-4 space-y-1 font-tech text-[11px] tracking-[0.06em] text-slate-400">
               <div>CNPJ: 70.204.766/0001-73 · SOCIEDADE EMPRESÁRIA LIMITADA</div>
               <div>TRAVESSA SANTA CRUZ, 1420 — VILA FERTIZA · ARAXÁ - MG · CEP 38.184-246</div>
+              <div>COMERCIAL@TECNICABRASILMG.COM.BR · +55 (12) 98206-3230</div>
             </div>
           </div>
 

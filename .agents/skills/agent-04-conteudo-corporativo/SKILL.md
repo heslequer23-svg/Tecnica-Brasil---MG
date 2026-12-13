@@ -12,7 +12,8 @@ description: >-
 - **Nome Fantasia:** TECNICA BRASIL - MANUTENCAO INDUSTRIAL
 - **CNPJ:** 70.204.766/0001-73 (Matriz · Situação Ativa)
 - **Endereço:** Travessa Santa Cruz, 1420 — Vila Fertiza, Araxá - MG · CEP 38.184-246
-- **Telefone:** (12) 9666-2068
+- **Telefone / WhatsApp Comercial:** +55 (12) 98206-3230
+- **E-mail Comercial:** comercial@tecnicabrasilmg.com.br
 - **Posicionamento:** +30 anos de experiência em engenharia pesada, atuação em MG e todo o Brasil.
 
 ## Checklist de Verificação
