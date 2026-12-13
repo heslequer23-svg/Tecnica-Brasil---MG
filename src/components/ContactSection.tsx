@@ -253,7 +253,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contato" className="relative bg-surface-tech/80 backdrop-blur-[1px] py-14 lg:py-20">
+    <section id="contato" className="relative bg-transparent py-14 lg:py-20">
       <div ref={announcerRef} aria-live="polite" className="visually-hidden" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

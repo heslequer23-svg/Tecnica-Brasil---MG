@@ -109,7 +109,7 @@ export default function SetoresPage() {
   const { reducedMotion } = useGear();
 
   return (
-    <div className="bg-navy/75 text-white backdrop-blur-[1px] py-14 lg:py-20">
+    <div className="bg-navy/45 text-white py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-10 lg:flex-row lg:items-end">

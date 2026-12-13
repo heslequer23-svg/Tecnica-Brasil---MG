@@ -70,7 +70,7 @@ export default function EspecialidadesPage() {
   const { reducedMotion } = useGear();
 
   return (
-    <div className="bg-white/78 backdrop-blur-[1px] py-14 lg:py-20">
+    <div className="bg-transparent py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 lg:flex-row lg:items-end">

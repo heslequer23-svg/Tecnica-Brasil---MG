@@ -52,7 +52,7 @@ export default function QuemSomosPage() {
   const [showEcosystemVideo, setShowEcosystemVideo] = useState(false);
 
   return (
-    <div className="bg-surface-tech/80 backdrop-blur-[1px] py-14 lg:py-20">
+    <div className="bg-transparent py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="grid grid-cols-1 gap-8 border-b border-line pb-10 lg:grid-cols-12 lg:items-end">

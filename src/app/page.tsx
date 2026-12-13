@@ -2,10 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, RotateCcw, Building2, Wrench, ShieldCheck, Mail } from "lucide-react";
 import { useGear } from "@/components/GearContext";
-import { MECHANICAL_EASE } from "@/lib/motion";
 import { assetPath } from "@/lib/assets";
 
 const HERO_INDICATORS = [
@@ -78,7 +76,7 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* Hero Section (transparent over persistent rotating 3D gear watermark) */}
-      <section className="border-b border-line bg-white/75 backdrop-blur-[1px] py-12 lg:py-16">
+      <section className="border-b border-line bg-transparent py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Top Technical Datum Strip */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-3 font-tech text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">
@@ -96,47 +94,27 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Left: Institutional Statement */}
             <div className="lg:col-span-7">
-              <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: MECHANICAL_EASE }}
-                className="inline-flex items-center gap-2.5 border border-line bg-white/90 px-3.5 py-1.5"
-              >
+              <div className="inline-flex items-center gap-2.5 border border-line bg-white/95 px-3.5 py-1.5">
                 <span className="h-1.5 w-1.5 bg-cyan-tech" aria-hidden="true" />
                 <span className="font-tech text-xs font-semibold tracking-[0.16em] text-navy uppercase">
                   ENGENHARIA PESADA &amp; SOLUÇÕES INDUSTRIAIS
                 </span>
-              </motion.div>
+              </div>
 
-              <motion.h1
-                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.48, delay: 0.06, ease: MECHANICAL_EASE }}
-                className="mt-6 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-navy uppercase sm:text-4xl lg:text-[46px]"
-              >
+              <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-navy uppercase sm:text-4xl lg:text-[46px]">
                 SOLIDEZ ESTRUTURAL E RIGOR TÉCNICO EM CADA OPERAÇÃO.
-              </motion.h1>
+              </h1>
 
               <div className="my-6 h-[2px] w-20 bg-cyan-tech" aria-hidden="true" />
 
-              <motion.p
-                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.12, ease: MECHANICAL_EASE }}
-                className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px]"
-              >
+              <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
                 Com mais de três décadas de experiência em ambientes industriais severos, a{" "}
                 <strong className="font-semibold text-navy">Técnica Brasil - MG Industrial</strong>{" "}
                 entrega usinagem de alta complexidade, caldeiraria pesada, manutenção industrial e
                 montagens eletromecânicas com precisão dimensional e confiabilidade executiva.
-              </motion.p>
+              </p>
 
-              <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.18, ease: MECHANICAL_EASE }}
-                className="mt-8 flex flex-wrap items-center gap-4"
-              >
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contato"
                   className="group inline-flex items-center gap-3 border border-navy bg-navy px-6 py-3.5 font-tech text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors duration-200 hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
@@ -154,7 +132,7 @@ export default function HomePage() {
                 >
                   <span>EXPLORAR ESPECIALIDADES</span>
                 </Link>
-              </motion.div>
+              </div>
             </div>
 
             {/* Right: Official Animated Logo Opening Film */}
@@ -218,7 +196,7 @@ export default function HomePage() {
       </section>
 
       {/* Executive Directory to Dedicated Pages */}
-      <section className="py-16 lg:py-20 bg-surface-tech/80 backdrop-blur-[1px]">
+      <section className="py-16 lg:py-20 bg-surface-tech/65">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 sm:flex-row sm:items-end">
             <div>
