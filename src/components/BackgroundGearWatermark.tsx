@@ -57,10 +57,11 @@ export function BackgroundGearWatermark() {
       </div>
 
       {!reducedMotion && (
-        <div className="fixed right-4 bottom-4 z-40">
+        <div className="fixed bottom-3 left-3 z-40 sm:right-4 sm:bottom-4 sm:left-auto">
           <button
             type="button"
             onClick={togglePause}
+            aria-label={isPaused ? "Retomar animação da engrenagem de fundo" : "Pausar animação da engrenagem de fundo"}
             className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-tech text-[10px] font-semibold tracking-[0.1em] uppercase backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-cyan-tech ${
               darkSurface
                 ? "border-white/20 bg-navy-deep/85 text-slate-300 hover:border-cyan-tech hover:text-white"
@@ -70,12 +71,12 @@ export function BackgroundGearWatermark() {
             {isPaused ? (
               <>
                 <Play strokeWidth={1.5} className="h-3 w-3 text-cyan-tech" />
-                <span>Retomar</span>
+                <span className="hidden sm:inline">Retomar</span>
               </>
             ) : (
               <>
                 <Pause strokeWidth={1.5} className="h-3 w-3 text-cyan-tech" />
-                <span>Pausar fundo</span>
+                <span className="hidden sm:inline">Pausar fundo</span>
               </>
             )}
           </button>

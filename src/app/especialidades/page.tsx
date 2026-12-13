@@ -23,13 +23,22 @@ const SPECIALTIES = [
     divisionSlug: "industrial",
     title: "Caldeiraria",
     fullLabel: "MOD-02 // CALDEIRARIA",
-    cnae: "CNAE 25.13-6-00 · 33.11-2-00",
+    cnae: "CNAE 25.13-6-00 · 33.11-2-00 · 22.29-3-02",
     description:
-      "Estruturas metálicas pesadas, spools industriais, vasos, dutos, tanques e conjuntos soldados executados sob normas técnicas e inspeção qualificada.",
+      "Estruturas metálicas e em PRFV, spools industriais, vasos, dutos, tanques e engenharia estrutural (FEA) com soldagem qualificada sob códigos ASME.",
     specs: [
-      { label: "Normas", value: "ASME Sec. VIII · AWS D1.1 · ABNT NBR 8800" },
-      { label: "Escopo", value: "Spools, vasos, tanques, dutos e estruturas pesadas" },
-      { label: "Qualidade", value: "Ensaios Não Destrutivos (END) e Data Book" },
+      {
+        label: "Normas Aplicáveis",
+        value: "ASME Sec. IX (ed. 2025/2026) · ASME Sec. VIII · ASME B31 · AWS D1.1 · NBR 8800 / 6123:2023",
+      },
+      {
+        label: "Qualificação",
+        value: "Procedimentos e profissionais de soldagem, brasagem e fusão plástica (BPVC Sec. IX)",
+      },
+      {
+        label: "Engenharia & Qualidade",
+        value: "Memória de cálculo ELU/ELS, análise FEA, cargas em bases, END e Data Book",
+      },
     ],
     icon: Flame,
   },
@@ -141,7 +150,44 @@ export default function EspecialidadesPage() {
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border border-line bg-white/95 p-6 sm:flex-row sm:items-center">
+        {/* Normative & Structural Engineering Reference Strip */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="border border-line border-l-2 border-l-cyan-tech bg-white/95 p-6 lg:col-span-7">
+            <div className="font-tech text-xs font-semibold tracking-[0.12em] text-cyan-dark uppercase">
+              Normas Aplicáveis à Caldeiraria e Tubulações · ASME BPVC
+            </div>
+            <h2 className="mt-2 font-display text-lg font-extrabold text-navy uppercase">
+              ASME Seção IX — Edição 2025 (vigência obrigatória desde jan/2026)
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+              A ASME Seção IX (parte do <em>Boiler and Pressure Vessel Code</em> — BPVC) estabelece
+              as regras para qualificar procedimentos e profissionais de soldagem, brasagem e fusão
+              plástica. É exigida diretamente por códigos de construção como{" "}
+              <strong className="font-semibold text-navy">ASME Seção VIII</strong> (vasos de
+              pressão) e <strong className="font-semibold text-navy">ASME B31</strong> (tubulações
+              industriais), assegurando integridade estrutural e rastreabilidade em toda junta
+              fabricada.
+            </p>
+          </div>
+
+          <div className="border border-line bg-white/95 p-6 lg:col-span-5">
+            <div className="font-tech text-xs font-semibold tracking-[0.12em] text-cyan-dark uppercase">
+              Engenharia Estrutural &amp; Compósitos (PRFV)
+            </div>
+            <h2 className="mt-2 font-display text-lg font-extrabold text-navy uppercase">
+              Cálculo FEA, Vento e Interface de Bases
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+              Suporte completo de engenharia com memórias de cálculo (ELU/ELS), análise em elementos
+              finitos (CAD 3D), ações de vento conforme{" "}
+              <strong className="font-semibold text-navy">ABNT NBR 6123:2023</strong>, quadro de
+              cargas e reações nas bases para fundações civis e emissão de ART (Resolução CONFEA nº
+              1.137/2023), abrangendo estruturas metálicas e em PRFV.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border border-line bg-white/95 p-6 sm:flex-row sm:items-center">
           <div>
             <div className="font-tech text-xs font-semibold text-cyan-dark uppercase">
               Setores e Conformidade

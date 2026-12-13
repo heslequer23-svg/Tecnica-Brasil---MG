@@ -58,12 +58,38 @@ const SECTORS = [
 ];
 
 const COMPLIANCE_STANDARDS = [
-  { code: "ISO 9001", area: "Gestão da Qualidade e Rastreabilidade Documental" },
-  { code: "NR-10 · NR-12 · NR-13", area: "Segurança Elétrica, Máquinas e Vasos de Pressão" },
-  { code: "NR-18 · NR-33 · NR-35", area: "Montagem Industrial, Espaço Confinado e Altura" },
-  { code: "ASME Sec. VIII / IX", area: "Vasos de Pressão e Qualificação de Soldagem" },
-  { code: "AWS D1.1 · NBR 8800", area: "Soldagem Estrutural e Estruturas de Aço" },
-  { code: "END · Data Book", area: "Testes, Análises Técnicas (CNAE 71.20-1-00) e Certificados" },
+  {
+    code: "ASME Sec. IX (BPVC ed. 2025)",
+    area: "Qualificação de procedimentos e profissionais de soldagem, brasagem e fusão plástica (vigência obrigatória desde jan/2026)",
+  },
+  {
+    code: "ASME Sec. VIII · ASME B31",
+    area: "Códigos de construção para vasos de pressão e tubulações industriais de processo",
+  },
+  {
+    code: "AWS D1.1 · ABNT NBR 8800",
+    area: "Soldagem estrutural, estruturas metálicas de grande porte e compósitos (PRFV)",
+  },
+  {
+    code: "ABNT NBR 6123:2023 · FEA",
+    area: "Ações de vento, memórias de cálculo estrutural (ELU/ELS) e quadro de reações nas bases",
+  },
+  {
+    code: "ISO 9001",
+    area: "Gestão da Qualidade, rastreabilidade de materiais e Data Book completo",
+  },
+  {
+    code: "NR-10 · NR-12 · NR-13",
+    area: "Segurança Elétrica, Máquinas, Caldeiras e Vasos de Pressão",
+  },
+  {
+    code: "NR-18 · NR-33 · NR-35",
+    area: "Montagem Industrial, Espaço Confinado e Trabalho em Altura",
+  },
+  {
+    code: "CONFEA 1.137/2023 · END",
+    area: "Emissão de ART (CREA-MG), testes e análises técnicas (CNAE 71.20-1-00)",
+  },
 ];
 
 const QUALITY_PILLARS = [

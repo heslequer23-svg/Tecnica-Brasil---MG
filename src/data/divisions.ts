@@ -9,6 +9,10 @@ export interface DivisionData {
   officialLogo?: string;
   cnaes: string[];
   standards: string[];
+  normativeHighlights?: {
+    code: string;
+    detail: string;
+  }[];
   services: {
     title: string;
     detail: string;
@@ -26,45 +30,86 @@ export const DIVISIONS: DivisionData[] = [
     slug: "industrial",
     name: "Técnica Brasil - MG Industrial",
     shortName: "Industrial",
-    tagline: "Caldeiraria pesada, fabricação de spools e estruturas metálicas de grande porte",
+    tagline:
+      "Caldeiraria pesada, spools industriais, cálculo estrutural FEA e estruturas metálicas e em PRFV",
     summary:
-      "Unidade voltada à fabricação industrial pesada sob encomenda, operando pipe shops de alta capacidade para produção de spools em aço carbono, aço liga e aço inox, além de vasos, tanques, dutos e estruturas metálicas com rastreabilidade integral.",
+      "Unidade voltada à fabricação industrial pesada e engenharia estrutural sob encomenda, operando pipe shops de alta capacidade para spools em aço carbono, aço liga e aço inox, vasos, tanques, dutos e estruturas metálicas ou em compósitos (PRFV), com qualificação integral de soldagem, brasagem e fusão plástica sob ASME Seção IX (ed. 2025).",
     heroImage: "/media/obras/obra-01-torre-processo.jpg",
     heroImageAlt: "Torre de processo e estruturas industriais em planta pesada",
     officialLogo: "/media/logo-engenharia-industrial.jpg",
     cnaes: [
       "25.13-6-00 — Fabricação de obras de caldeiraria pesada",
       "33.11-2-00 — Manutenção e reparação de tanques, reservatórios metálicos e caldeiras",
+      "22.29-3-02 — Fabricação de artefatos de material plástico e compósitos (PRFV) para usos industriais",
       "25.42-0-00 — Fabricação de artigos de serralheria industrial",
+      "71.12-0-00 — Serviços de engenharia",
       "71.20-1-00 — Testes e análises técnicas",
     ],
-    standards: ["ASME Sec. VIII / IX", "AWS D1.1", "ABNT NBR 8800", "NR-13", "ISO 9001"],
+    standards: [
+      "ASME Sec. IX (ed. 2025)",
+      "ASME Sec. VIII",
+      "ASME B31",
+      "AWS D1.1",
+      "ABNT NBR 8800",
+      "ABNT NBR 6123:2023",
+      "NR-13",
+      "CONFEA 1.137/2023",
+      "ISO 9001",
+    ],
+    normativeHighlights: [
+      {
+        code: "ASME Seção IX (BPVC — ed. 2025 · vigência obrigatória desde jan/2026)",
+        detail:
+          "Define as regras para qualificar procedimentos e profissionais de soldagem, brasagem e fusão plástica, exigida por códigos de construção como ASME Seção VIII (vasos de pressão) e ASME B31 (tubulações).",
+      },
+      {
+        code: "ABNT NBR 6123:2023 · NBR 8800 · Análise FEA",
+        detail:
+          "Memórias de cálculo estrutural (ELU e ELS), ações de vento, análise estática e modal em elementos finitos e emissão de quadro de cargas e reações nas bases.",
+      },
+      {
+        code: "Resolução CONFEA nº 1.137/2023",
+        detail:
+          "Anotação de Responsabilidade Técnica (ART) registrada no CREA-MG para projetos, memórias de cálculo e fabricação de caldeiraria pesada.",
+      },
+    ],
     services: [
       {
         title: "Fabricação de Spools em Pipe Shop",
         detail:
-          "Produção seriada e sob desenho de spools de 2\" a 38\" em aço carbono, aço liga e aço inox sob Classes de Inspeção 01, 02 e 04.",
+          "Produção seriada e sob desenho de spools de 2\" a 38\" em aço carbono, aço liga e aço inox sob Classes de Inspeção 01, 02 e 04, em aderência aos códigos ASME B31 e ASME Seção IX.",
       },
       {
-        title: "Caldeiraria Pesada e Vasos",
+        title: "Caldeiraria Pesada e Vasos de Pressão",
         detail:
-          "Fabricação e recuperação de tanques, silos, chutes de transferência, dutos de grande diâmetro e equipamentos pressurizados.",
+          "Fabricação e recuperação de tanques, silos, chutes de transferência, lavadores, dutos de grande diâmetro e equipamentos pressurizados sob ASME Seção VIII e NR-13.",
       },
       {
-        title: "Estruturas Metálicas e Plataformas",
+        title: "Estruturas Metálicas e em PRFV (Compósitos)",
         detail:
-          "Detalhamento, fabricação e montagem de piperacks, mezaninos, caminhos de rolamento para pontes rolantes e passarelas industriais.",
+          "Detalhamento, fabricação e montagem de piperacks, plataformas de acesso, mezaninos, passarelas e estruturas metálicas ou em PRFV (Polímero Reforçado com Fibra de Vidro) para ambientes quimicamente agressivos.",
       },
       {
-        title: "Controle de Qualidade e Data Book",
+        title: "Engenharia Estrutural e Cálculo por Elementos Finitos (FEA)",
         detail:
-          "Rastreabilidade de corridas de material, qualificação de soldadores, ensaios não destrutivos (LP, PM, Ultrassom) e entrega de Data Book completo.",
+          "Elaboração de memórias de cálculo estrutural (ELU e ELS), simulação estática e dinâmica/modal em CAD 3D (Frame Analysis), verificação de vento (ABNT NBR 6123:2023) e quadro de reações nas bases.",
+      },
+      {
+        title: "Qualificação de Soldagem, Brasagem e Fusão Plástica",
+        detail:
+          "Qualificação de procedimentos (EPS/RQPS) e profissionais conforme ASME Seção IX (BPVC ed. 2025, obrigatória desde janeiro de 2026), cobrindo juntas metálicas e termoplásticas industriais.",
+      },
+      {
+        title: "Controle de Qualidade, END e Data Book",
+        detail:
+          "Rastreabilidade de corridas de material, ensaios não destrutivos (LP, PM, Ultrassom), emissão de ART (CONFEA nº 1.137/2023) e entrega de Data Book completo.",
       },
     ],
     deliverables: [
       "Mais de 4.984 toneladas de spools documentados em grandes contratos",
+      "Qualificação de soldagem, brasagem e fusão plástica atualizada para ASME Seção IX (ed. 2025)",
+      "Memórias de cálculo estrutural FEA, quadro de cargas nas bases e emissão de ART",
       "Experiência comprovada em refinarias (REGAP, RPBC, REVAP) e terminais (TECAB)",
-      "Equipes dimensionadas por histograma técnico de engenharia",
     ],
     featuredMetric: {
       value: "4.984 t",
@@ -135,7 +180,7 @@ export const DIVISIONS: DivisionData[] = [
       "25.39-0-02 — Serviços de tratamento e revestimento em metais",
       "33.21-0-00 — Instalação de máquinas e equipamentos industriais",
     ],
-    standards: ["ISO 2768", "ASME Sec. IX", "AWS D1.1", "NR-12", "CREA-MG / ART"],
+    standards: ["ISO 2768", "ASME Sec. IX (ed. 2025)", "ASME B31", "AWS D1.1", "NR-12", "CONFEA 1.137/2023"],
     services: [
       {
         title: "Usinagem e Tornearia de Precisão",
@@ -281,12 +326,19 @@ export const DIVISIONS: DivisionData[] = [
       "71.20-1-00 — Testes e análises técnicas",
       "78.20-5-00 — Mobilização de equipes técnicas para obras industriais",
     ],
-    standards: ["ABNT NBR 6118", "ABNT NBR 8800", "NR-18", "NR-35", "CREA-MG / ART"],
+    standards: [
+      "ABNT NBR 6118",
+      "ABNT NBR 8800",
+      "ABNT NBR 6123:2023",
+      "NR-18",
+      "NR-35",
+      "CONFEA 1.137/2023",
+    ],
     services: [
       {
         title: "Bases e Fundações para Equipamentos",
         detail:
-          "Execução de blocos de concreto armado, chumbadores de precisão e bases estruturais para máquinas rotativas, silos e tanques.",
+          "Execução de blocos de concreto armado, chumbadores de precisão e bases estruturais para máquinas rotativas, silos, lavadores e tanques industriais.",
       },
       {
         title: "Infraestrutura Fabril e Galpões",
@@ -294,9 +346,9 @@ export const DIVISIONS: DivisionData[] = [
           "Pisos industriais de alta resistência a carga, canaletas técnicas, drenagem industrial, bacias de contenção e fechamentos.",
       },
       {
-        title: "Interface Civil-Eletromecânica",
+        title: "Interface Civil-Eletromecânica e Quadro de Cargas",
         detail:
-          "Alinhamento direto entre projetos civis e estruturas metálicas para eliminar retrabalhos na chegada dos equipamentos em obra.",
+          "Compatibilização direta entre quadros de cargas e reações nas bases (forças e momentos gerados em cálculo estrutural) e a execução de chumbadores e fundações, eliminando retrabalhos em obra.",
       },
       {
         title: "Adequações e Reformas em Plantas Ativas",
