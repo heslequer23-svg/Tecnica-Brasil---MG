@@ -81,7 +81,17 @@ export function Footer() {
           <div>
             © {new Date().getFullYear()} Técnica Brasil MG - Ltda · CNPJ 70.204.766/0001-73. Todos os direitos reservados.
           </div>
-          <div>Araxá - MG · Atuação Nacional</div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/privacidade" className="transition-colors hover:text-cyan-tech">
+              Política de Privacidade (LGPD)
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/termos" className="transition-colors hover:text-cyan-tech">
+              Termos de Uso
+            </Link>
+            <span aria-hidden="true">·</span>
+            <span>Araxá - MG · Atuação Nacional</span>
+          </div>
         </div>
       </div>
     </footer>

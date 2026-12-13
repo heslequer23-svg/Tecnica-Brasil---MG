@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import {
   MapPin,
   Clock,
@@ -919,8 +920,11 @@ export function ContactSection({
                       SIGILO TÉCNICO ASSEGURADO (NDA) · LGPD
                     </span>
                     <span className="mt-0.5 block text-[11px] leading-snug text-ink-muted">
-                      Dados tratados exclusivamente para análise técnica e retorno comercial (Lei nº
-                      13.709/2018).
+                      Dados tratados exclusivamente para análise técnica e retorno comercial conforme nossa{" "}
+                      <Link href="/privacidade" className="font-medium text-navy underline hover:text-cyan-dark">
+                        Política de Privacidade (LGPD)
+                      </Link>
+                      .
                     </span>
                   </div>
 
