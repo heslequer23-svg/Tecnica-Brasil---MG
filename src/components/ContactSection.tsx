@@ -12,7 +12,15 @@ import {
   CheckSquare,
   AlertTriangle,
   ArrowRight,
+  Send,
+  Copy,
+  Check,
+  MessageSquare,
 } from "lucide-react";
+
+const ALLOWED_EXTENSIONS = [".pdf", ".dwg", ".step", ".stp", ".dxf", ".igs", ".zip"];
+const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
+const RFQ_ENDPOINT = process.env.NEXT_PUBLIC_RFQ_ENDPOINT || "";
 
 interface ContactSectionProps {
   selectedSpecialty: string;
@@ -55,12 +63,19 @@ export function ContactSection({
   const announcerRef = useRef<HTMLDivElement | null>(null);
 
   const [attachment, setAttachment] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<"webhook" | "direct" | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [submittedProtocol, setSubmittedProtocol] = useState<string | null>(null);
   const [formSummary, setFormSummary] = useState<{
     name: string;
     company: string;
+    email: string;
+    phone: string;
     specialty: string;
     segment: string;
+    scope: string;
     fileName?: string;
   } | null>(null);
 
@@ -216,17 +231,71 @@ export function ContactSection({
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
+    setFileError(null);
+    if (!file) {
+      setAttachment(null);
+      return;
+    }
+
+    const lowerName = file.name.toLowerCase();
+    const validExt = ALLOWED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+    if (!validExt) {
+      setFileError("Formato não permitido. Utilize PDF, DWG, STEP (STP), DXF, IGS ou ZIP.");
+      setAttachment(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      setFileError("Arquivo excede o limite de 25 MB. Comprima em ZIP ou envie link no escopo.");
+      setAttachment(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
     setAttachment(file);
   };
 
   const handleRemoveFile = () => {
     setAttachment(null);
+    setFileError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const buildFormattedDossier = (
+    protocol: string,
+    summary: {
+      name: string;
+      company: string;
+      email: string;
+      phone: string;
+      specialty: string;
+      segment: string;
+      scope: string;
+      fileName?: string;
+    }
+  ) => {
+    const lines = [
+      `SOLICITACAO DE COTACAO TECNICA — ${protocol}`,
+      `Tecnica Brasil - MG Industrial (CNPJ 70.204.766/0001-73)`,
+      `--------------------------------------------------`,
+      `Responsavel: ${summary.name}`,
+      `Empresa / Planta: ${summary.company}`,
+      `E-mail: ${summary.email}`,
+      `Telefone / WhatsApp: ${summary.phone}`,
+      `Especialidade: ${summary.specialty}`,
+      `Segmento Industrial: ${summary.segment}`,
+      summary.fileName ? `Anexo de Referencia: ${summary.fileName}` : `Anexo de Referencia: Nenhum`,
+      `--------------------------------------------------`,
+      `Escopo Tecnico:`,
+      summary.scope,
+    ];
+    return lines.join("\n");
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.checkValidity()) {
@@ -236,20 +305,71 @@ export function ContactSection({
 
     const data = new FormData(form);
     const randomCode = Math.floor(1000 + Math.random() * 9000);
-    setSubmittedProtocol(`TB-MG-2026-${randomCode}`);
-    setFormSummary({
-      name: String(data.get("name") || ""),
-      company: String(data.get("company") || ""),
+    const protocol = `TB-MG-2026-${randomCode}`;
+    const summary = {
+      name: String(data.get("name") || "").trim(),
+      company: String(data.get("company") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
       specialty: String(data.get("specialty") || selectedSpecialty),
       segment: String(data.get("segment") || selectedSegment),
+      scope: String(data.get("scope") || "").trim(),
       fileName: attachment?.name,
-    });
+    };
+
+    setSubmitting(true);
+    let sentViaWebhook = false;
+
+    if (RFQ_ENDPOINT) {
+      try {
+        const payload = new FormData();
+        payload.append("protocol", protocol);
+        payload.append("name", summary.name);
+        payload.append("company", summary.company);
+        payload.append("email", summary.email);
+        payload.append("phone", summary.phone);
+        payload.append("specialty", summary.specialty);
+        payload.append("segment", summary.segment);
+        payload.append("scope", summary.scope);
+        if (attachment) payload.append("technicalFile", attachment);
+
+        const res = await fetch(RFQ_ENDPOINT, {
+          method: "POST",
+          body: payload,
+          headers: { Accept: "application/json" },
+        });
+        if (res.ok) {
+          sentViaWebhook = true;
+        }
+      } catch {
+        sentViaWebhook = false;
+      }
+    }
+
+    setSubmitting(false);
+    setDeliveryStatus(sentViaWebhook ? "webhook" : "direct");
+    setSubmittedProtocol(protocol);
+    setFormSummary(summary);
+  };
+
+  const handleCopySummary = async () => {
+    if (!submittedProtocol || !formSummary) return;
+    try {
+      await navigator.clipboard.writeText(buildFormattedDossier(submittedProtocol, formSummary));
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2500);
+    } catch {
+      setCopiedSummary(false);
+    }
   };
 
   const handleReset = () => {
     setSubmittedProtocol(null);
     setFormSummary(null);
     setAttachment(null);
+    setFileError(null);
+    setDeliveryStatus(null);
+    setCopiedSummary(false);
   };
 
   return (
@@ -393,7 +513,11 @@ export function ContactSection({
               <div className="p-8 sm:p-10" role="status" aria-live="polite">
                 <div className="inline-flex items-center gap-2 border border-navy bg-navy px-3 py-1.5 font-tech text-xs font-semibold tracking-[0.14em] text-white uppercase">
                   <CheckSquare strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
-                  <span>SOLICITAÇÃO REGISTRADA</span>
+                  <span>
+                    {deliveryStatus === "webhook"
+                      ? "SOLICITAÇÃO ENVIADA À ENGENHARIA"
+                      : "DOSSIÊ TÉCNICO PRONTO PARA ENVIO"}
+                  </span>
                 </div>
 
                 <h3 className="mt-5 font-display text-2xl font-extrabold text-navy uppercase">
@@ -402,17 +526,71 @@ export function ContactSection({
 
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                   A especificação técnica de <strong className="text-navy">{formSummary.name}</strong>{" "}
-                  ({formSummary.company}) foi registrada para análise na especialidade{" "}
+                  ({formSummary.company}) foi estruturada para a especialidade{" "}
                   <strong className="text-navy">{formSummary.specialty}</strong> — segmento{" "}
                   <strong className="text-navy">{formSummary.segment}</strong>.
+                  {deliveryStatus !== "webhook" &&
+                    " Escolha abaixo o canal imediato para encaminhar este protocolo à nossa equipe comercial."}
                 </p>
 
                 {formSummary.fileName && (
-                  <div className="mt-4 inline-flex items-center gap-2 border border-line bg-surface-tech px-3 py-2 font-tech text-xs text-navy">
-                    <FileText strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
-                    <span>ANEXO RECEBIDO: {formSummary.fileName}</span>
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border border-line bg-surface-tech px-3.5 py-2.5 text-xs text-navy">
+                    <FileText strokeWidth={1.5} className="h-4 w-4 shrink-0 text-cyan-tech" />
+                    <span className="font-tech font-semibold">
+                      DESENHO SELECIONADO: {formSummary.fileName}
+                    </span>
+                    {deliveryStatus !== "webhook" && (
+                      <span className="text-ink-muted">
+                        (anexe o arquivo diretamente no e-mail ou WhatsApp ao concluir o envio)
+                      </span>
+                    )}
                   </div>
                 )}
+
+                {/* Direct Real Dispatch Actions */}
+                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <a
+                    href={`mailto:comercial@tecnicabrasilmg.com.br?subject=${encodeURIComponent(
+                      `Cotação Técnica [${submittedProtocol}] — ${formSummary.company} (${formSummary.specialty})`
+                    )}&body=${encodeURIComponent(
+                      buildFormattedDossier(submittedProtocol, formSummary)
+                    )}`}
+                    className="inline-flex items-center justify-center gap-2 border border-navy bg-navy px-4 py-3 font-tech text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted"
+                  >
+                    <Send strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-tech" />
+                    <span>Enviar por E-mail</span>
+                  </a>
+
+                  <a
+                    href={`https://wa.me/5512982063230?text=${encodeURIComponent(
+                      buildFormattedDossier(submittedProtocol, formSummary)
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 border border-cyan-tech bg-cyan-tech/10 px-4 py-3 font-tech text-xs font-semibold tracking-[0.08em] text-navy uppercase transition-colors hover:bg-cyan-tech hover:text-navy"
+                  >
+                    <MessageSquare strokeWidth={1.5} className="h-3.5 w-3.5 text-navy" />
+                    <span>Enviar via WhatsApp</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex items-center justify-center gap-2 border border-line bg-surface-tech px-4 py-3 font-tech text-xs font-semibold tracking-[0.08em] text-navy uppercase transition-colors hover:border-navy"
+                  >
+                    {copiedSummary ? (
+                      <>
+                        <Check strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-dark" />
+                        <span>Resumo Copiado</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-dark" />
+                        <span>Copiar Resumo</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 <div className="mt-8 grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-3">
                   <div className="border border-line bg-surface-tech p-3.5">
@@ -721,19 +899,35 @@ export function ContactSection({
                       </label>
                     )}
                   </div>
+                  {fileError && (
+                    <div
+                      role="alert"
+                      className="mt-2 flex items-center gap-1.5 text-xs font-medium text-danger"
+                    >
+                      <AlertTriangle strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0" />
+                      <span>{fileError}</span>
+                    </div>
+                  )}
                 </div>
 
-                {/* Submit Bar */}
+                {/* LGPD & Submit Bar */}
                 <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
-                  <span className="font-tech text-[10px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
-                    SIGILO TÉCNICO ASSEGURADO (NDA)
-                  </span>
+                  <div className="max-w-sm">
+                    <span className="block font-tech text-[10px] font-semibold tracking-[0.12em] text-navy uppercase">
+                      SIGILO TÉCNICO ASSEGURADO (NDA) · LGPD
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-ink-muted">
+                      Dados tratados exclusivamente para análise técnica e retorno comercial (Lei nº
+                      13.709/2018).
+                    </span>
+                  </div>
 
                   <button
                     type="submit"
-                    className="group inline-flex w-full items-center justify-center gap-2.5 border border-navy bg-navy px-6 py-3.5 font-tech text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors duration-200 hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:w-auto"
+                    disabled={submitting}
+                    className="group inline-flex w-full items-center justify-center gap-2.5 border border-navy bg-navy px-6 py-3.5 font-tech text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors duration-200 hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech disabled:opacity-60 sm:w-auto"
                   >
-                    <span>ENVIAR COTAÇÃO TÉCNICA</span>
+                    <span>{submitting ? "PREPARANDO PROTOCOLO..." : "GERAR E ENVIAR COTAÇÃO"}</span>
                     <ArrowRight
                       strokeWidth={1.5}
                       className="h-4 w-4 text-cyan-tech transition-transform duration-200 group-hover:translate-x-0.5"

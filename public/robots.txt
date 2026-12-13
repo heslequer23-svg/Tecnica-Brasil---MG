@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heslequer23-svg.github.io/Tecnica-Brasil---MG/sitemap.xml

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#0B2240" />
+  <rect x="2" y="2" width="60" height="60" stroke="#00B4E5" stroke-width="1.5" stroke-opacity="0.55" />
+  <!-- Outer Technical Gear (#00B4E5) -->
+  <g transform="translate(32 32)">
+    <g fill="#00B4E5">
+      <rect x="-3.2" y="-25" width="6.4" height="7" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(30)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(60)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(90)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(120)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(150)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(180)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(210)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(240)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(270)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(300)" />
+      <rect x="-3.2" y="-25" width="6.4" height="7" transform="rotate(330)" />
+    </g>
+    <circle r="19.5" fill="#00B4E5" />
+    <circle r="14.5" fill="#0B2240" />
+    <!-- Trilateral Structural Rotor -->
+    <g fill="#FFFFFF">
+      <polygon points="-3.6,-15 3.6,-15 5.4,-5 -5.4,-5" />
+      <polygon points="-3.6,-15 3.6,-15 5.4,-5 -5.4,-5" transform="rotate(120)" />
+      <polygon points="-3.6,-15 3.6,-15 5.4,-5 -5.4,-5" transform="rotate(240)" />
+      <circle r="9.5" />
+    </g>
+    <!-- Negative Hexagonal Core -->
+    <polygon points="0,-5.4 4.7,-2.7 4.7,2.7 0,5.4 -4.7,2.7 -4.7,-2.7" fill="#0B2240" />
+  </g>
+</svg>

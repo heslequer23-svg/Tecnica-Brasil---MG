@@ -7,9 +7,11 @@ description: Governança multi-agente e diretrizes técnicas permanentes da Téc
 Este repositório mantém a aplicação institucional multi-página da **TÉCNICA BRASIL MG - LTDA** (`CNPJ 70.204.766/0001-73`, Travessa Santa Cruz, 1420 — Vila Fertiza, Araxá - MG, CEP 38.184-246).
 
 ## Restrições Inegociáveis
+0. **Protocolo de Aprovação Prévia (Change Control Obrigatório):** Antes de executar qualquer nova alteração de código, layout, conteúdo, norma ou infraestrutura, o agente responsável deve gerar um documento objetivo de escopo para aprovação (detalhando mudanças, arquivos afetados, normas/sigilo e impacto visual) e **aguardar autorização expressa da diretoria**.
 1. **Identidade Visual CAD:** Paleta estrita `#0B2240` (Azul-Marinho Estrutural), `#00B4E5` (Azul-Ciano Técnico), `#FFFFFF` e `#F8FAFC`. Linhas finas de `1px`, bordas retas, sem formas orgânicas, sem degradês coloridos e **ZERO emojis** em código, UI ou documentação. Ícones `lucide-react` sempre com `strokeWidth={1.5}`.
-2. **Arquitetura Multi-Página + Marca d'Água 3D:** Rotas dedicadas (`/`, `/quem-somos`, `/especialidades`, `/setores`, `/contato`) compartilhando uma única engrenagem 3D persistente em segundo plano (`BackgroundGearWatermark.tsx` em `SiteShell.tsx`), sem caixas extras ou seletores angulares 3D redundantes.
+2. **Arquitetura Multi-Página + Marca d'Água 3D:** Rotas dedicadas (`/`, `/quem-somos`, `/especialidades`, `/setores`, `/obras`, `/contato` e as 6 divisões `/divisoes/[slug]`) compartilhando uma única engrenagem 3D persistente em segundo plano (`BackgroundGearWatermark.tsx` em `SiteShell.tsx`), sem HUD artificial ou seletores angulares 3D redundantes.
 3. **Compatibilidade Dupla (Local + GitHub Pages):** Todo ativo em `public/` deve usar `assetPath("/media/...")` para funcionar tanto em `http://localhost:3000` quanto em `https://heslequer23-svg.github.io/Tecnica-Brasil---MG/`.
+4. **Sigilo Contratual (NDA):** Documentos, memórias de cálculo e desenhos enviados como referência interna nunca devem ter nomes de clientes confidenciais ou páginas proprietárias publicados no site ou no repositório.
 
 ## Esquadrão de 12 Agentes Especializados (`.agents/skills/`)
 
