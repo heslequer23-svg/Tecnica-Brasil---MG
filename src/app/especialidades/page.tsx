@@ -25,7 +25,7 @@ const SPECIALTIES = [
     fullLabel: "MOD-02 // CALDEIRARIA",
     cnae: "CNAE 25.13-6-00 · 33.11-2-00 · 22.29-3-02",
     description:
-      "Estruturas metálicas e em PRFV, spools em aço carbono, liga, inox e PEAD, tanques, filtros, vasos, trocadores, cálculo FEA e retrofit industrial.",
+      "Estruturas metálicas e em PRFV, spools (aço carbono, liga, inox e PEAD), tanques, filtros, vasos, integração de skids modulares, cálculo FEA e retrofit industrial.",
     specs: [
       {
         label: "Normas Aplicáveis",

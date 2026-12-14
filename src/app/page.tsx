@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageSquare, FileDown } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { assetPath } from "@/lib/assets";
 import { GroupUmbrellaSection } from "@/components/GroupUmbrellaSection";
@@ -104,6 +104,15 @@ export default function HomePage() {
                 >
                   <span>Ver Histórico de Obras</span>
                 </Link>
+
+                <a
+                  href={assetPath("/media/apresentacao-tecnica-brasil-mg.pdf")}
+                  download="Apresentacao-Tecnica-Brasil-MG-Industrial.pdf"
+                  className="inline-flex items-center gap-2 border border-line bg-surface-tech px-4 py-3.5 font-tech text-xs font-semibold tracking-[0.08em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                >
+                  <FileDown strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
+                  <span>Apresentação (PDF)</span>
+                </a>
               </div>
             </div>
 

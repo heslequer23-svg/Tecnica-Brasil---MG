@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
+import { ProductionHistorySection } from "@/components/ProductionHistorySection";
 
 type FilterCategory = "todos" | "refinarias" | "inox-liga" | "offshore";
 
@@ -262,6 +263,9 @@ export default function ObrasPage() {
             );
           })}
         </div>
+
+        {/* Consolidated Historical Production Chart & Table (2006-2015) */}
+        <ProductionHistorySection />
 
         {/* Filterable Project Matrix */}
         <div className="mt-14">

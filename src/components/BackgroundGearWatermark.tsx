@@ -57,7 +57,7 @@ export function BackgroundGearWatermark() {
       </div>
 
       {!reducedMotion && (
-        <div className="fixed bottom-3 left-3 z-40 sm:right-4 sm:bottom-4 sm:left-auto">
+        <div className="fixed bottom-3 left-3 z-40 sm:bottom-4 sm:left-4">
           <button
             type="button"
             onClick={togglePause}

@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { Hexagon, Triangle, Cog, ArrowRight } from "lucide-react";
+import { Hexagon, Triangle, Cog, ArrowRight, FileDown } from "lucide-react";
 import { GroupUmbrellaSection } from "@/components/GroupUmbrellaSection";
+import { assetPath } from "@/lib/assets";
 
 const PILLARS = [
   {
@@ -199,13 +200,23 @@ export default function QuemSomosPage() {
                 Conheça os histogramas reais de mão de obra e as fotos de campo das nossas obras.
               </p>
             </div>
-            <Link
-              href="/obras"
-              className="inline-flex items-center gap-2 border border-navy bg-navy px-5 py-3 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted"
-            >
-              <span>Ver Histórico de Obras</span>
-              <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={assetPath("/media/apresentacao-tecnica-brasil-mg.pdf")}
+                download="Apresentacao-Tecnica-Brasil-MG-Industrial.pdf"
+                className="inline-flex items-center gap-2 border border-line bg-surface-tech px-5 py-3 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:border-navy"
+              >
+                <FileDown strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
+                <span>Baixar Apresentação (PDF)</span>
+              </a>
+              <Link
+                href="/obras"
+                className="inline-flex items-center gap-2 border border-navy bg-navy px-5 py-3 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted"
+              >
+                <span>Ver Histórico de Obras</span>
+                <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -80,9 +80,9 @@ export const DIVISIONS: DivisionData[] = [
           "Produção seriada e sob desenho em pipe shop (2\" a 38\") com acervo de 9 faixas RQPS/EPS (P11, P5, P9, Inox 304L/317L/347, A106 Gr. B, A333 Gr. 6 e Super Austenítico) e fusão de PEAD sob ASME B31 e ASME Seção IX.",
       },
       {
-        title: "Caldeiraria Pesada e Equipamentos de Processo",
+        title: "Caldeiraria Pesada, Equipamentos de Processo e Skids Modulares",
         detail:
-          "Fabricação e recuperação de tanques, filtros, lavadores de gases, trocadores, vasos de pressão, silos, chutes e dutos de grande diâmetro conforme ASME Seção VIII e NR-13.",
+          "Fabricação e recuperação de tanques, filtros, lavadores de gases, trocadores, vasos de pressão, dutos e integração completa de skids modulares industriais (estrutura, tubulação, equipamentos e instrumentação) conforme ASME Seção VIII e NR-13.",
       },
       {
         title: "Soluções Completas em PRFV (Compósitos)",
