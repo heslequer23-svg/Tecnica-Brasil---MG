@@ -7,6 +7,8 @@ import { DIVISIONS, getDivisionBySlug } from "@/data/divisions";
 import { QualityMatrixSection } from "@/components/QualityMatrixSection";
 import { assetPath } from "@/lib/assets";
 
+const SITE_URL = "https://heslequer23-svg.github.io/Tecnica-Brasil---MG";
+
 export function generateStaticParams() {
   return DIVISIONS.map((div) => ({ slug: div.slug }));
 }
@@ -21,9 +23,16 @@ export async function generateMetadata({
   if (!division) {
     return { title: "Divisão não encontrada" };
   }
+  const pageUrl = `${SITE_URL}/divisoes/${division.slug}/`;
   return {
     title: division.name,
     description: `${division.name}: ${division.tagline}. ${division.summary}`,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      url: pageUrl,
+      title: `${division.name} | Técnica Brasil - MG Industrial`,
+      description: `${division.tagline}. ${division.summary}`,
+    },
   };
 }
 
@@ -40,9 +49,22 @@ export default async function DivisionDetailPage({
   }
 
   const otherDivisions = DIVISIONS.filter((d) => d.slug !== division.slug);
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Grupo Técnica Brasil - MG", item: `${SITE_URL}/quem-somos/` },
+      { "@type": "ListItem", position: 3, name: division.name, item: `${SITE_URL}/divisoes/${division.slug}/` },
+    ],
+  };
 
   return (
     <div className="bg-transparent">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Division Editorial Hero */}
       <section className="border-b border-line py-12 lg:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

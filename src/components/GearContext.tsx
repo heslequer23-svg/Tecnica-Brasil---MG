@@ -39,6 +39,8 @@ function routeToSectionId(pathname: string): ActiveSectionId {
   if (pathname.startsWith("/setores")) return "setores";
   if (pathname.startsWith("/obras")) return "obras";
   if (pathname.startsWith("/contato")) return "contato";
+  if (pathname.startsWith("/privacidade")) return "privacidade";
+  if (pathname.startsWith("/termos")) return "termos";
   return "hero";
 }
 
@@ -71,6 +73,8 @@ export function GearProvider({ children }: { children: React.ReactNode }) {
       setores: 170,
       obras: 220,
       contato: 280,
+      privacidade: 310,
+      termos: 335,
     };
     setFocusPart("all");
     setLockToTargetAngle(false);

@@ -52,9 +52,9 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* Executive Hero Section */}
-      <section className="border-b border-line bg-transparent py-14 lg:py-22">
+      <section className="border-b border-line bg-transparent py-8 sm:py-14 lg:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Authoritative Institutional Positioning */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 text-cyan-dark">
@@ -64,11 +64,11 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] text-navy uppercase sm:text-4xl lg:text-[46px]">
+              <h1 className="mt-4 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.02em] text-navy uppercase sm:mt-5 sm:text-4xl lg:text-[46px]">
                 Solidez estrutural e rigor técnico em cada operação.
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-6 sm:text-[17px]">
                 Com mais de 30 anos de atuação em ambientes industriais severos, a{" "}
                 <strong className="font-semibold text-navy">Técnica Brasil - MG Industrial</strong>{" "}
                 integra fabricação de spools, caldeiraria pesada, usinagem de precisão, manutenção
@@ -76,10 +76,10 @@ export default function HomePage() {
                 em todo o Brasil.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5">
                 <Link
                   href="/contato"
-                  className="group inline-flex items-center gap-2.5 border border-navy bg-navy px-6 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                  className="group inline-flex items-center gap-2 border border-navy bg-navy px-4 py-2.5 font-tech text-[11px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-xs"
                 >
                   <span>Solicitar Cotação Técnica</span>
                   <ArrowRight
@@ -92,7 +92,7 @@ export default function HomePage() {
                   href="https://wa.me/5512982063230?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20engenheiro%20da%20T%C3%A9cnica%20Brasil%20-%20MG%20Industrial%20sobre%20um%20escopo%20t%C3%A9cnico."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-cyan-tech bg-white/95 px-5 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:bg-cyan-tech hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                  className="inline-flex items-center gap-2 border border-cyan-tech bg-white/95 px-4 py-2.5 font-tech text-[11px] font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:bg-cyan-tech hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-5 sm:py-3.5 sm:text-xs"
                 >
                   <MessageSquare strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
                   <span>Fale com um Engenheiro</span>
@@ -100,7 +100,7 @@ export default function HomePage() {
 
                 <Link
                   href="/obras"
-                  className="inline-flex items-center gap-2 border border-line bg-white/95 px-5 py-3.5 font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                  className="inline-flex items-center gap-2 border border-line bg-white/95 px-4 py-2.5 font-tech text-[11px] font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-5 sm:py-3.5 sm:text-xs"
                 >
                   <span>Ver Histórico de Obras</span>
                 </Link>
@@ -108,7 +108,7 @@ export default function HomePage() {
                 <a
                   href={assetPath("/media/apresentacao-tecnica-brasil-mg.pdf")}
                   download="Apresentacao-Tecnica-Brasil-MG-Industrial.pdf"
-                  className="inline-flex items-center gap-2 border border-line bg-surface-tech px-4 py-3.5 font-tech text-xs font-semibold tracking-[0.08em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+                  className="inline-flex items-center gap-2 border border-line bg-surface-tech px-3.5 py-2.5 font-tech text-[11px] font-semibold tracking-[0.08em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-4 sm:py-3.5 sm:text-xs"
                 >
                   <FileDown strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
                   <span>Apresentação (PDF)</span>

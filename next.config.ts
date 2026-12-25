@@ -5,6 +5,9 @@ const repoBasePath = "/Tecnica-Brasil---MG";
 
 const nextConfig: NextConfig = {
   transpilePackages: ["three"],
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGitHubPages ? repoBasePath : "",
+  },
   images: {
     unoptimized: true,
   },

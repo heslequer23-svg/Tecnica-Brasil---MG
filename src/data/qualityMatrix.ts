@@ -9,12 +9,12 @@ export const RQPS_EPS_PROCEDURES: WeldingProcedure[] = [
   {
     material: "Aço Carbono — ASTM A106 Gr. B",
     pNumber: "P-No. 1 x 1",
-    processes: "GMAW (C.C.C.), Arame Tubular (FCAW), Arco Submerso (SAW), TIG (GTAW) e Eletrodo Revestido (SMAW)",
+    processes: "GMAW (C.C.C. — Curto-Circuito Controlado), Arame Tubular (FCAW), Arco Submerso (SAW), TIG (GTAW) e Eletrodo Revestido (SMAW)",
     notes: "Com e sem Tratamento Térmico de Alívio de Tensões (TTAT)",
   },
   {
     material: "Aço Carbono Baixa Temperatura — ASTM A333 Gr. 6",
-    pNumber: "P-No. 1",
+    pNumber: "P-No. 1 x 1",
     processes: "Arame Tubular (FCAW), Arco Submerso (SAW) e TIG (GTAW)",
     notes: "Serviço em baixa temperatura — com e sem TTAT",
   },
@@ -68,7 +68,8 @@ export const WELDER_PROCESSES = [
   { code: "FCAW", name: "AT — Arame Tubular (Flux-Cored)" },
   { code: "SAW", name: "AS — Arco Submerso" },
   { code: "SMAW", name: "ER — Eletrodo Revestido" },
-  { code: "PRFV / PEAD", name: "Laminação estrutural e fusão plástica (ASME Sec. IX)" },
+  { code: "PEAD", name: "Fusão plástica de termoplásticos (ASME Seção IX — Parte QF)" },
+  { code: "PRFV", name: "Laminação estrutural e compósitos (ASME RTP-1 / ABNT NBR 15708)" },
 ];
 
 export const QUALIFIED_INSPECTORS = [

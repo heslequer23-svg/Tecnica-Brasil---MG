@@ -49,6 +49,8 @@ export const DIVISIONS: DivisionData[] = [
       "ASME Sec. IX (ed. 2025)",
       "ASME Sec. VIII",
       "ASME B31",
+      "ASME RTP-1",
+      "ABNT NBR 15708",
       "AWS D1.1",
       "ABNT NBR 8800",
       "ABNT NBR 6123:2023",
@@ -115,7 +117,7 @@ export const DIVISIONS: DivisionData[] = [
       value: "4.984 t",
       label: "Em spools fabricados nos contratos documentados",
     },
-    quoteValue: "MOD-02 // CALDEIRARIA",
+    quoteValue: "MOD-02 // CALDEIRARIA & INDUSTRIAL",
   },
   {
     slug: "manutencao",
@@ -212,7 +214,7 @@ export const DIVISIONS: DivisionData[] = [
       value: "±0,01 mm",
       label: "Padrão de precisão dimensional em usinagem",
     },
-    quoteValue: "MOD-01 // USINAGEM",
+    quoteValue: "MOD-01 // USINAGEM & MECÂNICA",
   },
   {
     slug: "eletrica",
@@ -229,7 +231,7 @@ export const DIVISIONS: DivisionData[] = [
       "33.21-0-00 — Instalação de máquinas e equipamentos industriais",
       "71.12-0-00 — Serviços de engenharia",
     ],
-    standards: ["ABNT NBR 5410", "ABNT NBR 14039", "NR-10", "NR-12", "CREA-MG / ART"],
+    standards: ["ABNT NBR 5410", "ABNT NBR 14039", "ABNT NBR 5419", "NR-10", "NR-12", "NR-35", "CONFEA 1.137/2023"],
     services: [
       {
         title: "Infraestrutura Elétrica Pesada",
@@ -261,7 +263,7 @@ export const DIVISIONS: DivisionData[] = [
       value: "NR-10 / SEP",
       label: "Conformidade integral em segurança elétrica industrial",
     },
-    quoteValue: "MOD-04 // MONTAGENS ELETROMECÂNICAS",
+    quoteValue: "MOD-04 // ELÉTRICA INDUSTRIAL",
   },
   {
     slug: "automacao",
@@ -278,7 +280,7 @@ export const DIVISIONS: DivisionData[] = [
       "71.12-0-00 — Serviços de engenharia",
       "71.20-1-00 — Testes e análises técnicas",
     ],
-    standards: ["ISA", "NR-10", "NR-12", "IEC 61131", "ISO 9001"],
+    standards: ["ISA", "IEC 61131", "ABNT NBR ISO 13849", "NR-10", "NR-12", "ISO 9001"],
     services: [
       {
         title: "Montagem de Instrumentação de Campo",
@@ -310,7 +312,7 @@ export const DIVISIONS: DivisionData[] = [
       value: "100%",
       label: "Testes de malha e comissionamento rastreados",
     },
-    quoteValue: "MOD-04 // MONTAGENS ELETROMECÂNICAS",
+    quoteValue: "MOD-05 // AUTOMAÇÃO & INSTRUMENTAÇÃO",
   },
   {
     slug: "civil",
@@ -324,10 +326,11 @@ export const DIVISIONS: DivisionData[] = [
     cnaes: [
       "71.12-0-00 — Serviços de engenharia",
       "71.20-1-00 — Testes e análises técnicas",
-      "78.20-5-00 — Mobilização de equipes técnicas para obras industriais",
+      "78.20-5-00 — Locação de mão de obra técnica qualificada",
     ],
     standards: [
       "ABNT NBR 6118",
+      "ABNT NBR 6122",
       "ABNT NBR 8800",
       "ABNT NBR 6123:2023",
       "NR-18",
@@ -365,7 +368,7 @@ export const DIVISIONS: DivisionData[] = [
       value: "360°",
       label: "Integração da fundação civil à partida eletromecânica",
     },
-    quoteValue: "ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES",
+    quoteValue: "MOD-06 // CIVIL INDUSTRIAL",
   },
 ];
 

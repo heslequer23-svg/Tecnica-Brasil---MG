@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   FileSpreadsheet,
@@ -223,6 +223,20 @@ const FILTERS: { id: FilterCategory; label: string }[] = [
 export default function ObrasPage() {
   const [filter, setFilter] = useState<FilterCategory>("todos");
   const [lightboxPhoto, setLightboxPhoto] = useState<(typeof FIELD_PHOTOS)[number] | null>(null);
+  const closeLightboxRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!lightboxPhoto) return;
+    closeLightboxRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxPhoto(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxPhoto]);
 
   const visibleProjects =
     filter === "todos" ? PROJECTS : PROJECTS.filter((p) => p.category.includes(filter));
@@ -446,15 +460,16 @@ export default function ObrasPage() {
                 {lightboxPhoto.title}
               </div>
               <button
+                ref={closeLightboxRef}
                 type="button"
                 onClick={() => setLightboxPhoto(null)}
-                className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white hover:border-cyan-tech hover:text-cyan-tech"
+                className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white hover:border-cyan-tech hover:text-cyan-tech focus-visible:outline-2 focus-visible:outline-cyan-tech"
                 aria-label="Fechar ampliação"
               >
                 <X strokeWidth={1.5} className="h-4 w-4" />
               </button>
             </div>
-            <div className="bg-black">
+            <div className="bg-navy-deep">
               <img
                 src={assetPath(lightboxPhoto.src)}
                 alt={lightboxPhoto.title}

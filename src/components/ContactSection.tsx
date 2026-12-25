@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 const ALLOWED_EXTENSIONS = [".pdf", ".dwg", ".step", ".stp", ".dxf", ".igs", ".zip"];
+const DANGEROUS_DOUBLE_EXT = /\.(exe|bat|cmd|com|msi|js|mjs|cjs|vbs|ps1|sh|php|html|htm|svg)\.[a-z0-9]+$/i;
 const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
 const RFQ_ENDPOINT = process.env.NEXT_PUBLIC_RFQ_ENDPOINT || "";
 
@@ -30,15 +31,23 @@ interface ContactSectionProps {
   onChangeSegment: (val: string) => void;
 }
 
-const SPECIALTY_OPTIONS = [
-  "MOD-01 // USINAGEM",
-  "MOD-02 // CALDEIRARIA",
+export const SPECIALTY_OPTIONS = [
+  "MOD-01 // USINAGEM & MECÂNICA",
+  "MOD-02 // CALDEIRARIA & INDUSTRIAL",
   "MOD-03 // MANUTENÇÃO INDUSTRIAL",
-  "MOD-04 // MONTAGENS ELETROMECÂNICAS",
+  "MOD-04 // ELÉTRICA INDUSTRIAL",
+  "MOD-05 // AUTOMAÇÃO & INSTRUMENTAÇÃO",
+  "MOD-06 // CIVIL INDUSTRIAL",
   "ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES",
-];
+] as const;
 
-const SEGMENT_OPTIONS = [
+const LEGACY_SPECIALTY_MAP: Record<string, string> = {
+  "MOD-01 // USINAGEM": "MOD-01 // USINAGEM & MECÂNICA",
+  "MOD-02 // CALDEIRARIA": "MOD-02 // CALDEIRARIA & INDUSTRIAL",
+  "MOD-04 // MONTAGENS ELETROMECÂNICAS": "MOD-04 // ELÉTRICA INDUSTRIAL",
+};
+
+export const SEGMENT_OPTIONS = [
   "Mineração",
   "Fertilizantes",
   "Química",
@@ -47,7 +56,20 @@ const SEGMENT_OPTIONS = [
   "Papel e Celulose",
   "Energia",
   "Indústria em Geral",
-];
+] as const;
+
+export function normalizeSpecialtyParam(raw: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  const mapped = LEGACY_SPECIALTY_MAP[trimmed] || trimmed;
+  return (SPECIALTY_OPTIONS as readonly string[]).includes(mapped) ? mapped : null;
+}
+
+export function normalizeSegmentParam(raw: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  return (SEGMENT_OPTIONS as readonly string[]).includes(trimmed) ? trimmed : null;
+}
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -242,8 +264,15 @@ export function ContactSection({
 
     const lowerName = file.name.toLowerCase();
     const validExt = ALLOWED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
-    if (!validExt) {
+    if (!validExt || DANGEROUS_DOUBLE_EXT.test(lowerName)) {
       setFileError("Formato não permitido. Utilize PDF, DWG, STEP (STP), DXF, IGS ou ZIP.");
+      setAttachment(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    if (file.size === 0) {
+      setFileError("O arquivo selecionado está vazio (0 bytes). Verifique o desenho antes de anexar.");
       setAttachment(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
       return;
@@ -301,6 +330,34 @@ export function ContactSection({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+
+    const nameEl = form.elements.namedItem("name") as HTMLInputElement | null;
+    const companyEl = form.elements.namedItem("company") as HTMLInputElement | null;
+    const phoneEl = form.elements.namedItem("phone") as HTMLInputElement | null;
+    const scopeEl = form.elements.namedItem("scope") as HTMLTextAreaElement | null;
+
+    if (nameEl) {
+      nameEl.setCustomValidity(
+        nameEl.value.trim().length < 3 ? "Informe o nome completo do responsável (mínimo 3 caracteres)." : ""
+      );
+    }
+    if (companyEl) {
+      companyEl.setCustomValidity(
+        companyEl.value.trim().length < 2 ? "Informe a empresa ou planta industrial solicitante." : ""
+      );
+    }
+    if (phoneEl) {
+      const digits = phoneEl.value.replace(/\D/g, "");
+      phoneEl.setCustomValidity(
+        digits.length < 8 ? "Informe um telefone de contato válido com DDD (mínimo 8 dígitos)." : ""
+      );
+    }
+    if (scopeEl) {
+      scopeEl.setCustomValidity(
+        scopeEl.value.trim().length < 15 ? "Detalhe as especificações técnicas do projeto (mínimo 15 caracteres)." : ""
+      );
+    }
+
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -308,7 +365,8 @@ export function ContactSection({
 
     const data = new FormData(form);
     const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const protocol = `TB-MG-2026-${randomCode}`;
+    const protocolYear = new Date().getFullYear();
+    const protocol = `TB-MG-${protocolYear}-${randomCode}`;
     const summary = {
       name: String(data.get("name") || "").trim(),
       company: String(data.get("company") || "").trim(),
@@ -716,6 +774,8 @@ export function ContactSection({
                       type="text"
                       required
                       minLength={3}
+                      maxLength={120}
+                      onInput={(e) => e.currentTarget.setCustomValidity("")}
                       autoComplete="name"
                       placeholder="Eng. Carlos Andrade"
                       data-error={`${nameId}-err`}
@@ -741,6 +801,8 @@ export function ContactSection({
                       type="text"
                       required
                       minLength={2}
+                      maxLength={120}
+                      onInput={(e) => e.currentTarget.setCustomValidity("")}
                       autoComplete="organization"
                       placeholder="Mineradora / Siderúrgica / Indústria"
                       data-error={`${companyId}-err`}
@@ -797,6 +859,9 @@ export function ContactSection({
                       type="tel"
                       required
                       minLength={8}
+                      maxLength={24}
+                      pattern="[0-9()+.\-\s]{8,24}"
+                      onInput={(e) => e.currentTarget.setCustomValidity("")}
                       autoComplete="tel"
                       placeholder="(34) 99999-0000"
                       aria-describedby={`${phoneId}-hint`}
@@ -827,6 +892,8 @@ export function ContactSection({
                     rows={4}
                     required
                     minLength={15}
+                    maxLength={2500}
+                    onInput={(e) => e.currentTarget.setCustomValidity("")}
                     placeholder="Ex.: Usinagem e recuperação de eixo em aço SAE 4340 ou caldeiraria pesada para parada programada em Araxá/MG..."
                     aria-describedby={`${scopeId}-hint`}
                     data-error={`${scopeId}-err`}
@@ -847,7 +914,7 @@ export function ContactSection({
                     Anexar Projeto / Desenho Técnico (PDF, DWG, STEP)
                   </label>
 
-                  <div className="mt-1.5 border border-dashed border-slate-300 bg-surface-tech p-4 transition-colors hover:border-cyan-tech">
+                  <div className="mt-1.5 border border-dashed border-slate-300 bg-surface-tech p-4 transition-colors hover:border-cyan-tech focus-within:border-navy focus-within:outline-2 focus-within:outline-cyan-tech">
                     <input
                       ref={fileInputRef}
                       id={fileId}
@@ -892,7 +959,7 @@ export function ContactSection({
                               SELECIONAR DESENHO OU MEMORIAL
                             </div>
                             <div className="text-[11px] text-ink-muted">
-                              PDF, DWG, STEP (STP), DXF ou ZIP (até 25 MB)
+                              PDF, DWG, STEP (STP), DXF, IGS ou ZIP (até 25 MB)
                             </div>
                           </div>
                         </div>
@@ -902,6 +969,12 @@ export function ContactSection({
                       </label>
                     )}
                   </div>
+                  {!RFQ_ENDPOINT && (
+                    <p className="mt-1.5 text-[11px] text-ink-muted">
+                      No portal estático, o arquivo selecionado é registrado no protocolo e deve ser
+                      anexado ao confirmar o envio por e-mail ou WhatsApp.
+                    </p>
+                  )}
                   {fileError && (
                     <div
                       role="alert"

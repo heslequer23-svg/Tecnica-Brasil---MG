@@ -2,34 +2,43 @@
 
 import React from "react";
 import Link from "next/link";
-import { Crosshair, Flame, Wrench, Cpu, ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  Crosshair,
+  Flame,
+  Wrench,
+  Zap,
+  Cpu,
+  Building2,
+  ArrowUpRight,
+  ArrowRight,
+} from "lucide-react";
 
 const SPECIALTIES = [
   {
     divisionSlug: "mecanica",
-    title: "Usinagem",
-    fullLabel: "MOD-01 // USINAGEM",
+    title: "Mecânica & Usinagem",
+    fullLabel: "MOD-01 // USINAGEM & MECÂNICA",
     cnae: "CNAE 25.39-0-01 · 25.39-0-02",
     description:
       "Fabricação, engenharia reversa (nacionalização de equipamentos) e recuperação de componentes mecânicos com controle metrológico rastreado na Rede RBC.",
     specs: [
       { label: "Tolerância & Metrologia", value: "±0,01 mm com instrumentos calibrados na Rede RBC" },
       { label: "Processos", value: "Tornearia, fresamento, mandrilhamento e engenharia reversa" },
-      { label: "Entrega", value: "Relatório dimensional certificado por peça" },
+      { label: "Entrega", value: "Relatório dimensional certificado e alinhamento de rotativos" },
     ],
     icon: Crosshair,
   },
   {
     divisionSlug: "industrial",
-    title: "Caldeiraria",
-    fullLabel: "MOD-02 // CALDEIRARIA",
+    title: "Caldeiraria & Industrial",
+    fullLabel: "MOD-02 // CALDEIRARIA & INDUSTRIAL",
     cnae: "CNAE 25.13-6-00 · 33.11-2-00 · 22.29-3-02",
     description:
       "Estruturas metálicas e em PRFV, spools (aço carbono, liga, inox e PEAD), tanques, filtros, vasos, integração de skids modulares, cálculo FEA e retrofit industrial.",
     specs: [
       {
         label: "Normas Aplicáveis",
-        value: "ASME Sec. IX (ed. 2025/2026) · ASME Sec. VIII · ASME B31 · AWS D1.1 · NBR 8800 / 6123:2023",
+        value: "ASME Sec. IX (ed. 2025) · ASME Sec. VIII · ASME B31 · ASME RTP-1 · AWS D1.1 · NBR 8800 / 6123:2023",
       },
       {
         label: "Acervo RQPS / EPS",
@@ -58,17 +67,45 @@ const SPECIALTIES = [
   },
   {
     divisionSlug: "eletrica",
-    title: "Montagens Eletromecânicas",
-    fullLabel: "MOD-04 // MONTAGENS ELETROMECÂNICAS",
-    cnae: "CNAE 33.21-0-00 · 43.21-5-00",
+    title: "Elétrica Industrial",
+    fullLabel: "MOD-04 // ELÉTRICA INDUSTRIAL",
+    cnae: "CNAE 43.21-5-00 · 33.21-0-00",
     description:
-      "Instalação, alinhamento de precisão e comissionamento de equipamentos, linhas industriais, infraestrutura elétrica e sistemas eletromecânicos integrados.",
+      "Instalações elétricas industriais de média e baixa tensão, infraestrutura de cabos, painéis e CCMs, termografia, aterramento e SPDA.",
     specs: [
-      { label: "Implantação", value: "Montagem mecânica, elétrica e alinhamento" },
-      { label: "Segurança", value: "Conformidade NR-10, NR-12, NR-18, NR-33 e NR-35" },
-      { label: "Entrega", value: "Testes integrados e comissionamento assistido" },
+      { label: "Implantação", value: "Força, comando, painéis, CCMs e infraestrutura pesada" },
+      { label: "Normas", value: "ABNT NBR 5410, NBR 14039, NBR 5419 e NR-10 (Básico e SEP)" },
+      { label: "Entrega", value: "Documentação as-built, ART e comissionamento integrado" },
+    ],
+    icon: Zap,
+  },
+  {
+    divisionSlug: "automacao",
+    title: "Automação & Instrumentação",
+    fullLabel: "MOD-05 // AUTOMAÇÃO & INSTRUMENTAÇÃO",
+    cnae: "CNAE 43.21-5-00 · 71.12-0-00 · 71.20-1-00",
+    description:
+      "Montagem de instrumentação de campo, tubing em aço inox, interligação de redes e painéis CLP, testes de malha, comissionamento e retrofitting NR-12.",
+    specs: [
+      { label: "Campo & Painéis", value: "Transmissores, válvulas modulantes, redes blindadas e CLPs" },
+      { label: "Normas", value: "ISA, IEC 61131, ABNT NBR ISO 13849 e NR-12" },
+      { label: "Entrega", value: "Testes de malha ponto a ponto e partida assistida" },
     ],
     icon: Cpu,
+  },
+  {
+    divisionSlug: "civil",
+    title: "Civil Industrial",
+    fullLabel: "MOD-06 // CIVIL INDUSTRIAL",
+    cnae: "CNAE 71.12-0-00 · 71.20-1-00 · 78.20-5-00",
+    description:
+      "Bases e fundações para equipamentos pesados, chumbadores de precisão, pisos industriais de alta carga e interface civil-eletromecânica em plantas ativas.",
+    specs: [
+      { label: "Fundações & Bases", value: "Blocos de concreto armado, chumbadores e piperacks" },
+      { label: "Normas", value: "ABNT NBR 6118, NBR 6122, NBR 8800, NR-18 e NR-35" },
+      { label: "Integração", value: "Compatibilização direta com quadro de cargas estrutural" },
+    ],
+    icon: Building2,
   },
 ];
 
@@ -79,7 +116,7 @@ export default function EspecialidadesPage() {
         <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 lg:flex-row lg:items-end">
           <div>
             <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
-              Especialidades
+              Especialidades · 6 Engenharias Integradas
             </span>
             <h1 className="mt-2.5 font-display text-3xl font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-4xl">
               Soluções técnicas de engenharia pesada
@@ -87,12 +124,13 @@ export default function EspecialidadesPage() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-            Quatro especialidades integradas para fabricação, recuperação, montagem e manutenção de
-            ativos industriais sob especificações rigorosas.
+            Seis frentes integradas de engenharia para fabricação, recuperação, montagem
+            eletromecânica, automação, infraestrutura civil e manutenção industrial sob rigor
+            normativo.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SPECIALTIES.map((item) => {
             const Icon = item.icon;
             return (
@@ -162,7 +200,7 @@ export default function EspecialidadesPage() {
             <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
               A ASME Seção IX (parte do <em>Boiler and Pressure Vessel Code</em> — BPVC) estabelece
               as regras para qualificar procedimentos e profissionais de soldagem, brasagem e fusão
-              plástica. É exigida diretamente por códigos de construção como{" "}
+              plástica (PEAD). É exigida diretamente por códigos de construção como{" "}
               <strong className="font-semibold text-navy">ASME Seção VIII</strong> (vasos de
               pressão) e <strong className="font-semibold text-navy">ASME B31</strong> (tubulações
               industriais), assegurando integridade estrutural e rastreabilidade em toda junta
@@ -182,7 +220,8 @@ export default function EspecialidadesPage() {
               finitos (CAD 3D), ações de vento conforme{" "}
               <strong className="font-semibold text-navy">ABNT NBR 6123:2023</strong>, quadro de
               cargas e reações nas bases para fundações civis e emissão de ART (Resolução CONFEA nº
-              1.137/2023), abrangendo estruturas metálicas e em PRFV.
+              1.137/2023), abrangendo estruturas metálicas e compósitos em PRFV (ASME RTP-1 / ABNT
+              NBR 15708).
             </p>
           </div>
         </div>
@@ -193,7 +232,7 @@ export default function EspecialidadesPage() {
               Setores e Conformidade
             </div>
             <p className="mt-1 text-sm text-ink-muted">
-              Veja os seis grandes segmentos industriais atendidos e nossa matriz de certificações.
+              Veja os segmentos industriais atendidos e nossa matriz completa de certificações.
             </p>
           </div>
           <Link

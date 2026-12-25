@@ -30,6 +30,8 @@ const SECTION_CODES: Record<ActiveSectionId, string> = {
   setores: "SEC-03 // SETORES",
   obras: "SEC-04 // OBRAS",
   contato: "SEC-05 // CONTATO",
+  privacidade: "SEC-06 // PRIVACIDADE",
+  termos: "SEC-07 // TERMOS",
 };
 
 export function CadHudOverlay({
@@ -42,7 +44,7 @@ export function CadHudOverlay({
   darkSurface = false,
 }: CadHudOverlayProps) {
   const strokePrimary = darkSurface ? "rgba(255,255,255,0.28)" : "rgba(11,34,64,0.28)";
-  const strokeAccent = "#0099CC";
+  const strokeAccent = darkSurface ? "#00B4E5" : "#007094";
   const textFill = darkSurface ? "rgba(255,255,255,0.75)" : "rgba(11,34,64,0.74)";
 
   const shiftX = (pointer.x * 5).toFixed(1);
@@ -190,7 +192,7 @@ export function CadHudOverlay({
           textAnchor="end"
           letterSpacing="0.06em"
         >
-          TOL ±0.01MM
+          TOL ±0,01 MM
         </text>
       </svg>
     </div>

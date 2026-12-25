@@ -119,7 +119,11 @@ export function QualityMatrixSection({ variant = "light" }: QualityMatrixSection
                     >
                       {proc.material}
                     </td>
-                    <td className="px-4 py-3.5 font-tech font-semibold whitespace-nowrap text-cyan-tech">
+                    <td
+                      className={`px-4 py-3.5 font-tech font-semibold whitespace-nowrap ${
+                        isDark ? "text-cyan-tech" : "text-cyan-dark"
+                      }`}
+                    >
                       {proc.pNumber}
                     </td>
                     <td className={`px-4 py-3.5 ${isDark ? "text-slate-200" : "text-ink-muted"}`}>
@@ -211,7 +215,13 @@ export function QualityMatrixSection({ variant = "light" }: QualityMatrixSection
             <dl className={`mt-4 divide-y ${isDark ? "divide-white/10" : "divide-line"}`}>
               {WELDER_PROCESSES.map((wp) => (
                 <div key={wp.code} className="flex items-baseline justify-between gap-3 py-2">
-                  <dt className="font-tech text-xs font-semibold text-cyan-tech">{wp.code}</dt>
+                  <dt
+                    className={`font-tech text-xs font-semibold ${
+                      isDark ? "text-cyan-tech" : "text-cyan-dark"
+                    }`}
+                  >
+                    {wp.code}
+                  </dt>
                   <dd
                     className={`text-right text-xs ${
                       isDark ? "text-slate-200" : "text-ink-muted"

@@ -12,6 +12,8 @@ export type ActiveSectionId =
   | "especialidades"
   | "setores"
   | "obras"
-  | "contato";
+  | "contato"
+  | "privacidade"
+  | "termos";
 
 export type EmblemFocusPart = "all" | "core" | "rotor" | "gear";

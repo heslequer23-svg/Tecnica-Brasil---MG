@@ -38,7 +38,7 @@ const BUSINESS_LINES: BusinessLineSeries[] = [
     id: "equipamentos",
     rank: "03",
     name: "Fabricação de Equipamento de Processo",
-    color: "#0284C7",
+    color: "#007094",
     values: [8, 42, 38, 40, 52, 66, 87, 750, 410, 200],
     realized2006To2013: 1083,
     total2006To2015: 1693,
@@ -47,7 +47,7 @@ const BUSINESS_LINES: BusinessLineSeries[] = [
     id: "skids",
     rank: "04",
     name: "Fabricação e Integração de Skids",
-    color: "#64748B",
+    color: "#475569",
     values: [0, 0, 0, 20, 0, 0, 116, 84, 160, 0],
     realized2006To2013: 220,
     total2006To2015: 380,
@@ -57,6 +57,15 @@ const BUSINESS_LINES: BusinessLineSeries[] = [
 const YEAR_TOTALS = YEARS.map((_, idx) =>
   BUSINESS_LINES.reduce((acc, line) => acc + line.values[idx], 0)
 );
+const TOTAL_REALIZED_2006_2013 = BUSINESS_LINES.reduce(
+  (acc, line) => acc + line.realized2006To2013,
+  0
+);
+const TOTAL_CYCLE_2006_2015 = BUSINESS_LINES.reduce(
+  (acc, line) => acc + line.total2006To2015,
+  0
+);
+const PEAK_ANNUAL = Math.max(...YEAR_TOTALS);
 
 function formatTon(val: number): string {
   return val.toLocaleString("pt-BR");
@@ -68,10 +77,10 @@ export function ProductionHistorySection() {
 
   // SVG chart geometry
   const width = 880;
-  const height = 310;
-  const padL = 62;
+  const height = 324;
+  const padL = 66;
   const padR = 28;
-  const padT = 22;
+  const padT = 36;
   const padB = 42;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
@@ -103,19 +112,25 @@ export function ProductionHistorySection() {
             <div className="font-tech text-[10px] font-semibold text-ink-muted uppercase">
               Realizado (2006–2013)
             </div>
-            <div className="font-display text-base font-extrabold text-navy">31.612 t</div>
+            <div className="font-display text-base font-extrabold text-navy">
+              {formatTon(TOTAL_REALIZED_2006_2013)} t
+            </div>
           </div>
           <div className="border border-line bg-white px-3.5 py-2">
             <div className="font-tech text-[10px] font-semibold text-ink-muted uppercase">
               Ciclo Total (2006–2015)
             </div>
-            <div className="font-display text-base font-extrabold text-cyan-dark">41.619 t</div>
+            <div className="font-display text-base font-extrabold text-cyan-dark">
+              {formatTon(TOTAL_CYCLE_2006_2015)} t
+            </div>
           </div>
           <div className="border border-line bg-white px-3.5 py-2">
             <div className="font-tech text-[10px] font-semibold text-ink-muted uppercase">
               Pico Anual (2013)
             </div>
-            <div className="font-display text-base font-extrabold text-navy">9.365 t</div>
+            <div className="font-display text-base font-extrabold text-navy">
+              {formatTon(PEAK_ANNUAL)} t
+            </div>
           </div>
         </div>
       </div>
@@ -196,9 +211,10 @@ export function ProductionHistorySection() {
               strokeDasharray="4 4"
             />
             <text
-              x={splitX + 8}
-              y={padT + 14}
-              fill="#64748B"
+              x={width - padR - 4}
+              y={18}
+              textAnchor="end"
+              fill="#475569"
               fontSize="10"
               fontFamily="Space Grotesk, sans-serif"
               fontWeight="600"
@@ -251,8 +267,18 @@ export function ProductionHistorySection() {
               return (
                 <g
                   key={yr}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Selecionar ano ${yr}: ${formatTon(YEAR_TOTALS[idx])} toneladas`}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedYearIdx(idx)}
-                  className="cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedYearIdx(idx);
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-none"
                 >
                   <line
                     x1={x}
@@ -324,10 +350,11 @@ export function ProductionHistorySection() {
               );
             })}
 
-            {/* Unit label */}
+            {/* Unit label positioned cleanly above top tick */}
             <text
-              x={14}
-              y={padT + 8}
+              x={padL - 10}
+              y={18}
+              textAnchor="end"
               fill="#0B2240"
               fontSize="10"
               fontWeight="700"
@@ -421,8 +448,12 @@ export function ProductionHistorySection() {
                     {formatTon(tot)}
                   </td>
                 ))}
-                <td className="px-3.5 py-3 font-tech font-extrabold text-navy">31.612 t</td>
-                <td className="px-5 py-3 font-tech font-extrabold text-cyan-dark">41.619 t</td>
+                <td className="px-3.5 py-3 font-tech font-extrabold text-navy">
+                  {formatTon(TOTAL_REALIZED_2006_2013)} t
+                </td>
+                <td className="px-5 py-3 font-tech font-extrabold text-cyan-dark">
+                  {formatTon(TOTAL_CYCLE_2006_2015)} t
+                </td>
               </tr>
             </tbody>
           </table>

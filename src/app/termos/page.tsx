@@ -3,10 +3,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Scale, ArrowLeft } from "lucide-react";
 
+const PAGE_URL = "https://heslequer23-svg.github.io/Tecnica-Brasil---MG/termos/";
+
 export const metadata: Metadata = {
   title: "Termos de Uso",
   description:
     "Termos de Uso, propriedade intelectual e condições institucionais do portal da Técnica Brasil MG - Ltda (CNPJ 70.204.766/0001-73).",
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    url: PAGE_URL,
+    title: "Termos de Uso | Técnica Brasil - MG Industrial",
+  },
 };
 
 const CLAUSES = [

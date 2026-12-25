@@ -3,10 +3,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ShieldCheck, Lock, FileCheck2, Mail, ArrowLeft } from "lucide-react";
 
+const PAGE_URL = "https://heslequer23-svg.github.io/Tecnica-Brasil---MG/privacidade/";
+
 export const metadata: Metadata = {
   title: "Política de Privacidade (LGPD)",
   description:
     "Política de Privacidade e Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) da Técnica Brasil MG - Ltda (CNPJ 70.204.766/0001-73).",
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    url: PAGE_URL,
+    title: "Política de Privacidade (LGPD) | Técnica Brasil - MG Industrial",
+  },
 };
 
 const SECTIONS = [

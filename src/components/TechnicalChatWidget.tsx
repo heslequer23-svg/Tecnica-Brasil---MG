@@ -26,18 +26,20 @@ interface QuickTopic {
   reply: string;
 }
 
+const DEFAULT_SPECIALTY = "MOD-02 // CALDEIRARIA & INDUSTRIAL";
+
 const QUICK_TOPICS: QuickTopic[] = [
   {
-    id: "caldeiraria",
-    label: "Caldeiraria, Spools, PRFV e Skids",
-    specialty: "MOD-02 // CALDEIRARIA",
+    id: "industrial",
+    label: "Industrial, Spools, PRFV e Skids",
+    specialty: "MOD-02 // CALDEIRARIA & INDUSTRIAL",
     reply:
-      "Atuamos em pipe shop e caldeiraria pesada (spools 2\" a 38\" em aço carbono, liga, inox e PEAD), equipamentos e estruturas em PRFV, tanques, vasos, lavadores, trocadores e integração de skids modulares. Acervo com 9 faixas RQPS/EPS sob ASME Seção IX (ed. 2025) e ASME Seção VIII/B31.",
+      "Atuamos em pipe shop e caldeiraria pesada (spools 2\" a 38\" em aço carbono, liga, inox e PEAD), equipamentos e estruturas em PRFV (ASME RTP-1 / NBR 15708), tanques, vasos, lavadores, trocadores e integração de skids modulares. Acervo com 9 faixas RQPS/EPS sob ASME Seção IX (ed. 2025) e ASME Seção VIII/B31.",
   },
   {
-    id: "usinagem",
-    label: "Usinagem e Engenharia Reversa",
-    specialty: "MOD-01 // USINAGEM",
+    id: "mecanica",
+    label: "Mecânica e Usinagem",
+    specialty: "MOD-01 // USINAGEM & MECÂNICA",
     reply:
       "Executamos tornearia pesada, fresamento, mandrilhamento, recuperação dimensional, revestimentos e engenharia reversa (nacionalização de equipamentos) com tolerância de ±0,01 mm e instrumentos calibrados na Rede RBC.",
   },
@@ -46,21 +48,35 @@ const QUICK_TOPICS: QuickTopic[] = [
     label: "Manutenção e Parada Geral",
     specialty: "MOD-03 // MANUTENÇÃO INDUSTRIAL",
     reply:
-      "Mobilizamos equipes multidisciplinares para paradas gerais programadas (caldeiraria, mecânica, compressores, laminação e reparos em PRFV in loco), sob PGR/PCMSO rigorosos, APR e cultura de zero acidentes.",
+      "Mobilizamos equipes multidisciplinares para paradas gerais programadas (caldeiraria, mecânica, compressores, caldeiras e reparos em PRFV in loco), sob PGR/PCMSO rigorosos, APR e cultura de zero acidentes.",
   },
   {
-    id: "eletromecanica",
-    label: "Elétrica, Automação e Civil",
-    specialty: "MOD-04 // MONTAGENS ELETROMECÂNICAS",
+    id: "eletrica",
+    label: "Elétrica Industrial (NR-10)",
+    specialty: "MOD-04 // ELÉTRICA INDUSTRIAL",
     reply:
-      "Integramos montagem eletromecânica, instalações elétricas industriais (NR-10/SEP), instrumentação/CLPs e bases civis/fundações com compatibilização de quadro de cargas e chumbadores.",
+      "Executamos instalações elétricas industriais de média e baixa tensão, eletrocalhas, painéis e CCMs, termografia, SPDA/aterramento (ABNT NBR 5410, NBR 14039 e NBR 5419) com equipes habilitadas em NR-10 Básico/SEP.",
+  },
+  {
+    id: "automacao",
+    label: "Automação e Instrumentação",
+    specialty: "MOD-05 // AUTOMAÇÃO & INSTRUMENTAÇÃO",
+    reply:
+      "Realizamos montagem de instrumentação de campo, tubing em aço inox, interligação de redes e painéis CLP, testes de malha, comissionamento e retrofitting de segurança funcional (ISA, IEC 61131, NBR ISO 13849 e NR-12).",
+  },
+  {
+    id: "civil",
+    label: "Civil Industrial e Bases",
+    specialty: "MOD-06 // CIVIL INDUSTRIAL",
+    reply:
+      "Executamos bases e fundações para equipamentos pesados, chumbadores de precisão, pisos fabris e compatibilização direta com quadros de cargas e reações nas bases (ABNT NBR 6118, NBR 6122 e NBR 8800).",
   },
   {
     id: "normas",
-    label: "Normas ASME IX, RQPS e Rede RBC",
+    label: "Normas ASME IX, RQPS e RBC",
     specialty: "ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES",
     reply:
-      "Seguimos ASME Seção IX (BPVC ed. 2025 — obrigatória desde jan/2026), ASME Sec. VIII, ASME B31, AWS D1.1, ABNT NBR 8800 e NBR 6123:2023 (vento/FEA), emissão de ART (CONFEA 1.137/2023), 12 perfis de inspetores ABENDI/FBTS/ABRACO e metrologia Rede RBC.",
+      "Seguimos ASME Seção IX (BPVC ed. 2025 — obrigatória desde jan/2026), ASME Sec. VIII, ASME B31, ASME RTP-1, AWS D1.1, ABNT NBR 8800 e NBR 6123:2023 (vento/FEA), emissão de ART (CONFEA 1.137/2023), 12 perfis de inspetores ABENDI/FBTS/ABRACO e metrologia Rede RBC.",
   },
   {
     id: "contato",
@@ -74,40 +90,53 @@ const QUICK_TOPICS: QuickTopic[] = [
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   sender: "assistant",
-  text: "Canal de Triagem Técnica da Técnica Brasil - MG Industrial. Selecione um tema abaixo ou descreva seu escopo para resposta imediata e encaminhamento direto à nossa engenharia.",
+  text: "Canal de Triagem Técnica da Técnica Brasil - MG Industrial. Selecione uma das 6 engenharias abaixo ou descreva seu escopo para encaminhamento direto à nossa equipe.",
 };
 
 function resolveTechnicalReply(input: string): { text: string; specialty: string } {
   const q = input.toLowerCase();
 
-  if (/(asme|rqps|eps|solda|inspetor|abendi|fbts|abraco|rbc|metrologia|norma|art|confea|nbr)/.test(q)) {
+  // Specific engineering disciplines are evaluated BEFORE generic norms/standards
+  if (/(usinagem|torno|eixo|reversa|nacionaliza|peca|peça|fresa|flange|bucha|mancal|redutor|rotativo|alinhamento)/.test(q)) {
     return {
-      specialty: "MOD-02 // CALDEIRARIA",
-      text: "Nossa qualificação cobre ASME Seção IX (ed. 2025, obrigatória desde jan/2026), ASME Sec. VIII, ASME B31, AWS D1.1, ABNT NBR 8800 e NBR 6123:2023, 9 faixas RQPS/EPS (A106 Gr. B, A333 Gr. 6, P11, P5, P9, Inox 304L/317L/347 e Super Austenítico), 12 perfis de inspetores ABENDI/FBTS/ABRACO e instrumentos calibrados na Rede RBC.",
+      specialty: "MOD-01 // USINAGEM & MECÂNICA",
+      text: "A unidade Mecânica atende usinagem de precisão (±0,01 mm), recuperação dimensional, revestimentos anti-desgaste, alinhamento de rotativos e engenharia reversa para nacionalização de equipamentos com relatório dimensional rastreado na Rede RBC.",
     };
   }
-  if (/(prfv|fibra|pead|caldeiraria|spool|vaso|tanque|skid|lavador|trocador|retrofit|fea|calculo)/.test(q)) {
+  if (/(eletric|elétric|subestac|subestaç|painel|paineis|painéis|ccm|spda|aterramento|termograf|nr-?10|5410|14039|5419|cabo|media tensao|média tensão)/.test(q)) {
     return {
-      specialty: "MOD-02 // CALDEIRARIA",
-      text: "Nossa unidade Industrial executa caldeiraria pesada, spools (aço carbono, liga, inox e PEAD), equipamentos e tubulações em PRFV, integração de skids modulares, retrofit industrial e memórias de cálculo estrutural (ELU/ELS e análise FEA) com emissão de ART.",
+      specialty: "MOD-04 // ELÉTRICA INDUSTRIAL",
+      text: "A unidade Elétrica executa infraestrutura de cabos MT/BT, montagem e comissionamento de painéis e CCMs, termografia, aterramento e SPDA sob ABNT NBR 5410, NBR 14039, NBR 5419 e NR-10 (Básico e SEP).",
     };
   }
-  if (/(usinagem|torno|eixo|reversa|nacionaliza|peca|peça|fresa)/.test(q)) {
+  if (/(automac|automaç|clp|plc|instrument|malha|valvula|válvula|transmissor|tubing|sensor|supervis|iec 61131|13849|nr-?12)/.test(q)) {
     return {
-      specialty: "MOD-01 // USINAGEM",
-      text: "A unidade Mecânica atende usinagem de precisão (±0,01 mm), recuperação dimensional, revestimentos anti-desgaste e engenharia reversa para nacionalização de equipamentos com relatório dimensional rastreado na Rede RBC.",
+      specialty: "MOD-05 // AUTOMAÇÃO & INSTRUMENTAÇÃO",
+      text: "A unidade de Automação executa montagem de instrumentação de campo, tubing em aço inox, interligação de redes e painéis CLP, testes de malha, comissionamento e retrofitting de segurança conforme ISA, IEC 61131 e NR-12.",
     };
   }
-  if (/(parada|manuten|compressor|caldeira|preventiva|corretiva|pgr|pcmso|seguranca|segurança)/.test(q)) {
+  if (/(civil|base|fundac|fundaç|chumbador|concreto|piso industrial|galpao|galpão|bacia de contenc|6118|6122)/.test(q)) {
+    return {
+      specialty: "MOD-06 // CIVIL INDUSTRIAL",
+      text: "A unidade Civil executa bases e fundações em concreto armado, chumbadores de precisão, pisos industriais e compatibilização de quadros de cargas e reações nas bases conforme ABNT NBR 6118, NBR 6122 e NR-18/35.",
+    };
+  }
+  if (/(parada|manuten|compressor|caldeira|preventiva|preditiva|corretiva|residente|pgr|pcmso|seguranca|segurança|nr-?33|nr-?35)/.test(q)) {
     return {
       specialty: "MOD-03 // MANUTENÇÃO INDUSTRIAL",
-      text: "Atuamos em paradas gerais industriais e manutenção contínua (mecânica, caldeiraria, compressores e reparos em PRFV), com equipes habilitadas em todas as NRs, PGR/PCMSO rigorosos e foco em zero acidentes.",
+      text: "A unidade de Manutenção atua em paradas gerais industriais e contratos contínuos (mecânica, caldeiraria, caldeiras, compressores e reparos em PRFV), com equipes habilitadas em todas as NRs, PGR/PCMSO rigorosos e meta de zero acidentes.",
     };
   }
-  if (/(eletric|elétric|automac|automaç|clp|instrument|civil|base|fundac|fundaç|chumbador)/.test(q)) {
+  if (/(prfv|fibra|pead|caldeiraria|spool|vaso|tanque|skid|lavador|trocador|retrofit|fea|calculo|cálculo|nr-?13|rtp-1|15708)/.test(q)) {
     return {
-      specialty: "MOD-04 // MONTAGENS ELETROMECÂNICAS",
-      text: "Integramos Elétrica (NR-10/SEP, painéis e CCMs), Automação (instrumentação de campo, malhas e CLPs) e Civil industrial (bases de equipamentos, chumbadores e compatibilização de quadros de carga).",
+      specialty: "MOD-02 // CALDEIRARIA & INDUSTRIAL",
+      text: "Nossa unidade Industrial executa caldeiraria pesada, spools (aço carbono, liga, inox e PEAD), equipamentos e tubulações em PRFV (ASME RTP-1 / NBR 15708), integração de skids modulares, retrofit industrial e memórias de cálculo estrutural (ELU/ELS e análise FEA) com emissão de ART.",
+    };
+  }
+  if (/(asme|rqps|eps|solda|inspetor|abendi|fbts|abraco|rbc|metrologia|norma|art|confea|nbr)/.test(q)) {
+    return {
+      specialty: "ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES",
+      text: "Nossa qualificação cobre ASME Seção IX (ed. 2025, obrigatória desde jan/2026), ASME Sec. VIII, ASME B31, ASME RTP-1, AWS D1.1, ABNT NBR 8800 e NBR 6123:2023, 9 faixas RQPS/EPS, 12 perfis de inspetores ABENDI/FBTS/ABRACO, emissão de ART (CONFEA 1.137/2023) e metrologia Rede RBC.",
     };
   }
   if (/(cnpj|araxa|araxá|enderec|endereç|email|e-mail|telefone|whatsapp|horario|horário)/.test(q)) {
@@ -127,14 +156,35 @@ export function TechnicalChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
-  const [detectedSpecialty, setDetectedSpecialty] = useState("MOD-02 // CALDEIRARIA");
+  const [detectedSpecialty, setDetectedSpecialty] = useState(DEFAULT_SPECIALTY);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (open) {
       endRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, open]);
+
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        requestAnimationFrame(() => triggerRef.current?.focus());
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const handleClose = () => {
+    setOpen(false);
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  };
 
   const handleSelectTopic = (topic: QuickTopic) => {
     const ts = Date.now().toString();
@@ -164,12 +214,14 @@ export function TechnicalChatWidget() {
   const handleReset = () => {
     setMessages([INITIAL_MESSAGE]);
     setInput("");
+    setDetectedSpecialty(DEFAULT_SPECIALTY);
   };
 
   const userNotes = messages
     .filter((m) => m.sender === "user")
     .map((m) => `- ${m.text}`)
-    .join("\n");
+    .join("\n")
+    .slice(0, 1200);
 
   const handoffBody = userNotes
     ? `Olá, iniciei uma triagem técnica no portal da Técnica Brasil - MG Industrial (${detectedSpecialty}):\n${userNotes}\n\nGostaria de falar com a engenharia.`
@@ -179,9 +231,10 @@ export function TechnicalChatWidget() {
     <div className="fixed right-3 bottom-3 z-50 sm:right-4 sm:bottom-4">
       {open ? (
         <div
+          id="tech-chat-dialog"
           role="dialog"
           aria-label="Atendimento e Triagem Técnica"
-          className="flex h-[520px] max-h-[82vh] w-[calc(100vw-1.5rem)] max-w-[390px] flex-col border border-navy bg-white shadow-xl"
+          className="flex h-[540px] max-h-[84vh] w-[calc(100vw-1.5rem)] max-w-[400px] flex-col border border-navy bg-white shadow-xl"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/15 bg-navy px-4 py-3 text-white">
@@ -208,7 +261,7 @@ export function TechnicalChatWidget() {
               </button>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={handleClose}
                 aria-label="Fechar atendimento técnico"
                 className="inline-flex h-7 w-7 items-center justify-center border border-white/20 text-slate-200 transition-colors hover:border-cyan-tech hover:text-cyan-tech"
               >
@@ -239,7 +292,7 @@ export function TechnicalChatWidget() {
             {/* Quick Topics */}
             <div className="pt-1">
               <div className="mb-2 font-tech text-[10px] font-semibold tracking-[0.12em] text-ink-muted uppercase">
-                Atalhos técnicos
+                Atalhos por engenharia
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {QUICK_TOPICS.map((topic) => (
@@ -280,7 +333,7 @@ export function TechnicalChatWidget() {
             </a>
             <Link
               href={`/contato?especialidade=${encodeURIComponent(detectedSpecialty)}`}
-              onClick={() => setOpen(false)}
+              onClick={handleClose}
               className="flex items-center justify-center gap-1 px-2 py-2 font-tech font-semibold text-navy uppercase transition-colors hover:bg-navy hover:text-white"
             >
               <FileText strokeWidth={1.5} className="h-3 w-3 text-cyan-dark" />
@@ -294,8 +347,10 @@ export function TechnicalChatWidget() {
               Descreva seu escopo ou dúvida técnica
             </label>
             <input
+              ref={inputRef}
               id="tech-chat-input"
               type="text"
+              maxLength={400}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Digite sua dúvida técnica ou escopo..."
@@ -309,17 +364,35 @@ export function TechnicalChatWidget() {
               <Send strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-tech" />
             </button>
           </form>
+
+          {/* LGPD & Local Processing Notice */}
+          <div className="border-t border-line bg-surface-tech px-3 py-1.5 text-[10px] leading-snug text-ink-muted">
+            Triagem local sem armazenamento em servidor. Ao encaminhar por WhatsApp ou e-mail,
+            aplica-se nossa{" "}
+            <Link
+              href="/privacidade"
+              onClick={handleClose}
+              className="font-semibold text-navy underline hover:text-cyan-dark"
+            >
+              Política de Privacidade (LGPD)
+            </Link>
+            .
+          </div>
         </div>
       ) : (
         <button
+          ref={triggerRef}
           type="button"
           onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-controls="tech-chat-dialog"
           aria-label="Abrir atendimento técnico"
-          className="group inline-flex items-center gap-2.5 border border-cyan-tech bg-navy px-4 py-2.5 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase shadow-md transition-colors hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech"
+          className="group inline-flex items-center gap-2 border border-cyan-tech bg-navy px-3.5 py-2 font-tech text-[11px] font-semibold tracking-[0.1em] text-white uppercase shadow-md transition-colors hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-xs"
         >
           <span className="h-2 w-2 bg-cyan-tech" aria-hidden="true" />
           <MessageSquare strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
-          <span>Atendimento Técnico</span>
+          <span className="hidden sm:inline">Atendimento Técnico</span>
+          <span className="sm:hidden">Engenharia</span>
         </button>
       )}
     </div>
