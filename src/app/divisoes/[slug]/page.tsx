@@ -2,8 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
-import { DIVISIONS, getDivisionBySlug } from "@/data/divisions";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Layers } from "lucide-react";
+import { DIVISIONS, PRFV_CATALOG_PRODUCTS, getDivisionBySlug } from "@/data/divisions";
 import { QualityMatrixSection } from "@/components/QualityMatrixSection";
 import { assetPath } from "@/lib/assets";
 
@@ -129,11 +129,21 @@ export default async function DivisionDetailPage({
             {/* Right: Authentic Field Photo + Key Metric */}
             <div className="lg:col-span-6">
               <div className="border border-line bg-white">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-navy-deep">
+                <div
+                  className={`aspect-[16/10] w-full overflow-hidden ${
+                    division.heroImageFit === "contain" ? "bg-surface-tech p-2" : "bg-navy-deep"
+                  }`}
+                >
                   <img
                     src={assetPath(division.heroImage)}
                     alt={division.heroImageAlt}
-                    className="h-full w-full object-cover"
+                    className={
+                      division.heroImageFit === "contain"
+                        ? "h-full w-full object-contain"
+                        : `h-full w-full object-cover ${
+                            division.heroImagePosition === "top" ? "object-top" : "object-center"
+                          }`
+                    }
                   />
                 </div>
 
@@ -281,6 +291,160 @@ export default async function DivisionDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Division Field & Technical Execution Gallery */}
+      {division.fieldGallery && division.fieldGallery.length > 0 && (
+        <section className="border-b border-line bg-white/90 py-14 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
+                Execução em Oficina e Campo
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-3xl">
+                Registros técnicos da unidade {division.shortName}
+              </h2>
+            </div>
+
+            <div
+              className={`mt-10 grid grid-cols-1 gap-6 ${
+                division.fieldGallery.length >= 3
+                  ? "md:grid-cols-2 lg:grid-cols-3"
+                  : division.fieldGallery.length === 2
+                    ? "md:grid-cols-2"
+                    : "max-w-3xl"
+              }`}
+            >
+              {division.fieldGallery.map((item) => (
+                <article
+                  key={item.title}
+                  className="flex flex-col border border-line bg-white"
+                >
+                  <div
+                    className={`w-full overflow-hidden border-b border-line bg-navy-deep ${
+                      division.fieldGallery && division.fieldGallery.length === 2
+                        ? "h-[360px] sm:h-[380px]"
+                        : item.orientation === "portrait"
+                          ? "h-[360px] sm:h-[400px]"
+                          : "aspect-[4/3]"
+                    }`}
+                  >
+                    <img
+                      src={assetPath(item.image)}
+                      alt={item.alt}
+                      className={
+                        item.orientation === "portrait"
+                          ? "h-full w-full object-contain"
+                          : "h-full w-full object-cover"
+                      }
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-display text-base font-extrabold text-navy uppercase">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                      {item.caption}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PRFV Technical Product Catalog — Line GI-38-38 (Industrial Division) */}
+      {division.slug === "industrial" && (
+        <section id="catalogo-prfv" className="border-b border-line bg-white/95 py-14 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-2 text-cyan-dark">
+                  <Layers strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" aria-hidden="true" />
+                  <span className="font-tech text-xs font-semibold tracking-[0.14em] uppercase">
+                    Catálogo Técnico de Compósitos · PRFV (Fibra de Vidro)
+                  </span>
+                </div>
+                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-navy uppercase sm:text-3xl">
+                  Linha de produtos em PRFV — Modelo GI-38-38
+                </h2>
+              </div>
+
+              <Link
+                href={`/contato?especialidade=${encodeURIComponent(division.quoteValue)}`}
+                className="inline-flex shrink-0 items-center gap-2 border border-navy bg-navy px-5 py-3 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted"
+              >
+                <span>Solicitar Cotação — Linha GI-38-38</span>
+                <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
+              {PRFV_CATALOG_PRODUCTS.map((product) => (
+                <article
+                  key={product.code}
+                  className="flex flex-col justify-between border border-line bg-white"
+                >
+                  <div>
+                    <div className="flex items-center justify-between border-b border-line bg-surface-tech px-5 py-3">
+                      <span className="font-tech text-[11px] font-semibold tracking-[0.12em] text-cyan-dark uppercase">
+                        {product.code}
+                      </span>
+                      <span className="font-tech text-[11px] font-semibold text-navy uppercase">
+                        Malha {product.mesh} · {product.thickness}
+                      </span>
+                    </div>
+
+                    <div className="aspect-[4/3] w-full border-b border-line bg-white p-4">
+                      <img
+                        src={assetPath(product.image)}
+                        alt={product.alt}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+
+                    <div className="p-6">
+                      <h3 className="font-display text-lg font-extrabold text-navy uppercase">
+                        {product.name}
+                      </h3>
+                      <p className="mt-1 text-xs font-medium text-cyan-dark">{product.subtitle}</p>
+
+                      <dl className="mt-5 divide-y divide-line border-t border-b border-line text-xs">
+                        <div className="grid grid-cols-12 gap-2 py-2.5">
+                          <dt className="col-span-4 font-tech font-semibold text-ink-muted uppercase">
+                            Dimensões
+                          </dt>
+                          <dd className="col-span-8 font-medium text-navy">{product.dimensions}</dd>
+                        </div>
+                        <div className="grid grid-cols-12 gap-2 py-2.5">
+                          <dt className="col-span-4 font-tech font-semibold text-ink-muted uppercase">
+                            Espessura / Malha
+                          </dt>
+                          <dd className="col-span-8 font-medium text-navy">
+                            {product.thickness} · Malha {product.mesh}
+                          </dd>
+                        </div>
+                        <div className="grid grid-cols-12 gap-2 py-2.5">
+                          <dt className="col-span-4 font-tech font-semibold text-ink-muted uppercase">
+                            Acabamento
+                          </dt>
+                          <dd className="col-span-8 text-ink-muted">{product.finish}</dd>
+                        </div>
+                        <div className="grid grid-cols-12 gap-2 py-2.5">
+                          <dt className="col-span-4 font-tech font-semibold text-ink-muted uppercase">
+                            Aplicação
+                          </dt>
+                          <dd className="col-span-8 text-ink-muted">{product.application}</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Quality, RQPS/EPS, Inspectors & RBC Metrology Matrix for Industrial Division */}
       {division.slug === "industrial" && <QualityMatrixSection variant="light" />}

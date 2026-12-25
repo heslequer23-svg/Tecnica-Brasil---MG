@@ -127,10 +127,10 @@ function resolveTechnicalReply(input: string): { text: string; specialty: string
       text: "A unidade de Manutenção atua em paradas gerais industriais e contratos contínuos (mecânica, caldeiraria, caldeiras, compressores e reparos em PRFV), com equipes habilitadas em todas as NRs, PGR/PCMSO rigorosos e meta de zero acidentes.",
     };
   }
-  if (/(prfv|fibra|pead|caldeiraria|spool|vaso|tanque|skid|lavador|trocador|retrofit|fea|calculo|cálculo|nr-?13|rtp-1|15708)/.test(q)) {
+  if (/(prfv|fibra|gradil|degrau|gi-?38|pead|caldeiraria|spool|vaso|tanque|skid|lavador|trocador|retrofit|fea|calculo|cálculo|nr-?13|rtp-1|15708|bunker|gamagrafia|radiografia)/.test(q)) {
     return {
       specialty: "MOD-02 // CALDEIRARIA & INDUSTRIAL",
-      text: "Nossa unidade Industrial executa caldeiraria pesada, spools (aço carbono, liga, inox e PEAD), equipamentos e tubulações em PRFV (ASME RTP-1 / NBR 15708), integração de skids modulares, retrofit industrial e memórias de cálculo estrutural (ELU/ELS e análise FEA) com emissão de ART.",
+      text: "Nossa unidade Industrial executa caldeiraria pesada, spools (aço carbono, liga, inox e PEAD), produtos e estruturas em PRFV (incluindo Gradis de Piso e Degraus Modelo GI-38-38 sob ASME RTP-1 / NBR 15708), integração de skids modulares, cálculo FEA e ensaios de Gamagrafia/Radiografia com Bunker Próprio.",
     };
   }
   if (/(asme|rqps|eps|solda|inspetor|abendi|fbts|abraco|rbc|metrologia|norma|art|confea|nbr)/.test(q)) {

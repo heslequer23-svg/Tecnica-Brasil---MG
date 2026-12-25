@@ -1,3 +1,53 @@
+export interface DivisionGalleryItem {
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
+  orientation?: "landscape" | "portrait";
+}
+
+export interface PrfvProductSpec {
+  code: string;
+  name: string;
+  subtitle: string;
+  image: string;
+  alt: string;
+  dimensions: string;
+  thickness: string;
+  mesh: string;
+  finish: string;
+  application: string;
+}
+
+export const PRFV_CATALOG_PRODUCTS: PrfvProductSpec[] = [
+  {
+    code: "GI-38-38 // GRADIL",
+    name: "Gradil de Piso em PRFV — Modelo GI-38-38",
+    subtitle: "Placa moldada de alta resistência química e mecânica",
+    image: "/media/prfv/gradil-prfv-gi-38-38.jpg",
+    alt: "Desenho técnico isométrico do Gradil de Piso em PRFV Modelo GI-38-38 com dimensões 2000 x 1000 x 38 mm e malha 38 x 38 mm",
+    dimensions: "2.000 mm x 1.000 mm",
+    thickness: "38 mm",
+    mesh: "38 x 38 mm",
+    finish: "Corpo preto com camada antiderrapante em quartzo amarelo segurança na face superior",
+    application:
+      "Plataformas operacionais, passarelas, canaletas e áreas sujeitas a agentes químicos corrosivos (plantas químicas, fertilizantes, mineração e saneamento).",
+  },
+  {
+    code: "GI-38-38 // DEGRAU",
+    name: "Degrau de Escada em PRFV — Modelo GI-38-38",
+    subtitle: "Degrau estrutural em fibra de vidro com sinalização frontal",
+    image: "/media/prfv/degrau-prfv-gi-38-38.jpg",
+    alt: "Desenho técnico isométrico do Degrau de Escada em PRFV Modelo GI-38-38 com dimensões 1000 x 280 x 38 mm, malha 38 x 38 mm e espelho frontal amarelo",
+    dimensions: "1.000 mm x 280 mm",
+    thickness: "38 mm",
+    mesh: "38 x 38 mm",
+    finish: "Corpo preto com quartzo amarelo segurança na face superior e no espelho frontal",
+    application:
+      "Escadas industriais de acesso com alta visibilidade de degrau, resistência à corrosão, isolamento elétrico e segurança antiderrapante.",
+  },
+];
+
 export interface DivisionData {
   slug: string;
   name: string;
@@ -6,7 +56,10 @@ export interface DivisionData {
   summary: string;
   heroImage: string;
   heroImageAlt: string;
+  heroImageFit?: "cover" | "contain";
+  heroImagePosition?: "center" | "top";
   officialLogo?: string;
+  fieldGallery?: DivisionGalleryItem[];
   cnaes: string[];
   standards: string[];
   normativeHighlights?: {
@@ -37,6 +90,32 @@ export const DIVISIONS: DivisionData[] = [
     heroImage: "/media/obras/obra-01-torre-processo.jpg",
     heroImageAlt: "Torre de processo e estruturas industriais em planta pesada",
     officialLogo: "/media/logo-engenharia-industrial.jpg",
+    fieldGallery: [
+      {
+        title: "Tanque Industrial em PRFV — Vista Aérea de Teto Nervurado",
+        caption:
+          "Fabricação em PRFV (fibra de vidro) de grande diâmetro com teto cônico estrutural de nervuras radiais, domo central e bocais flangeados sob ASME RTP-1 / ABNT NBR 15708.",
+        image: "/media/prfv/tanque-prfv-vista-aerea.jpg",
+        alt: "Vista aérea superior de tanque industrial azul em PRFV com nervuras estruturais radiais no teto cônico e bocais flangeados",
+        orientation: "landscape",
+      },
+      {
+        title: "Costado Monolítico e Acabamento em Gelcoat Industrial",
+        caption:
+          "Estrutura monolítica em compósito PRFV com alta resistência química e mecânica, bocais laterais e superiores laminados sob medida para plantas químicas e de fertilizantes.",
+        image: "/media/prfv/tanque-prfv-costado-nervuras.jpg",
+        alt: "Vista lateral próxima de tanque industrial em PRFV azul destacando costado monolítico, teto nervurado e bocais flangeados",
+        orientation: "landscape",
+      },
+      {
+        title: "Fabricação em Pátio e Movimentação com Guindastes em Tandem",
+        caption:
+          "Base circular de moldagem e operação sincronizada de içamento e movimentação em pátio industrial para tanques e equipamentos em PRFV de grande porte.",
+        image: "/media/prfv/tanque-prfv-icamento-tandem.jpg",
+        alt: "Movimentação em tandem de tanque industrial em PRFV sobre base circular de fabricação utilizando dois guindastes",
+        orientation: "landscape",
+      },
+    ],
     cnaes: [
       "25.13-6-00 — Fabricação de obras de caldeiraria pesada",
       "33.11-2-00 — Manutenção e reparação de tanques, reservatórios metálicos e caldeiras",
@@ -102,9 +181,9 @@ export const DIVISIONS: DivisionData[] = [
           "Modernização estrutural e de processo de ativos existentes, adequação integral às normas atuais (ASME, AWS, ABNT e NRs) e extensão de vida útil operacional.",
       },
       {
-        title: "Controle de Qualidade, END, Metrologia RBC e Data Book",
+        title: "Controle de Qualidade, END, Bunker Próprio e Metrologia RBC",
         detail:
-          "Inspetores qualificados ABENDI/FBTS/ABRACO, instrumentos calibrados na Rede RBC, ensaios não destrutivos (LP, PM, Ultrassom, Estanqueidade e Radiografia), emissão de ART (CONFEA nº 1.137/2023) e Data Book completo.",
+          "Inspetores qualificados ABENDI/FBTS/ABRACO, laboratório de metrologia calibrado na Rede RBC, ensaios não destrutivos (LP, PM, Ultrassom, Estanqueidade e Gamagrafia/Radiografia com Bunker Próprio), emissão de ART (CONFEA nº 1.137/2023) e Data Book completo.",
       },
     ],
     deliverables: [
@@ -128,6 +207,24 @@ export const DIVISIONS: DivisionData[] = [
       "Especializada em garantir a continuidade operacional de grandes plantas industriais. Mobilizamos equipes multidisciplinares qualificadas para paradas gerais programadas, intervenções críticas de caldeiras, vasos, tubulações e equipamentos rotativos.",
     heroImage: "/media/obras/obra-05-inspecao-dimensional.jpg",
     heroImageAlt: "Inspeção dimensional e manutenção técnica em tubulações industriais",
+    fieldGallery: [
+      {
+        title: "Ajuste de Folga Radial em Rolamentos e Mancais",
+        caption:
+          "Conferência rigorosa de folga interna com calibre de lâminas na montagem de conjuntos rotativos durante intervenções e paradas programadas.",
+        image: "/media/divisoes/mecanica-inspecao-rolamento-mancal.jpg",
+        alt: "Inspeção de folga radial em rolamento autocompensador de rolos montado em mancal industrial",
+        orientation: "portrait",
+      },
+      {
+        title: "Inspeção Dimensional em Tubulações Industriais",
+        caption:
+          "Controle geométrico e acompanhamento em campo para garantir integridade e montagem sem retrabalho nas janelas de parada.",
+        image: "/media/obras/obra-05-inspecao-dimensional.jpg",
+        alt: "Inspeção dimensional em tubulações industriais em campo",
+        orientation: "landscape",
+      },
+    ],
     cnaes: [
       "33.11-2-00 — Manutenção e reparação de tanques, reservatórios e caldeiras",
       "33.14-7-04 — Manutenção e reparação de compressores",
@@ -177,6 +274,24 @@ export const DIVISIONS: DivisionData[] = [
     heroImage: "/media/obras/obra-03-vaso-junta-21.jpg",
     heroImageAlt: "Soldagem e controle de junta em tubulação industrial junto a vaso de pressão",
     officialLogo: "/media/logo-engenharia-mecanica.jpg",
+    fieldGallery: [
+      {
+        title: "Usinagem Pesada em Mandrilhadora / Fresadora de Grande Porte",
+        caption:
+          "Faceamento e usinagem de precisão de bases e conjuntos estruturais pesados em oficina mecânica com controle dimensional rastreado.",
+        image: "/media/divisoes/mecanica-mandrilhadora-pesada.jpg",
+        alt: "Mandrilhadora e fresadora pesada usinando base metálica industrial em oficina",
+        orientation: "portrait",
+      },
+      {
+        title: "Montagem de Rolamentos e Verificação de Folga em Mancais",
+        caption:
+          "Instalação de rolamentos autocompensadores de rolos com medição de folga radial por calibre de lâminas e alinhamento de conjuntos rotativos.",
+        image: "/media/divisoes/mecanica-inspecao-rolamento-mancal.jpg",
+        alt: "Verificação de folga radial em rolamento de rolos montado em mancal azul industrial",
+        orientation: "portrait",
+      },
+    ],
     cnaes: [
       "25.39-0-01 — Serviços de usinagem, tornearia e solda",
       "25.39-0-02 — Serviços de tratamento e revestimento em metais",
@@ -223,8 +338,9 @@ export const DIVISIONS: DivisionData[] = [
     tagline: "Instalações elétricas industriais, subestações, força, comando e adequação NR-10",
     summary:
       "Engenharia elétrica aplicada a ambientes industriais de média e baixa tensão. Executamos infraestrutura de cabos, montagem de painéis, interligação de motores, iluminação fabril e manutenção elétrica corretiva e preventiva.",
-    heroImage: "/media/obras/obra-04-plataforma-tubulacao.jpg",
-    heroImageAlt: "Infraestrutura eletromecânica e suportação industrial em planta",
+    heroImage: "/media/divisoes/eletrica-inspecao-painel.jpg",
+    heroImageAlt: "Engenheiro eletricista realizando medição técnica em painel elétrico industrial com EPIs e multímetro",
+    heroImagePosition: "top",
     officialLogo: "/media/logo-engenharia-eletrica.jpg",
     cnaes: [
       "43.21-5-00 — Instalação e manutenção elétrica",
@@ -272,8 +388,19 @@ export const DIVISIONS: DivisionData[] = [
     tagline: "Instrumentação industrial, malhas de controle e integração de sistemas produtivos",
     summary:
       "Unidade voltada à modernização e confiabilidade de processos industriais, atuando na montagem de instrumentação de campo, interligação de válvulas e sensores, painéis de comando e comissionamento de malhas automatizadas.",
-    heroImage: "/media/obras/obra-02-manifold-juntas.jpg",
-    heroImageAlt: "Manifold industrial com válvulas, instrumentação de campo e linhas de processo",
+    heroImage: "/media/divisoes/automacao-scada-cip.jpg",
+    heroImageAlt: "Tela de sistema supervisório SCADA Central CIP-2 com rotas automatizadas, tanques, válvulas e instrumentos de processo em tempo real",
+    heroImageFit: "contain",
+    fieldGallery: [
+      {
+        title: "Instrumentação de Campo e Manifolds de Processo",
+        caption:
+          "Montagem de transmissores, válvulas de controle, tubing em aço inox e interligação completa de linhas industriais.",
+        image: "/media/obras/obra-02-manifold-juntas.jpg",
+        alt: "Manifold industrial com válvulas e linhas de processo",
+        orientation: "landscape",
+      },
+    ],
     cnaes: [
       "43.21-5-00 — Instalação e manutenção elétrica",
       "33.21-0-00 — Instalação de máquinas e equipamentos industriais",
@@ -321,8 +448,8 @@ export const DIVISIONS: DivisionData[] = [
     tagline: "Infraestrutura fabril, bases de equipamentos pesados e obras de apoio industrial",
     summary:
       "Frente dedicada à preparação e adequação civil dentro de ambientes industriais ativos, viabilizando fundações para maquinário pesado, bases de tanques e piperacks, pisos de alta resistência e obras complementares integradas à montagem.",
-    heroImage: "/media/fachada-industrial.jpg",
-    heroImageAlt: "Infraestrutura civil e fachada da planta industrial em Araxá - MG",
+    heroImage: "/media/divisoes/civil-fundacao-chumbadores.jpg",
+    heroImageAlt: "Armadura de bloco de fundação em concreto armado com 4 chumbadores roscados de precisão e chapas de ancoragem",
     cnaes: [
       "71.12-0-00 — Serviços de engenharia",
       "71.20-1-00 — Testes e análises técnicas",

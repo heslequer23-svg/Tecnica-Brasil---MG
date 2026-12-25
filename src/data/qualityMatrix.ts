@@ -87,6 +87,52 @@ export const QUALIFIED_INSPECTORS = [
   "Inspetor de EVS (Exame Visual de Solda)",
 ];
 
+export interface MetrologyInstrument {
+  category: string;
+  model: string;
+  application: string;
+}
+
+export const METROLOGY_INSTRUMENTS: MetrologyInstrument[] = [
+  {
+    category: "Ensaio de Dureza",
+    model: "Durômetro Ultrassônico Portátil (Zwick Roell MIC 10)",
+    application: "Medição não destrutiva de dureza em juntas soldadas, ZTA e metais base em oficina e campo.",
+  },
+  {
+    category: "Aderência de Pintura",
+    model: "Medidor Digital Pull-Off (PATTI Quantum Digital)",
+    application: "Teste quantitativo de aderência de revestimentos anticorrosivos e pintura industrial.",
+  },
+  {
+    category: "Espessura & Ultrassom",
+    model: "Medidores Digitais com Sondas e Padrões Calibrados",
+    application: "Verificação de espessura de película seca, parede metálica e integridade de soldas.",
+  },
+  {
+    category: "Testes Hidrostáticos",
+    model: "Manômetros Calibrados RBC e Bomba Hidrostática",
+    application: "Ensaios de pressão e estanqueidade em spools, vasos, caldeiras e tanques industriais.",
+  },
+  {
+    category: "Termometria",
+    model: "Pirômetros Infravermelhos e Termômetros Padrão",
+    application: "Controle de pré-aquecimento, interpasse e tratamento térmico (TTAT) sob ASME Seção IX.",
+  },
+  {
+    category: "Metrologia Dimensional",
+    model: "Estojos Internos, Esquadros, Níveis e Calibres de Solda",
+    application: "Controle geométrico de usinagem (±0,01 mm) e conferência dimensional em pipe shop.",
+  },
+];
+
+export const BUNKER_NDT_HIGHLIGHT = {
+  badge: "Infraestrutura Própria de END",
+  title: "Gamagrafia e Radiografia Industrial com Bunker Próprio",
+  detail:
+    "Estrutura dedicada e blindada para ensaios radiográficos e gamagrafia integrados ao fluxo de fabricação de spools e caldeiraria pesada, reduzindo lead time e assegurando rastreabilidade em Data Book.",
+};
+
 export const SAFETY_PILLARS = [
   {
     title: "Conformidade com NRs",

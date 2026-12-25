@@ -46,7 +46,7 @@ const SPECIALTIES = [
       },
       {
         label: "Engenharia & Qualidade",
-        value: "PRFV/PEAD, cálculo FEA, inspetores ABENDI/FBTS/ABRACO, Rede RBC e Data Book",
+        value: "PRFV (Linha GI-38-38), PEAD, FEA, ABENDI/FBTS/ABRACO, Bunker Próprio e Rede RBC",
       },
     ],
     icon: Flame,
@@ -221,8 +221,19 @@ export default function EspecialidadesPage() {
               <strong className="font-semibold text-navy">ABNT NBR 6123:2023</strong>, quadro de
               cargas e reações nas bases para fundações civis e emissão de ART (Resolução CONFEA nº
               1.137/2023), abrangendo estruturas metálicas e compósitos em PRFV (ASME RTP-1 / ABNT
-              NBR 15708).
+              NBR 15708), incluindo a linha de{" "}
+              <strong className="font-semibold text-navy">
+                Gradis de Piso e Degraus PRFV Modelo GI-38-38
+              </strong>
+              .
             </p>
+            <Link
+              href="/divisoes/industrial#catalogo-prfv"
+              className="mt-4 inline-flex items-center gap-1.5 font-tech text-xs font-semibold text-cyan-dark uppercase hover:text-navy"
+            >
+              <span>Ver especificações da Linha GI-38-38 em PRFV</span>
+              <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-tech" />
+            </Link>
           </div>
         </div>
 

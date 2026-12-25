@@ -204,6 +204,18 @@ const FIELD_PHOTOS = [
       "Verificação metrológica em campo junto a válvulas flangeadas e vaso de processo durante operação no Consórcio SPS.",
     src: "/media/obras/obra-05-inspecao-dimensional.jpg",
   },
+  {
+    title: "Tanque industrial em PRFV — Teto cônico nervurado (vista aérea)",
+    caption:
+      "Fabricação sob medida de tanque industrial de grande porte em PRFV (fibra de vidro) com nervuras estruturais radiais, domo central e bocais flangeados.",
+    src: "/media/prfv/tanque-prfv-vista-aerea.jpg",
+  },
+  {
+    title: "Equipamento em PRFV de grande porte — Costado e bocais",
+    caption:
+      "Tanque industrial em PRFV com acabamento em gelcoat, alta resistência química e movimentação em pátio para plantas industriais severas.",
+    src: "/media/prfv/tanque-prfv-costado-nervuras.jpg",
+  },
 ];
 
 const CONSOLIDATED_KPIS = [

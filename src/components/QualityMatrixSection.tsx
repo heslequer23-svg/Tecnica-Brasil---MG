@@ -1,9 +1,11 @@
 import React from "react";
-import { Check, ShieldCheck, Gauge, Flame } from "lucide-react";
+import { Check, ShieldCheck, Gauge, Flame, Radiation } from "lucide-react";
 import {
   RQPS_EPS_PROCEDURES,
   WELDER_PROCESSES,
   QUALIFIED_INSPECTORS,
+  METROLOGY_INSTRUMENTS,
+  BUNKER_NDT_HIGHLIGHT,
 } from "@/data/qualityMatrix";
 
 interface QualityMatrixSectionProps {
@@ -281,7 +283,11 @@ export function QualityMatrixSection({ variant = "light" }: QualityMatrixSection
               >
                 Nosso setor de Metrologia realiza verificação periódica garantindo rastreabilidade e
                 confiabilidade, integrado a ensaios não destrutivos (LP, PM, Ultrassom,
-                Estanqueidade e Gamagrafia/Radiografia industrial qualificada).
+                Estanqueidade e{" "}
+                <strong className={isDark ? "text-white" : "text-navy"}>
+                  Gamagrafia/Radiografia com Bunker Próprio
+                </strong>
+                ).
               </p>
             </div>
 
@@ -293,6 +299,100 @@ export function QualityMatrixSection({ variant = "light" }: QualityMatrixSection
               }`}
             >
               Rastreabilidade integral em Data Book
+            </div>
+          </div>
+        </div>
+
+        {/* Dedicated NDT Bunker & RBC-Calibrated Instrument Park */}
+        <div
+          className={`mt-6 border ${
+            isDark ? "border-white/15 bg-navy-deep/90" : "border-line bg-white/95"
+          }`}
+        >
+          <div
+            className={`flex flex-col justify-between gap-4 border-b border-l-2 border-l-cyan-tech p-6 lg:flex-row lg:items-center ${
+              isDark ? "border-b-white/15 bg-navy" : "border-b-line bg-surface-tech"
+            }`}
+          >
+            <div>
+              <div className="flex items-center gap-2">
+                <Radiation strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" aria-hidden="true" />
+                <span
+                  className={`font-tech text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                    isDark ? "text-cyan-tech" : "text-cyan-dark"
+                  }`}
+                >
+                  {BUNKER_NDT_HIGHLIGHT.badge}
+                </span>
+              </div>
+              <h3
+                className={`mt-1.5 font-display text-base font-extrabold uppercase sm:text-lg ${
+                  isDark ? "text-white" : "text-navy"
+                }`}
+              >
+                {BUNKER_NDT_HIGHLIGHT.title}
+              </h3>
+              <p
+                className={`mt-1.5 max-w-3xl text-xs leading-relaxed ${
+                  isDark ? "text-slate-300" : "text-ink-muted"
+                }`}
+              >
+                {BUNKER_NDT_HIGHLIGHT.detail}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+              <span
+                className={`font-tech text-[11px] font-semibold tracking-[0.12em] uppercase ${
+                  isDark ? "text-cyan-tech" : "text-cyan-dark"
+                }`}
+              >
+                Instrumentação Própria de Laboratório e Campo (Calibração Rede RBC)
+              </span>
+              <span
+                className={`font-tech text-[11px] uppercase ${
+                  isDark ? "text-slate-300" : "text-ink-muted"
+                }`}
+              >
+                Verificação periódica rastreada
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {METROLOGY_INSTRUMENTS.map((inst) => (
+                <div
+                  key={inst.category}
+                  className={`border p-4 ${
+                    isDark
+                      ? "border-white/15 bg-navy/70"
+                      : "border-line bg-surface-tech/70"
+                  }`}
+                >
+                  <div
+                    className={`font-tech text-[10px] font-semibold tracking-[0.12em] uppercase ${
+                      isDark ? "text-cyan-tech" : "text-cyan-dark"
+                    }`}
+                  >
+                    {inst.category}
+                  </div>
+                  <div
+                    className={`mt-1 font-display text-xs font-extrabold uppercase ${
+                      isDark ? "text-white" : "text-navy"
+                    }`}
+                  >
+                    {inst.model}
+                  </div>
+                  <p
+                    className={`mt-1.5 text-xs leading-relaxed ${
+                      isDark ? "text-slate-300" : "text-ink-muted"
+                    }`}
+                  >
+                    {inst.application}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
