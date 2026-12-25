@@ -2,9 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Layers } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Layers, ShieldCheck } from "lucide-react";
 import { DIVISIONS, PRFV_CATALOG_PRODUCTS, getDivisionBySlug } from "@/data/divisions";
-import { QualityMatrixSection } from "@/components/QualityMatrixSection";
 import { assetPath } from "@/lib/assets";
 
 const SITE_URL = "https://heslequer23-svg.github.io/Tecnica-Brasil---MG";
@@ -256,27 +255,6 @@ export default async function DivisionDetailPage({
                 ))}
               </div>
 
-              {division.normativeHighlights && division.normativeHighlights.length > 0 && (
-                <div className="mt-6 space-y-3 border-t border-line pt-5">
-                  <div className="font-tech text-[11px] font-semibold tracking-[0.1em] text-cyan-dark uppercase">
-                    Escopo normativo aplicado
-                  </div>
-                  {division.normativeHighlights.map((item) => (
-                    <div
-                      key={item.code}
-                      className="border-l-2 border-cyan-tech bg-surface-tech/80 px-3.5 py-2.5"
-                    >
-                      <div className="font-tech text-xs font-semibold text-navy">
-                        {item.code}
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                        {item.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
               <div className="mt-6 border-t border-line pt-5">
                 <div className="font-tech text-[11px] font-semibold tracking-[0.1em] text-ink-muted uppercase">
                   CNAEs vinculados (CNPJ 70.204.766/0001-73)
@@ -446,8 +424,48 @@ export default async function DivisionDetailPage({
         </section>
       )}
 
-      {/* Quality, RQPS/EPS, Inspectors & RBC Metrology Matrix for Industrial Division */}
-      {division.slug === "industrial" && <QualityMatrixSection variant="light" />}
+      {/* Compact Quality Matrix Cross-Link for Industrial Division (Single Source of Truth in /setores) */}
+      {division.slug === "industrial" && (
+        <section className="border-b border-line bg-surface-tech/75 py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-6 border border-line border-l-2 border-l-cyan-tech bg-white p-6 lg:flex-row lg:items-center lg:p-8">
+              <div>
+                <div className="flex items-center gap-2 text-cyan-dark">
+                  <ShieldCheck strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" aria-hidden="true" />
+                  <span className="font-tech text-xs font-semibold tracking-[0.14em] uppercase">
+                    Qualidade, Soldagem, Bunker Próprio &amp; Metrologia RBC
+                  </span>
+                </div>
+                <h2 className="mt-2 font-display text-xl font-extrabold text-navy uppercase">
+                  Matriz completa de qualificações técnicas
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-2 font-tech text-[11px] font-semibold text-navy">
+                  <span className="border border-line bg-surface-tech px-2.5 py-1">
+                    9 faixas RQPS / EPS (ASME IX 2025)
+                  </span>
+                  <span className="border border-line bg-surface-tech px-2.5 py-1">
+                    12 perfis ABENDI / FBTS / ABRACO
+                  </span>
+                  <span className="border border-line bg-surface-tech px-2.5 py-1">
+                    Bunker Próprio de Gamagrafia / Radiografia
+                  </span>
+                  <span className="border border-line bg-surface-tech px-2.5 py-1">
+                    Instrumentação Calibrada Rede RBC
+                  </span>
+                </div>
+              </div>
+
+              <Link
+                href="/setores#matriz-qualidade"
+                className="inline-flex shrink-0 items-center gap-2 border border-navy bg-navy px-5 py-3 font-tech text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted"
+              >
+                <span>Ver Matriz Completa</span>
+                <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Sibling Divisions Navigation */}
       <section className="bg-surface-tech/80 py-14">

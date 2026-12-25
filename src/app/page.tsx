@@ -76,10 +76,10 @@ export default function HomePage() {
                 em todo o Brasil.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
                 <Link
                   href="/contato"
-                  className="group inline-flex items-center gap-2 border border-navy bg-navy px-4 py-2.5 font-tech text-[11px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-xs"
+                  className="group inline-flex items-center gap-2 border border-navy bg-navy px-5 py-3 font-tech text-[11px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:border-cyan-tech hover:bg-navy-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-xs"
                 >
                   <span>Solicitar Cotação Técnica</span>
                   <ArrowRight
@@ -92,26 +92,28 @@ export default function HomePage() {
                   href="https://wa.me/5512982063230?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20engenheiro%20da%20T%C3%A9cnica%20Brasil%20-%20MG%20Industrial%20sobre%20um%20escopo%20t%C3%A9cnico."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-cyan-tech bg-white/95 px-4 py-2.5 font-tech text-[11px] font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:bg-cyan-tech hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-5 sm:py-3.5 sm:text-xs"
+                  className="inline-flex items-center gap-2 border border-cyan-tech bg-white/95 px-4 py-3 font-tech text-[11px] font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:bg-cyan-tech hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-5 sm:py-3.5 sm:text-xs"
                 >
                   <MessageSquare strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
                   <span>Fale com um Engenheiro</span>
                 </a>
+              </div>
 
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
                 <Link
                   href="/obras"
-                  className="inline-flex items-center gap-2 border border-line bg-white/95 px-4 py-2.5 font-tech text-[11px] font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-5 sm:py-3.5 sm:text-xs"
+                  className="inline-flex items-center gap-1 font-tech font-semibold text-ink-muted uppercase transition-colors hover:text-navy"
                 >
                   <span>Ver Histórico de Obras</span>
+                  <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-tech" />
                 </Link>
-
                 <a
                   href={assetPath("/media/apresentacao-tecnica-brasil-mg.pdf")}
                   download="Apresentacao-Tecnica-Brasil-MG-Industrial.pdf"
-                  className="inline-flex items-center gap-2 border border-line bg-surface-tech px-3.5 py-2.5 font-tech text-[11px] font-semibold tracking-[0.08em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-tech sm:px-4 sm:py-3.5 sm:text-xs"
+                  className="inline-flex items-center gap-1.5 font-tech font-semibold text-ink-muted uppercase transition-colors hover:text-navy"
                 >
-                  <FileDown strokeWidth={1.5} className="h-4 w-4 text-cyan-dark" />
-                  <span>Apresentação (PDF)</span>
+                  <FileDown strokeWidth={1.5} className="h-3.5 w-3.5 text-cyan-dark" />
+                  <span>Apresentação Institucional (PDF)</span>
                 </a>
               </div>
             </div>
@@ -154,8 +156,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Corporate Umbrella Group Showcase (6 Dedicated Division Pages) */}
-      <GroupUmbrellaSection showLogoShowcase={true} />
+      {/* Corporate Umbrella Group Showcase (Compact Home Grid) */}
+      <GroupUmbrellaSection mode="compact" />
 
       {/* Authentic Field Track Record Preview */}
       <section className="border-b border-line bg-transparent py-16 lg:py-22">

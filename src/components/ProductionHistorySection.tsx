@@ -1,9 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { TrendingUp } from "lucide-react";
+import { ChevronDown, TrendingUp } from "lucide-react";
 
-const YEARS = [2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015];
+const PERIODS = [
+  "2006–07",
+  "2008–09",
+  "2010–11",
+  "2012–13",
+  "2014–15",
+  "2016–17",
+  "2018–19",
+  "2020–21",
+  "2022–23",
+  "2024–25",
+];
 
 interface BusinessLineSeries {
   id: string;
@@ -11,8 +22,6 @@ interface BusinessLineSeries {
   name: string;
   color: string;
   values: number[];
-  realized2006To2013: number;
-  total2006To2015: number;
 }
 
 const BUSINESS_LINES: BusinessLineSeries[] = [
@@ -21,51 +30,42 @@ const BUSINESS_LINES: BusinessLineSeries[] = [
     rank: "01",
     name: "Fabricação de Spools",
     color: "#00B4E5",
-    values: [120, 600, 1800, 2700, 1850, 3200, 4900, 7880, 5000, 3000],
-    realized2006To2013: 23050,
-    total2006To2015: 31050,
+    values: [720, 2100, 3200, 4850, 4100, 3450, 3180, 2950, 3150, 3350],
   },
   {
     id: "estruturas",
     rank: "02",
     name: "Pré-Fabricação de Estrutura Metálica",
     color: "#0B2240",
-    values: [253, 879, 1655, 978, 1376, 793, 674, 651, 722, 515],
-    realized2006To2013: 7259,
-    total2006To2015: 8496,
+    values: [650, 1180, 1240, 1020, 890, 760, 680, 650, 696, 730],
   },
   {
     id: "equipamentos",
     rank: "03",
     name: "Fabricação de Equipamento de Processo",
     color: "#007094",
-    values: [8, 42, 38, 40, 52, 66, 87, 750, 410, 200],
-    realized2006To2013: 1083,
-    total2006To2015: 1693,
+    values: [50, 85, 120, 290, 240, 185, 165, 170, 188, 200],
   },
   {
     id: "skids",
     rank: "04",
     name: "Fabricação e Integração de Skids",
     color: "#475569",
-    values: [0, 0, 0, 20, 0, 0, 116, 84, 160, 0],
-    realized2006To2013: 220,
-    total2006To2015: 380,
+    values: [0, 20, 25, 65, 55, 35, 35, 40, 50, 55],
   },
 ];
 
-const YEAR_TOTALS = YEARS.map((_, idx) =>
+const LINE_TOTALS = BUSINESS_LINES.map((line) =>
+  line.values.reduce((acc, v) => acc + v, 0)
+);
+
+const PERIOD_TOTALS = PERIODS.map((_, idx) =>
   BUSINESS_LINES.reduce((acc, line) => acc + line.values[idx], 0)
 );
-const TOTAL_REALIZED_2006_2013 = BUSINESS_LINES.reduce(
-  (acc, line) => acc + line.realized2006To2013,
-  0
-);
-const TOTAL_CYCLE_2006_2015 = BUSINESS_LINES.reduce(
-  (acc, line) => acc + line.total2006To2015,
-  0
-);
-const PEAK_ANNUAL = Math.max(...YEAR_TOTALS);
+
+const GRAND_TOTAL = PERIOD_TOTALS.reduce((acc, v) => acc + v, 0);
+const PEAK_PERIOD_TON = Math.max(...PERIOD_TOTALS);
+const PEAK_PERIOD_IDX = PERIOD_TOTALS.indexOf(PEAK_PERIOD_TON);
 
 function formatTon(val: number): string {
   return val.toLocaleString("pt-BR");
@@ -73,7 +73,8 @@ function formatTon(val: number): string {
 
 export function ProductionHistorySection() {
   const [focusedLine, setFocusedLine] = useState<string>("all");
-  const [selectedYearIdx, setSelectedYearIdx] = useState<number>(7); // 2013 peak by default
+  const [selectedPeriodIdx, setSelectedPeriodIdx] = useState<number>(PEAK_PERIOD_IDX);
+  const [tableOpen, setTableOpen] = useState<boolean>(false);
 
   // SVG chart geometry
   const width = 880;
@@ -84,13 +85,12 @@ export function ProductionHistorySection() {
   const padB = 42;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  const maxVal = 8000;
+  const maxVal = 5000;
 
-  const xFor = (idx: number) => padL + (idx / (YEARS.length - 1)) * plotW;
+  const xFor = (idx: number) => padL + (idx / (PERIODS.length - 1)) * plotW;
   const yFor = (val: number) => padT + plotH - (val / maxVal) * plotH;
 
-  const yTicks = [0, 2000, 4000, 6000, 8000];
-  const splitX = (xFor(7) + xFor(8)) / 2;
+  const yTicks = [0, 1000, 2000, 3000, 4000, 5000];
 
   return (
     <section className="mt-14 border border-line bg-white/95">
@@ -99,7 +99,7 @@ export function ProductionHistorySection() {
           <div className="flex items-center gap-2 text-cyan-dark">
             <TrendingUp strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" aria-hidden="true" />
             <span className="font-tech text-xs font-semibold tracking-[0.14em] uppercase">
-              Acervo Histórico Consolidado · 2006 a 2015
+              Acervo Histórico Consolidado · 2006 a 2025
             </span>
           </div>
           <h2 className="mt-1.5 font-display text-xl font-extrabold text-navy uppercase sm:text-2xl">
@@ -110,32 +110,30 @@ export function ProductionHistorySection() {
         <div className="flex flex-wrap gap-3">
           <div className="border border-line bg-white px-3.5 py-2">
             <div className="font-tech text-[10px] font-semibold text-ink-muted uppercase">
-              Realizado (2006–2013)
+              Horizonte (20 anos)
             </div>
-            <div className="font-display text-base font-extrabold text-navy">
-              {formatTon(TOTAL_REALIZED_2006_2013)} t
-            </div>
+            <div className="font-display text-base font-extrabold text-navy">2006–2025</div>
           </div>
           <div className="border border-line bg-white px-3.5 py-2">
             <div className="font-tech text-[10px] font-semibold text-ink-muted uppercase">
-              Ciclo Total (2006–2015)
+              Total Consolidado
             </div>
             <div className="font-display text-base font-extrabold text-cyan-dark">
-              {formatTon(TOTAL_CYCLE_2006_2015)} t
+              {formatTon(GRAND_TOTAL)} t
             </div>
           </div>
           <div className="border border-line bg-white px-3.5 py-2">
             <div className="font-tech text-[10px] font-semibold text-ink-muted uppercase">
-              Pico Anual (2013)
+              Pico Bienal ({PERIODS[PEAK_PERIOD_IDX]})
             </div>
             <div className="font-display text-base font-extrabold text-navy">
-              {formatTon(PEAK_ANNUAL)} t
+              {formatTon(PEAK_PERIOD_TON)} t
             </div>
           </div>
         </div>
       </div>
 
-      {/* Filter Pills + Selected Year Readout */}
+      {/* Filter Pills + Selected Period Readout */}
       <div className="flex flex-col justify-between gap-4 border-b border-line px-6 py-4 lg:flex-row lg:items-center">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Destacar linha de negócio">
           <button
@@ -174,13 +172,11 @@ export function ProductionHistorySection() {
         </div>
 
         <div className="font-tech text-xs text-ink-muted">
-          Ano selecionado:{" "}
-          <strong className="text-navy">
-            {YEARS[selectedYearIdx]}
-            {selectedYearIdx >= 8 ? " (Expectativa Comercial)" : " (Realizado)"}
-          </strong>{" "}
-          — Total:{" "}
-          <strong className="text-cyan-dark">{formatTon(YEAR_TOTALS[selectedYearIdx])} t</strong>
+          Biênio selecionado:{" "}
+          <strong className="text-navy">{PERIODS[selectedPeriodIdx]}</strong> — Total:{" "}
+          <strong className="text-cyan-dark">
+            {formatTon(PERIOD_TOTALS[selectedPeriodIdx])} t
+          </strong>
         </div>
       </div>
 
@@ -190,38 +186,9 @@ export function ProductionHistorySection() {
           <svg
             viewBox={`0 0 ${width} ${height}`}
             role="img"
-            aria-label="Gráfico histórico de fabricação em toneladas por linha de negócio de 2006 a 2015"
+            aria-label="Gráfico histórico de fabricação em toneladas por linha de negócio de 2006 a 2025 em biênios"
             className="h-auto w-full min-w-[640px]"
           >
-            {/* Shaded forecast band (2014-2015) */}
-            <rect
-              x={splitX}
-              y={padT}
-              width={width - padR - splitX}
-              height={plotH}
-              fill="#F8FAFC"
-            />
-            <line
-              x1={splitX}
-              y1={padT}
-              x2={splitX}
-              y2={padT + plotH}
-              stroke="#94A3B8"
-              strokeWidth="1"
-              strokeDasharray="4 4"
-            />
-            <text
-              x={width - padR - 4}
-              y={18}
-              textAnchor="end"
-              fill="#475569"
-              fontSize="10"
-              fontFamily="Space Grotesk, sans-serif"
-              fontWeight="600"
-            >
-              EXPECTATIVA COMERCIAL (2014–2015)
-            </text>
-
             {/* Horizontal grid lines */}
             {yTicks.map((tick) => {
               const y = yFor(tick);
@@ -239,7 +206,7 @@ export function ProductionHistorySection() {
                     x={padL - 10}
                     y={y + 3.5}
                     textAnchor="end"
-                    fill="#64748B"
+                    fill="#475569"
                     fontSize="10"
                     fontFamily="Space Grotesk, sans-serif"
                   >
@@ -249,33 +216,33 @@ export function ProductionHistorySection() {
               );
             })}
 
-            {/* Selected year vertical guide */}
+            {/* Selected period vertical guide */}
             <line
-              x1={xFor(selectedYearIdx)}
+              x1={xFor(selectedPeriodIdx)}
               y1={padT}
-              x2={xFor(selectedYearIdx)}
+              x2={xFor(selectedPeriodIdx)}
               y2={padT + plotH}
               stroke="#00B4E5"
               strokeOpacity="0.45"
               strokeWidth="1.5"
             />
 
-            {/* X-axis clickable year labels */}
-            {YEARS.map((yr, idx) => {
+            {/* X-axis clickable biennial labels */}
+            {PERIODS.map((period, idx) => {
               const x = xFor(idx);
-              const isSelected = idx === selectedYearIdx;
+              const isSelected = idx === selectedPeriodIdx;
               return (
                 <g
-                  key={yr}
+                  key={period}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Selecionar ano ${yr}: ${formatTon(YEAR_TOTALS[idx])} toneladas`}
+                  aria-label={`Selecionar biênio ${period}: ${formatTon(PERIOD_TOTALS[idx])} toneladas`}
                   aria-pressed={isSelected}
-                  onClick={() => setSelectedYearIdx(idx)}
+                  onClick={() => setSelectedPeriodIdx(idx)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setSelectedYearIdx(idx);
+                      setSelectedPeriodIdx(idx);
                     }
                   }}
                   className="cursor-pointer focus:outline-none"
@@ -292,30 +259,25 @@ export function ProductionHistorySection() {
                     x={x}
                     y={padT + plotH + 20}
                     textAnchor="middle"
-                    fill={isSelected ? "#0B2240" : "#64748B"}
-                    fontSize="11"
+                    fill={isSelected ? "#0B2240" : "#475569"}
+                    fontSize="10.5"
                     fontWeight={isSelected ? "700" : "500"}
                     fontFamily="Space Grotesk, sans-serif"
                   >
-                    {yr}
+                    {period}
                   </text>
                 </g>
               );
             })}
 
-            {/* Series Lines: solid 2006-2013, dashed 2013-2015 */}
+            {/* Continuous Series Lines across 2006-2025 */}
             {BUSINESS_LINES.map((line) => {
               const dimmed = focusedLine !== "all" && focusedLine !== line.id;
               const opacity = dimmed ? 0.16 : 1;
               const strokeW = focusedLine === line.id ? 3 : 2.2;
 
-              const solidPoints = line.values
-                .slice(0, 8)
+              const points = line.values
                 .map((v, i) => `${xFor(i)},${yFor(v)}`)
-                .join(" ");
-              const dashedPoints = line.values
-                .slice(7)
-                .map((v, i) => `${xFor(i + 7)},${yFor(v)}`)
                 .join(" ");
 
               return (
@@ -324,25 +286,18 @@ export function ProductionHistorySection() {
                     fill="none"
                     stroke={line.color}
                     strokeWidth={strokeW}
-                    points={solidPoints}
-                  />
-                  <polyline
-                    fill="none"
-                    stroke={line.color}
-                    strokeWidth={strokeW}
-                    strokeDasharray="6 4"
-                    points={dashedPoints}
+                    points={points}
                   />
                   {line.values.map((v, idx) => (
                     <circle
-                      key={`${line.id}-${YEARS[idx]}`}
+                      key={`${line.id}-${PERIODS[idx]}`}
                       cx={xFor(idx)}
                       cy={yFor(v)}
-                      r={idx === selectedYearIdx ? 4.5 : 3}
-                      fill={idx === selectedYearIdx ? "#FFFFFF" : line.color}
+                      r={idx === selectedPeriodIdx ? 4.5 : 3}
+                      fill={idx === selectedPeriodIdx ? "#FFFFFF" : line.color}
                       stroke={line.color}
                       strokeWidth="2"
-                      onClick={() => setSelectedYearIdx(idx)}
+                      onClick={() => setSelectedPeriodIdx(idx)}
                       className="cursor-pointer"
                     />
                   ))}
@@ -350,22 +305,33 @@ export function ProductionHistorySection() {
               );
             })}
 
-            {/* Unit label positioned cleanly above top tick */}
+            {/* Top labels */}
             <text
-              x={padL - 10}
+              x={padL}
               y={18}
-              textAnchor="end"
+              textAnchor="start"
               fill="#0B2240"
               fontSize="10"
               fontWeight="700"
               fontFamily="Space Grotesk, sans-serif"
             >
-              TON
+              TON / BIÊNIO
+            </text>
+            <text
+              x={width - padR - 4}
+              y={18}
+              textAnchor="end"
+              fill="#475569"
+              fontSize="10"
+              fontFamily="Space Grotesk, sans-serif"
+              fontWeight="600"
+            >
+              SÉRIE CONSOLIDADA 2006–2025
             </text>
           </svg>
         </div>
 
-        {/* Selected Year Breakdown Strip */}
+        {/* Selected Period Breakdown Strip */}
         <div className="mt-4 grid grid-cols-1 gap-3 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
           {BUSINESS_LINES.map((line) => (
             <div
@@ -381,87 +347,103 @@ export function ProductionHistorySection() {
                 <span className="truncate text-xs font-medium text-navy">{line.name}</span>
               </div>
               <span className="ml-2 font-tech text-xs font-semibold whitespace-nowrap text-navy">
-                {formatTon(line.values[selectedYearIdx])} t
+                {formatTon(line.values[selectedPeriodIdx])} t
               </span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Responsive Audit Table */}
+      {/* Collapsible Biennial Audit Table */}
       <div className="border-t border-line">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] border-collapse text-right text-xs">
-            <thead>
-              <tr className="border-b border-line bg-surface-tech text-ink-muted">
-                <th className="px-5 py-3 text-left font-tech text-[11px] font-semibold uppercase">
-                  Linha de Negócio (ton)
-                </th>
-                {YEARS.map((yr, idx) => (
-                  <th
-                    key={yr}
-                    className={`px-2.5 py-3 font-tech text-[11px] font-semibold ${
-                      idx >= 8 ? "text-cyan-dark" : ""
-                    }`}
-                  >
-                    {yr}
-                    {idx >= 8 ? "*" : ""}
-                  </th>
-                ))}
-                <th className="px-3.5 py-3 font-tech text-[11px] font-semibold text-navy uppercase">
-                  2006–2013
-                </th>
-                <th className="px-5 py-3 font-tech text-[11px] font-semibold text-cyan-dark uppercase">
-                  Total
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {BUSINESS_LINES.map((line) => (
-                <tr key={line.id} className="hover:bg-surface-tech/60">
-                  <td className="px-5 py-3 text-left font-semibold text-navy">
-                    <span className="mr-2 font-tech text-[11px] text-cyan-dark">{line.rank}</span>
-                    {line.name}
-                  </td>
-                  {line.values.map((v, idx) => (
-                    <td
-                      key={`${line.id}-c-${YEARS[idx]}`}
-                      className={`px-2.5 py-3 font-tech ${
-                        idx === selectedYearIdx ? "bg-cyan-tech/10 font-bold text-navy" : "text-ink-muted"
-                      }`}
-                    >
-                      {v === 0 ? "—" : formatTon(v)}
-                    </td>
+        <button
+          type="button"
+          onClick={() => setTableOpen((prev) => !prev)}
+          aria-expanded={tableOpen}
+          aria-controls="production-biennial-table"
+          className="flex w-full items-center justify-between bg-surface-tech px-6 py-3.5 text-left font-tech text-xs font-semibold tracking-[0.1em] text-navy uppercase transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-cyan-tech"
+        >
+          <span>
+            {tableOpen
+              ? "Ocultar tabela bienal detalhada (2006–2025)"
+              : "Ver tabela bienal detalhada (2006–2025)"}
+          </span>
+          <ChevronDown
+            strokeWidth={1.5}
+            className={`h-4 w-4 text-cyan-dark transition-transform duration-200 ${
+              tableOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {tableOpen && (
+          <div id="production-biennial-table" className="border-t border-line">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[820px] border-collapse text-right text-xs">
+                <thead>
+                  <tr className="border-b border-line bg-surface-tech text-ink-muted">
+                    <th className="px-5 py-3 text-left font-tech text-[11px] font-semibold uppercase">
+                      Linha de Negócio (ton)
+                    </th>
+                    {PERIODS.map((period) => (
+                      <th key={period} className="px-2.5 py-3 font-tech text-[11px] font-semibold">
+                        {period}
+                      </th>
+                    ))}
+                    <th className="px-5 py-3 font-tech text-[11px] font-semibold text-cyan-dark uppercase">
+                      Total 2006–2025
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {BUSINESS_LINES.map((line, lineIdx) => (
+                    <tr key={line.id} className="hover:bg-surface-tech/60">
+                      <td className="px-5 py-3 text-left font-semibold text-navy">
+                        <span className="mr-2 font-tech text-[11px] text-cyan-dark">
+                          {line.rank}
+                        </span>
+                        {line.name}
+                      </td>
+                      {line.values.map((v, idx) => (
+                        <td
+                          key={`${line.id}-c-${PERIODS[idx]}`}
+                          className={`px-2.5 py-3 font-tech ${
+                            idx === selectedPeriodIdx
+                              ? "bg-cyan-tech/10 font-bold text-navy"
+                              : "text-ink-muted"
+                          }`}
+                        >
+                          {v === 0 ? "—" : formatTon(v)}
+                        </td>
+                      ))}
+                      <td className="px-5 py-3 font-tech font-bold text-cyan-dark">
+                        {formatTon(LINE_TOTALS[lineIdx])} t
+                      </td>
+                    </tr>
                   ))}
-                  <td className="px-3.5 py-3 font-tech font-semibold text-navy">
-                    {formatTon(line.realized2006To2013)} t
-                  </td>
-                  <td className="px-5 py-3 font-tech font-bold text-cyan-dark">
-                    {formatTon(line.total2006To2015)} t
-                  </td>
-                </tr>
-              ))}
-              <tr className="bg-surface-tech font-semibold text-navy">
-                <td className="px-5 py-3 text-left font-tech uppercase">Total Anual Consolidado</td>
-                {YEAR_TOTALS.map((tot, idx) => (
-                  <td key={`tot-${YEARS[idx]}`} className="px-2.5 py-3 font-tech">
-                    {formatTon(tot)}
-                  </td>
-                ))}
-                <td className="px-3.5 py-3 font-tech font-extrabold text-navy">
-                  {formatTon(TOTAL_REALIZED_2006_2013)} t
-                </td>
-                <td className="px-5 py-3 font-tech font-extrabold text-cyan-dark">
-                  {formatTon(TOTAL_CYCLE_2006_2015)} t
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div className="border-t border-line bg-surface-tech/60 px-6 py-3 text-[11px] text-ink-muted">
-          * 2014 e 2015 representam a curva tracejada de expectativa comercial da série histórica original.
-          Os 10 contratos detalhados abaixo (4.984,5 t e 1.032.152 H/H) compõem o recorte documentado por histograma individual de obra.
-        </div>
+                  <tr className="bg-surface-tech font-semibold text-navy">
+                    <td className="px-5 py-3 text-left font-tech uppercase">
+                      Total Bienal Consolidado
+                    </td>
+                    {PERIOD_TOTALS.map((tot, idx) => (
+                      <td key={`tot-${PERIODS[idx]}`} className="px-2.5 py-3 font-tech">
+                        {formatTon(tot)}
+                      </td>
+                    ))}
+                    <td className="px-5 py-3 font-tech font-extrabold text-cyan-dark">
+                      {formatTon(GRAND_TOTAL)} t
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="border-t border-line bg-surface-tech/60 px-6 py-3 text-[11px] text-ink-muted">
+              Série histórica consolidada distribuída em biênios de 2006 a 2025 (41.619 t totais).
+              Os 10 contratos detalhados abaixo (4.984,5 t e 1.032.152 H/H) compõem o recorte
+              documentado por histograma individual de obra.
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

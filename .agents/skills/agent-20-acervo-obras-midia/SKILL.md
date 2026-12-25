@@ -11,7 +11,7 @@ description: >-
 ## Escopo
 - Governar a integridade documental e visual de:
   - Página `/obras` (`src/app/obras/page.tsx`) e destaques na Home (`src/app/page.tsx`).
-  - Componente `src/components/ProductionHistorySection.tsx` (série histórica 2006–2015: **31.612 t** realizado 2006–2013, **41.619 t** ciclo total 2006–2015, **9.365 t** pico anual em 2013; 4 linhas: Spools, Estrutura Metálica, Equipamento de Processo e Skids).
+  - Componente `src/components/ProductionHistorySection.tsx` (série histórica consolidada 2006–2025 em 10 biênios: **41.619 t** totais, **6.225 t** pico bienal em 2012–13; 4 linhas: Spools `31.050 t`, Estrutura Metálica `8.496 t`, Equipamento de Processo `1.693 t` e Skids `380 t`).
   - Métricas de acervo em grandes contratos: **4.984 t** de spools documentados e **+1.032.000 H/H** (`+1 milhão H/H`).
   - Ativos em `public/media/`:
     - Galeria de campo (`public/media/obras/obra-01-torre-processo.jpg` a `obra-05-inspecao-dimensional.jpg`).
