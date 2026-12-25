@@ -624,83 +624,74 @@ export function IndustrialSkidScene({
     const delta = Math.min(rawDelta, 0.05);
     clockAccumRef.current += delta;
 
-    // Target assembly progress & exploded factor based on mode
+    // Opening frame (scroll=0) starts 100% ASSEMBLED and ALIVE; scrolling down progressively
+    // disassembles each engineering layer until full exploded view; scrolling up reassembles.
     const rawScroll = scrollProgressRef.current;
-    const targetMountProgress = viewMode === "scroll" ? rawScroll : 1;
-    const targetExplode =
-      viewMode === "exploded"
-        ? 1
-        : viewMode === "assembled"
-          ? 0
-          : smoothstep01(rawScroll, 0.85, 0.99);
+    const targetProgress =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : rawScroll;
 
     smoothProgressRef.current = THREE.MathUtils.damp(
       smoothProgressRef.current,
-      targetMountProgress,
-      5.5,
+      targetProgress,
+      5.2,
       delta
     );
-    smoothExplodeRef.current = THREE.MathUtils.damp(
-      smoothExplodeRef.current,
-      targetExplode,
-      4.5,
-      delta
-    );
-
     const p = smoothProgressRef.current;
-    const ex = smoothExplodeRef.current;
 
-    // Individual layer mount progress (0 -> 1)
-    const mCivil = viewMode === "scroll" ? smoothstep01(p, 0.0, 0.14) : 1;
-    const mEstrutura = viewMode === "scroll" ? smoothstep01(p, 0.12, 0.28) : 1;
-    const mSpools = viewMode === "scroll" ? smoothstep01(p, 0.26, 0.44) : 1;
-    const mMecanica = viewMode === "scroll" ? smoothstep01(p, 0.42, 0.59) : 1;
-    const mAutomacao = viewMode === "scroll" ? smoothstep01(p, 0.58, 0.73) : 1;
-    const mEletrica = viewMode === "scroll" ? smoothstep01(p, 0.72, 0.85) : 1;
+    const eCivil =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : smoothstep01(p, 0.12, 0.25);
+    const eEstrutura =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : smoothstep01(p, 0.25, 0.38);
+    const eSpools =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : smoothstep01(p, 0.38, 0.52);
+    const eMecanica =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : smoothstep01(p, 0.52, 0.65);
+    const eAutomacao =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : smoothstep01(p, 0.65, 0.78);
+    const eEletrica =
+      viewMode === "exploded" ? 1 : viewMode === "assembled" ? 0 : smoothstep01(p, 0.78, 0.89);
 
-    // Apply assembly drop/slide + orthogonal explosion offsets
-    const applyTransform = (
+    const avgExplode =
+      (eCivil + eEstrutura + eSpools + eMecanica + eAutomacao + eEletrica) / 6;
+    smoothExplodeRef.current = avgExplode;
+
+    const applyLayer = (
       ref: React.RefObject<THREE.Group | null>,
       id: string,
-      mount: number,
-      entryOffset: [number, number, number]
+      factor: number
     ) => {
       const g = ref.current;
       if (!g) return;
       const e = EXPLODE_OFFSETS[id];
-      const inv = 1 - mount;
-      g.position.set(
-        entryOffset[0] * inv + e[0] * ex,
-        entryOffset[1] * inv + e[1] * ex,
-        entryOffset[2] * inv + e[2] * ex
-      );
-      g.visible = mount > 0.01 || ex > 0.01;
-      const s = THREE.MathUtils.lerp(0.92, 1, mount);
-      g.scale.setScalar(s);
+      g.position.set(e[0] * factor, e[1] * factor, e[2] * factor);
+      g.visible = true;
+      g.scale.setScalar(1);
     };
 
-    applyTransform(civilRef, "civil", mCivil, [0, -1.25, 0]);
-    applyTransform(estruturaRef, "estrutura", mEstrutura, [0, 1.8, -0.6]);
-    applyTransform(spoolsRef, "spools", mSpools, [0, 2.2, -1.2]);
-    applyTransform(mecanicaRef, "mecanica", mMecanica, [-2.2, 1.3, 0.8]);
-    applyTransform(automacaoRef, "automacao", mAutomacao, [0, 1.6, 2.0]);
-    applyTransform(eletricaRef, "eletrica", mEletrica, [2.4, 0.9, 0.5]);
+    applyLayer(civilRef, "civil", eCivil);
+    applyLayer(estruturaRef, "estrutura", eEstrutura);
+    applyLayer(spoolsRef, "spools", eSpools);
+    applyLayer(mecanicaRef, "mecanica", eMecanica);
+    applyLayer(automacaoRef, "automacao", eAutomacao);
+    applyLayer(eletricaRef, "eletrica", eEletrica);
 
     if (guideLinesRef.current) {
-      guideLinesRef.current.visible = ex > 0.04;
+      guideLinesRef.current.visible = avgExplode > 0.04;
     }
 
-    // Subtle mechanical motion
+    // Live mechanical motion (active immediately on opening frame!)
     if (pumpShaftRef.current) {
-      pumpShaftRef.current.rotation.x += delta * (1.8 * mMecanica);
+      pumpShaftRef.current.rotation.x += delta * 2.0;
     }
-    const wheelSpin = (1 - mMecanica) * Math.PI * 2;
-    if (valveWheelARef.current) valveWheelARef.current.rotation.y = wheelSpin + clockAccumRef.current * 0.15;
-    if (valveWheelBRef.current) valveWheelBRef.current.rotation.y = -wheelSpin + clockAccumRef.current * 0.12;
+    const wheelSpin = eMecanica * Math.PI * 1.6;
+    if (valveWheelARef.current)
+      valveWheelARef.current.rotation.y = wheelSpin + clockAccumRef.current * 0.16;
+    if (valveWheelBRef.current)
+      valveWheelBRef.current.rotation.y = -wheelSpin + clockAccumRef.current * 0.12;
     if (valveWheelCRef.current) valveWheelCRef.current.rotation.y = wheelSpin * 0.8;
 
     // Animated pressure flow rings gliding along the main header pipe
-    const flowActive = mSpools > 0.92 && ex < 0.25;
+    const flowActive = eSpools < 0.28;
     if (flowRing1Ref.current) {
       flowRing1Ref.current.visible = flowActive;
       const t1 = (clockAccumRef.current * 0.14) % 1;
@@ -722,39 +713,39 @@ export function IndustrialSkidScene({
     needleRefs.current.forEach((needle, idx) => {
       if (!needle) return;
       const baseAngle = -0.35 - idx * 0.36;
-      const sweep = Math.sin(clockAccumRef.current * (1.2 + idx * 0.25) + idx) * 0.12 * mAutomacao;
+      const sweep = Math.sin(clockAccumRef.current * (1.2 + idx * 0.25) + idx) * 0.12;
       needle.rotation.z = baseAngle + sweep;
     });
 
-    // CCM LED energization pulse once Electrical layer mounts
+    // CCM LED energization pulse (live right from landing!)
     if (ccmLedMatRef.current) {
-      const pulse = 0.55 + Math.sin(clockAccumRef.current * 2.6) * 0.25;
-      ccmLedMatRef.current.emissiveIntensity = mEletrica > 0.85 ? pulse * 1.4 : 0.08;
+      const pulse = 0.65 + Math.sin(clockAccumRef.current * 2.6) * 0.28;
+      ccmLedMatRef.current.emissiveIntensity = eEletrica < 0.85 ? pulse * 1.35 : 0.45;
     }
 
     // Cinematic camera spline + pointer parallax (framed clear of bottom-left chapter card)
     const ptr = pointerRef.current;
-    if (viewMode === "exploded" || ex > 0.35) {
+    if (viewMode === "exploded" || avgExplode > 0.65) {
       tempCamPos.set(7.4 + ptr.x * 0.65, 4.75 - ptr.y * 0.35, 9.1);
       tempLook.set(-0.35, 1.32, 0.05);
-    } else if (viewMode === "assembled") {
+    } else if (viewMode === "assembled" || p < 0.1) {
       const slowOrbit = Math.sin(clockAccumRef.current * 0.18) * 0.5;
       tempCamPos.set(6.05 + slowOrbit + ptr.x * 0.55, 3.55 - ptr.y * 0.28, 7.6);
       tempLook.set(-0.55, 1.18, -0.05);
     } else {
-      // Smooth rail transitions across chapters 01 -> 07 (igloo.inc style)
-      const angle = THREE.MathUtils.lerp(0.58, 0.82, p) + Math.sin(p * Math.PI * 2) * 0.22;
-      const radius = THREE.MathUtils.lerp(8.4, 9.3, ex) - Math.sin(p * Math.PI) * 0.65;
-      const camY = THREE.MathUtils.lerp(2.95, 4.6, smoothstep01(p, 0.15, 0.96)) - ptr.y * 0.28;
+      // Smooth rail transitions as each engineering layer opens outward
+      const angle = THREE.MathUtils.lerp(0.64, 0.86, p) + Math.sin(p * Math.PI * 2) * 0.18;
+      const radius = THREE.MathUtils.lerp(8.5, 9.8, avgExplode);
+      const camY = THREE.MathUtils.lerp(3.45, 4.65, smoothstep01(p, 0.1, 0.96)) - ptr.y * 0.28;
       tempCamPos.set(
         Math.sin(angle) * radius + ptr.x * 0.5,
         camY,
         Math.cos(angle) * radius
       );
       tempLook.set(
-        THREE.MathUtils.lerp(-0.65, -0.35, smoothstep01(p, 0.45, 0.9)),
-        THREE.MathUtils.lerp(0.75, 1.35, smoothstep01(p, 0.1, 0.95)),
-        THREE.MathUtils.lerp(0.0, -0.08, p)
+        THREE.MathUtils.lerp(-0.55, -0.3, avgExplode),
+        THREE.MathUtils.lerp(1.18, 1.35, avgExplode),
+        0.0
       );
     }
 
@@ -774,8 +765,8 @@ export function IndustrialSkidScene({
   const boltMat = isBlueprint ? resources.blueprintAccentMat : resources.boltMat;
   const edgeCol = isBlueprint ? "#00B4E5" : "#38BDF8";
   const showEdges = isBlueprint;
-  const activeEmissiveHighlight = (idx: number) =>
-    activeChapterIndex === idx && viewMode === "scroll" && !isBlueprint;
+  const activeEmissiveHighlight = (layerIdx: number) =>
+    activeChapterIndex === layerIdx + 1 && viewMode === "scroll" && !isBlueprint;
 
   return (
     <>

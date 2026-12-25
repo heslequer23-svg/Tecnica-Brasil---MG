@@ -1,4 +1,5 @@
 export type SkidLayerId =
+  | "opening"
   | "civil"
   | "estrutura"
   | "spools"
@@ -24,6 +25,21 @@ export interface SkidChapter {
 
 export const SKID_CHAPTERS: SkidChapter[] = [
   {
+    id: "opening",
+    step: "00",
+    tag: "TÉCNICA BRASIL - MG · ARAXÁ",
+    title: "Solidez estrutural e rigor técnico em cada operação.",
+    summary:
+      "Mais de 30 anos em caldeiraria pesada, spools, PRFV, usinagem, manutenção, automação, elétrica e civil. Role para desmontar por disciplina.",
+    standard: "ASME · AWS · ABNT · NRs · +1M H/H",
+    metric: "+30 ANOS · 4.984 T",
+    href: "/contato",
+    ctaLabel: "Solicitar Cotação",
+    rangeStart: 0.0,
+    rangeEnd: 0.14,
+    jumpProgress: 0.0,
+  },
+  {
     id: "civil",
     step: "01",
     tag: "MOD-06 // CIVIL INDUSTRIAL",
@@ -34,9 +50,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Tolerância de ancoragem",
     href: "/divisoes/civil",
     ctaLabel: "Ver unidade Civil",
-    rangeStart: 0.0,
-    rangeEnd: 0.14,
-    jumpProgress: 0.1,
+    rangeStart: 0.14,
+    rangeEnd: 0.27,
+    jumpProgress: 0.24,
   },
   {
     id: "estrutura",
@@ -49,9 +65,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Cálculo FEA ELU / ELS",
     href: "/divisoes/industrial#catalogo-prfv",
     ctaLabel: "Ver catálogo PRFV",
-    rangeStart: 0.14,
-    rangeEnd: 0.28,
-    jumpProgress: 0.24,
+    rangeStart: 0.27,
+    rangeEnd: 0.4,
+    jumpProgress: 0.37,
   },
   {
     id: "spools",
@@ -64,9 +80,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "4.984 t documentadas",
     href: "/divisoes/industrial",
     ctaLabel: "Ver unidade Industrial",
-    rangeStart: 0.28,
-    rangeEnd: 0.44,
-    jumpProgress: 0.39,
+    rangeStart: 0.4,
+    rangeEnd: 0.54,
+    jumpProgress: 0.5,
   },
   {
     id: "mecanica",
@@ -79,9 +95,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Usinagem ±0,01 mm",
     href: "/divisoes/mecanica",
     ctaLabel: "Ver unidade Mecânica",
-    rangeStart: 0.44,
-    rangeEnd: 0.6,
-    jumpProgress: 0.54,
+    rangeStart: 0.54,
+    rangeEnd: 0.67,
+    jumpProgress: 0.63,
   },
   {
     id: "automacao",
@@ -94,9 +110,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Malhas 100% testadas",
     href: "/divisoes/automacao",
     ctaLabel: "Ver unidade Automação",
-    rangeStart: 0.6,
-    rangeEnd: 0.74,
-    jumpProgress: 0.69,
+    rangeStart: 0.67,
+    rangeEnd: 0.8,
+    jumpProgress: 0.76,
   },
   {
     id: "eletrica",
@@ -109,9 +125,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Energização integrada",
     href: "/divisoes/eletrica",
     ctaLabel: "Ver unidade Elétrica",
-    rangeStart: 0.74,
-    rangeEnd: 0.86,
-    jumpProgress: 0.82,
+    rangeStart: 0.8,
+    rangeEnd: 0.9,
+    jumpProgress: 0.87,
   },
   {
     id: "exploded",
@@ -124,9 +140,9 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Ponto único de ART",
     href: "/contato?especialidade=" + encodeURIComponent("ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES"),
     ctaLabel: "Cotar escopo integrado",
-    rangeStart: 0.86,
+    rangeStart: 0.9,
     rangeEnd: 1.01,
-    jumpProgress: 0.96,
+    jumpProgress: 0.97,
   },
 ];
 

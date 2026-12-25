@@ -126,7 +126,7 @@ export function IndustrialSkidSection() {
   const [activeChapterIdx, setActiveChapterIdx] = useState<number>(0);
   const [viewMode, setViewMode] = useState<SkidViewMode>("scroll");
   const [renderStyle, setRenderStyle] = useState<SkidRenderStyle>("metallic");
-  const [shouldMountCanvas, setShouldMountCanvas] = useState<boolean>(false);
+  const [shouldMountCanvas, setShouldMountCanvas] = useState<boolean>(true);
   const [webglReady, setWebglReady] = useState<boolean>(true);
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
@@ -150,29 +150,11 @@ export function IndustrialSkidSection() {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  // Lazy-mount the 3D canvas as user nears the section (keeps Hero LCP instant)
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || reducedMotion || !webglReady) return;
-
-    const mountObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldMountCanvas(true);
-          mountObserver.disconnect();
-        }
-      },
-      { rootMargin: "550px 0px" }
-    );
-    mountObserver.observe(el);
-
-    return () => mountObserver.disconnect();
-  }, [reducedMotion, webglReady]);
-
-  // Suppress persistent background gear watermark while the dark full-bleed stage fills viewport
+  // Suppress background gear watermark immediately when the opening 3D stage fills viewport
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
+    setShouldMountCanvas(true);
 
     const updateSuppression = () => {
       const rect = el.getBoundingClientRect();
@@ -271,10 +253,10 @@ export function IndustrialSkidSection() {
 
   const displayedChapter =
     viewMode === "exploded"
-      ? SKID_CHAPTERS[6]
+      ? SKID_CHAPTERS[SKID_CHAPTERS.length - 1]
       : viewMode === "assembled"
         ? {
-            ...SKID_CHAPTERS[6],
+            ...SKID_CHAPTERS[0],
             step: "360°",
             tag: "SKID COMPLETO // MONTADO",
             title: "Integração das 6 Engenharias",
@@ -295,9 +277,9 @@ export function IndustrialSkidSection() {
       onPointerMove={handlePointerMove}
       className="relative h-[320vh] w-full border-b border-white/10 bg-[#07172C] text-white md:h-[420vh]"
     >
-      <div className="sticky top-0 flex h-screen w-full flex-col overflow-hidden bg-[#07172C] pt-18">
+      <div className="sticky top-18 flex h-[calc(100vh-4.5rem)] w-full flex-col overflow-hidden bg-[#07172C]">
         {/* 3D Canvas Stage */}
-        <div className="absolute inset-0 pt-18">
+        <div className="absolute inset-0">
           {shouldMountCanvas && webglReady && !reducedMotion ? (
             <SkidErrorBoundary fallback={<SkidBlueprintFallback activeChapter={activeChapterIdx} />}>
               <Canvas
@@ -330,13 +312,13 @@ export function IndustrialSkidSection() {
         </div>
 
         {/* Minimalist Top CAD Bar */}
-        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-start justify-between gap-3 px-4 pt-5 sm:px-6 lg:px-8">
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-start justify-between gap-2.5 px-4 pt-4 sm:px-6 sm:pt-5 lg:px-8">
           <div className="pointer-events-auto border-l-2 border-cyan-tech bg-[#07172C]/75 px-3.5 py-2 backdrop-blur-sm">
             <div className="font-tech text-[10px] font-semibold tracking-[0.16em] text-cyan-tech uppercase">
-              Skid Modular Interativo · 3D Procedural
+              Skid Modular Interativo · 6 Engenharias
             </div>
             <div className="mt-0.5 font-display text-xs font-extrabold tracking-tight text-white uppercase sm:text-sm">
-              6 Engenharias · Role para montar e explodir
+              Role para desmontar · Volte para montar
             </div>
           </div>
 
@@ -415,21 +397,21 @@ export function IndustrialSkidSection() {
         {/* Spacer keeping center viewport unobstructed for the 3D assembly */}
         <div className="flex-1" />
 
-        {/* Bottom Overlay: Active Engineering Story Card + 01-07 Rail */}
-        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-between gap-3 px-4 pb-16 sm:px-6 md:flex-row md:items-end md:pb-16 lg:px-8">
+        {/* Bottom Overlay: Active Engineering Story Card + 00-07 Rail */}
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-between gap-2.5 px-4 pb-16 sm:px-6 md:flex-row md:items-end md:pb-16 lg:px-8">
           {/* Active Chapter Card */}
-          <div className="pointer-events-auto max-w-sm border border-white/15 border-l-2 border-l-cyan-tech bg-[#07172C]/85 p-3.5 backdrop-blur-md sm:p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-tech text-[10px] font-semibold tracking-[0.12em] text-cyan-tech uppercase">
+          <div className="pointer-events-auto max-w-md border border-white/15 border-l-2 border-l-cyan-tech bg-[#07172C]/85 p-3.5 backdrop-blur-md sm:p-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="truncate font-tech text-[10px] font-semibold tracking-[0.12em] text-cyan-tech uppercase">
                 {displayedChapter.step} // {displayedChapter.tag}
               </span>
-              <span className="hidden font-tech text-[10px] text-slate-300 uppercase sm:inline">
+              <span className="hidden shrink-0 whitespace-nowrap font-tech text-[10px] text-slate-300 uppercase sm:inline">
                 {displayedChapter.metric}
               </span>
             </div>
-            <h2 className="mt-1.5 font-display text-base font-extrabold tracking-tight text-white uppercase sm:text-lg">
+            <h1 className="mt-1.5 font-display text-base font-extrabold tracking-tight text-white uppercase sm:text-lg">
               {displayedChapter.title}
-            </h2>
+            </h1>
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
               {displayedChapter.summary}
             </p>
@@ -447,17 +429,17 @@ export function IndustrialSkidSection() {
             </div>
           </div>
 
-          {/* Chapter Step Rail (01 - 07) */}
+          {/* Chapter Step Rail (00 - 07) */}
           <nav
-            aria-label="Capítulos da montagem do skid 3D"
+            aria-label="Capítulos da desmontagem do skid 3D"
             className="pointer-events-auto flex flex-wrap gap-1 border border-white/15 bg-[#07172C]/85 p-1.5 backdrop-blur-md"
           >
             {SKID_CHAPTERS.map((ch, idx) => {
               const isActive =
                 viewMode === "exploded"
-                  ? idx === 6
+                  ? idx === SKID_CHAPTERS.length - 1
                   : viewMode === "assembled"
-                    ? idx === 5
+                    ? false
                     : idx === activeChapterIdx;
               return (
                 <button
@@ -466,7 +448,7 @@ export function IndustrialSkidSection() {
                   onClick={() => handleJumpToChapter(idx)}
                   aria-current={isActive ? "step" : undefined}
                   aria-label={`Capítulo ${ch.step}: ${ch.title}`}
-                  className={`min-w-[36px] border px-2 py-1.5 font-tech text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-cyan-tech ${
+                  className={`min-w-[30px] border px-1.5 py-1.5 font-tech text-[11px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-cyan-tech sm:min-w-[34px] sm:px-2 ${
                     isActive
                       ? "border-cyan-tech bg-cyan-tech text-navy"
                       : "border-transparent bg-white/5 text-slate-300 hover:border-white/30 hover:text-white"

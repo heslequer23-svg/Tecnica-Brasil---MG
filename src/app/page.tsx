@@ -18,7 +18,7 @@ const IndustrialSkidSection = dynamic(
     loading: () => (
       <section
         aria-label="Carregando instalação industrial interativa 3D"
-        className="flex h-[70vh] w-full items-center justify-center border-b border-white/10 bg-[#07172C] font-tech text-xs tracking-[0.14em] text-cyan-tech uppercase"
+        className="flex h-[calc(100vh-4.5rem)] w-full items-center justify-center border-b border-white/10 bg-[#07172C] font-tech text-xs tracking-[0.14em] text-cyan-tech uppercase"
       >
         Inicializando Skid Modular 3D...
       </section>
@@ -70,8 +70,11 @@ export default function HomePage() {
 
   return (
     <div className="relative">
-      {/* Executive Hero Section */}
-      <section className="border-b border-line bg-transparent py-8 sm:py-14 lg:py-22">
+      {/* Opening Interactive 3D Industrial Process Skid (igloo.inc style — starts immediately at y=0!) */}
+      <IndustrialSkidSection />
+
+      {/* Executive Institutional Overview Section */}
+      <section className="border-b border-line bg-transparent py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Authoritative Institutional Positioning */}
@@ -83,16 +86,16 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.02em] text-navy uppercase sm:mt-5 sm:text-4xl lg:text-[46px]">
-                Solidez estrutural e rigor técnico em cada operação.
-              </h1>
+              <h2 className="mt-4 font-display text-2xl font-extrabold leading-[1.08] tracking-[-0.02em] text-navy uppercase sm:mt-5 sm:text-4xl lg:text-[42px]">
+                Do cálculo estrutural à partida assistida da planta.
+              </h2>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-6 sm:text-[17px]">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-5 sm:text-[16px]">
                 Com mais de 30 anos de atuação em ambientes industriais severos, a{" "}
                 <strong className="font-semibold text-navy">Técnica Brasil - MG Industrial</strong>{" "}
-                integra fabricação de spools, caldeiraria pesada, usinagem de precisão, manutenção
-                e montagens eletromecânicas com conformidade normativa integral em Minas Gerais e
-                em todo o Brasil.
+                integra fabricação de spools, caldeiraria pesada, PRFV, usinagem de precisão,
+                manutenção e montagens eletromecânicas com conformidade normativa integral em Minas
+                Gerais e em todo o Brasil.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
@@ -137,7 +140,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: Clean Seamless-Loop Brand Animation (no labels or buttons) */}
+            {/* Right: Clean Seamless-Loop Brand Animation */}
             <div className="lg:col-span-5">
               <div className="overflow-hidden border border-line bg-white">
                 <div className="aspect-[16/10] w-full bg-white">
@@ -156,7 +159,7 @@ export default function HomePage() {
           </div>
 
           {/* 3 Authoritative Performance Indicators */}
-          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
             {KEY_FIGURES.map((item) => (
               <div
                 key={item.value}
@@ -174,9 +177,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Interactive 3D Industrial Process Skid — Scroll-Driven Assembly (igloo.inc style) */}
-      <IndustrialSkidSection />
 
       {/* Corporate Umbrella Group Showcase (Compact Home Grid) */}
       <GroupUmbrellaSection mode="compact" />
