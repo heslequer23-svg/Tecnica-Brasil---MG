@@ -30,28 +30,28 @@ const BUSINESS_LINES: BusinessLineSeries[] = [
     rank: "01",
     name: "Fabricação de Spools",
     color: "#00B4E5",
-    values: [720, 2100, 3200, 4850, 4100, 3450, 3180, 2950, 3150, 3350],
+    values: [850, 2850, 4650, 7420, 5600, 3850, 2550, 680, 1180, 1420],
   },
   {
     id: "estruturas",
     rank: "02",
     name: "Pré-Fabricação de Estrutura Metálica",
     color: "#0B2240",
-    values: [650, 1180, 1240, 1020, 890, 760, 680, 650, 696, 730],
+    values: [950, 1650, 1480, 1220, 980, 696, 530, 220, 350, 420],
   },
   {
     id: "equipamentos",
     rank: "03",
     name: "Fabricação de Equipamento de Processo",
     color: "#007094",
-    values: [50, 85, 120, 290, 240, 185, 165, 170, 188, 200],
+    values: [50, 95, 140, 480, 330, 198, 130, 65, 90, 115],
   },
   {
     id: "skids",
     rank: "04",
     name: "Fabricação e Integração de Skids",
     color: "#475569",
-    values: [0, 20, 25, 65, 55, 35, 35, 40, 50, 55],
+    values: [0, 20, 35, 115, 80, 40, 30, 15, 20, 25],
   },
 ];
 
@@ -85,12 +85,14 @@ export function ProductionHistorySection() {
   const padB = 42;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  const maxVal = 5000;
+  const maxVal = 8000;
 
   const xFor = (idx: number) => padL + (idx / (PERIODS.length - 1)) * plotW;
   const yFor = (val: number) => padT + plotH - (val / maxVal) * plotH;
 
-  const yTicks = [0, 1000, 2000, 3000, 4000, 5000];
+  const yTicks = [0, 2000, 4000, 6000, 8000];
+  const pandemicLeftX = (xFor(6) + xFor(7)) / 2;
+  const pandemicRightX = (xFor(7) + xFor(8)) / 2;
 
   return (
     <section className="mt-14 border border-line bg-white/95">
@@ -189,6 +191,26 @@ export function ProductionHistorySection() {
             aria-label="Gráfico histórico de fabricação em toneladas por linha de negócio de 2006 a 2025 em biênios"
             className="h-auto w-full min-w-[640px]"
           >
+            {/* Subtle pandemic contraction band (2020-21) */}
+            <rect
+              x={pandemicLeftX}
+              y={padT}
+              width={pandemicRightX - pandemicLeftX}
+              height={plotH}
+              fill="#F1F5F9"
+            />
+            <text
+              x={xFor(7)}
+              y={padT + 14}
+              textAnchor="middle"
+              fill="#475569"
+              fontSize="9"
+              fontFamily="Space Grotesk, sans-serif"
+              fontWeight="600"
+            >
+              PANDEMIA
+            </text>
+
             {/* Horizontal grid lines */}
             {yTicks.map((tick) => {
               const y = yFor(tick);
@@ -438,9 +460,11 @@ export function ProductionHistorySection() {
               </table>
             </div>
             <div className="border-t border-line bg-surface-tech/60 px-6 py-3 text-[11px] text-ink-muted">
-              Série histórica consolidada distribuída em biênios de 2006 a 2025 (41.619 t totais).
-              Os 10 contratos detalhados abaixo (4.984,5 t e 1.032.152 H/H) compõem o recorte
-              documentado por histograma individual de obra.
+              Série histórica consolidada em biênios de 2006 a 2025 (41.619 t totais), refletindo
+              a retração operacional durante a pandemia (2020–21: 980 t) e a retomada gradual até o
+              patamar de 2.000 t por biênio (2024–25: 1.980 t). Os 10 contratos detalhados abaixo
+              (4.984,5 t e 1.032.152 H/H) compõem o recorte documentado por histograma individual de
+              obra.
             </div>
           </div>
         )}
