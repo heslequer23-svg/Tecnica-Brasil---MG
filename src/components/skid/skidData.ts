@@ -18,10 +18,11 @@ export interface SkidChapter {
   metric: string;
   href: string;
   ctaLabel: string;
-  rangeStart: number;
-  rangeEnd: number;
-  jumpProgress: number;
+  autoStart: number;
+  autoEnd: number;
 }
+
+export const SKID_CYCLE_SECONDS = 26;
 
 export const SKID_CHAPTERS: SkidChapter[] = [
   {
@@ -30,14 +31,13 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     tag: "TÉCNICA BRASIL - MG · ARAXÁ",
     title: "Solidez estrutural e rigor técnico em cada operação.",
     summary:
-      "Mais de 30 anos em caldeiraria pesada, spools, PRFV, usinagem, manutenção, automação, elétrica e civil. Role para desmontar por disciplina.",
+      "Seis engenharias integradas sob uma única gestão técnica — civil, estrutura/PRFV, spools, mecânica, automação e elétrica.",
     standard: "ASME · AWS · ABNT · NRs · +1M H/H",
     metric: "+30 ANOS · 4.984 T",
     href: "/contato",
     ctaLabel: "Solicitar Cotação",
-    rangeStart: 0.0,
-    rangeEnd: 0.14,
-    jumpProgress: 0.0,
+    autoStart: 0.68,
+    autoEnd: 0.8,
   },
   {
     id: "civil",
@@ -50,9 +50,8 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Tolerância de ancoragem",
     href: "/divisoes/civil",
     ctaLabel: "Ver unidade Civil",
-    rangeStart: 0.14,
-    rangeEnd: 0.27,
-    jumpProgress: 0.24,
+    autoStart: 0.0,
+    autoEnd: 0.11,
   },
   {
     id: "estrutura",
@@ -65,9 +64,8 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Cálculo FEA ELU / ELS",
     href: "/divisoes/industrial#catalogo-prfv",
     ctaLabel: "Ver catálogo PRFV",
-    rangeStart: 0.27,
-    rangeEnd: 0.4,
-    jumpProgress: 0.37,
+    autoStart: 0.11,
+    autoEnd: 0.22,
   },
   {
     id: "spools",
@@ -80,9 +78,8 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "4.984 t documentadas",
     href: "/divisoes/industrial",
     ctaLabel: "Ver unidade Industrial",
-    rangeStart: 0.4,
-    rangeEnd: 0.54,
-    jumpProgress: 0.5,
+    autoStart: 0.22,
+    autoEnd: 0.34,
   },
   {
     id: "mecanica",
@@ -95,9 +92,8 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Usinagem ±0,01 mm",
     href: "/divisoes/mecanica",
     ctaLabel: "Ver unidade Mecânica",
-    rangeStart: 0.54,
-    rangeEnd: 0.67,
-    jumpProgress: 0.63,
+    autoStart: 0.34,
+    autoEnd: 0.46,
   },
   {
     id: "automacao",
@@ -110,9 +106,8 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Malhas 100% testadas",
     href: "/divisoes/automacao",
     ctaLabel: "Ver unidade Automação",
-    rangeStart: 0.67,
-    rangeEnd: 0.8,
-    jumpProgress: 0.76,
+    autoStart: 0.46,
+    autoEnd: 0.57,
   },
   {
     id: "eletrica",
@@ -125,9 +120,8 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     metric: "Energização integrada",
     href: "/divisoes/eletrica",
     ctaLabel: "Ver unidade Elétrica",
-    rangeStart: 0.8,
-    rangeEnd: 0.9,
-    jumpProgress: 0.87,
+    autoStart: 0.57,
+    autoEnd: 0.68,
   },
   {
     id: "exploded",
@@ -135,21 +129,23 @@ export const SKID_CHAPTERS: SkidChapter[] = [
     tag: "ENGENHARIA INTEGRADA // 360°",
     title: "Vista Explodida do Skid Modular",
     summary:
-      "Seis divisões sob uma única gestão técnica — da fundação civil ao comissionamento eletromecânico.",
+      "Visualização das seis disciplinas separadas nos eixos ortogonais — da fundação civil ao painel CCM.",
     standard: "CONFEA 1.137/2023 · Data Book",
     metric: "Ponto único de ART",
-    href: "/contato?especialidade=" + encodeURIComponent("ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES"),
+    href:
+      "/contato?especialidade=" +
+      encodeURIComponent("ESCOPO INTEGRADO — MÚLTIPLAS ESPECIALIDADES"),
     ctaLabel: "Cotar escopo integrado",
-    rangeStart: 0.9,
-    rangeEnd: 1.01,
-    jumpProgress: 0.97,
+    autoStart: 0.8,
+    autoEnd: 1.0,
   },
 ];
 
-export function getActiveSkidChapterIndex(progress: number): number {
-  const p = Math.min(Math.max(progress, 0), 1);
-  for (let i = SKID_CHAPTERS.length - 1; i >= 0; i--) {
-    if (p >= SKID_CHAPTERS[i].rangeStart) return i;
+export function getAutoChapterIndex(progress: number): number {
+  const t = Math.min(Math.max(progress, 0), 0.9999);
+  for (let i = 0; i < SKID_CHAPTERS.length; i++) {
+    const ch = SKID_CHAPTERS[i];
+    if (t >= ch.autoStart && t < ch.autoEnd) return i;
   }
-  return 0;
+  return 7;
 }
