@@ -23,6 +23,7 @@ export function BackgroundGearWatermark() {
     lockToTargetAngle,
     isPaused,
     reducedMotion,
+    watermarkSuppressed,
     togglePause,
   } = useGear();
 
@@ -32,11 +33,11 @@ export function BackgroundGearWatermark() {
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-0 overflow-hidden transition-colors duration-300 ${
           darkSurface ? "bg-navy" : "bg-white"
-        }`}
+        } ${watermarkSuppressed ? "invisible" : "visible"}`}
       >
         <div
           className={`absolute top-1/2 left-1/2 w-[86vmin] max-w-[780px] -translate-x-1/2 -translate-y-1/2 lg:left-[68%] transition-opacity duration-300 ${
-            darkSurface ? "opacity-[0.18]" : "opacity-[0.14]"
+            watermarkSuppressed ? "opacity-0" : darkSurface ? "opacity-[0.18]" : "opacity-[0.14]"
           }`}
         >
           <GearViewport3D
@@ -49,14 +50,15 @@ export function BackgroundGearWatermark() {
             targetAngleOffset={targetAngleOffset}
             lockToTargetAngle={lockToTargetAngle}
             showHud={false}
-            isPaused={isPaused}
+            isPaused={isPaused || watermarkSuppressed}
             reducedMotion={reducedMotion}
             darkSurface={darkSurface}
+            suspended={watermarkSuppressed}
           />
         </div>
       </div>
 
-      {!reducedMotion && (
+      {!reducedMotion && !watermarkSuppressed && (
         <div className="fixed bottom-3 left-3 z-40 sm:bottom-4 sm:left-4">
           <button
             type="button"

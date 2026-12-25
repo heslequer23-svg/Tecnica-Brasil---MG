@@ -2,10 +2,29 @@
 
 import React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight, MessageSquare, FileDown } from "lucide-react";
 import { useGear } from "@/components/GearContext";
 import { assetPath } from "@/lib/assets";
 import { GroupUmbrellaSection } from "@/components/GroupUmbrellaSection";
+
+const IndustrialSkidSection = dynamic(
+  () =>
+    import("@/components/skid/IndustrialSkidSection").then(
+      (mod) => mod.IndustrialSkidSection
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <section
+        aria-label="Carregando instalação industrial interativa 3D"
+        className="flex h-[70vh] w-full items-center justify-center border-b border-white/10 bg-[#07172C] font-tech text-xs tracking-[0.14em] text-cyan-tech uppercase"
+      >
+        Inicializando Skid Modular 3D...
+      </section>
+    ),
+  }
+);
 
 const KEY_FIGURES = [
   {
@@ -155,6 +174,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Interactive 3D Industrial Process Skid — Scroll-Driven Assembly (igloo.inc style) */}
+      <IndustrialSkidSection />
 
       {/* Corporate Umbrella Group Showcase (Compact Home Grid) */}
       <GroupUmbrellaSection mode="compact" />

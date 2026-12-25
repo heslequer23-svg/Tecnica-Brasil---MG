@@ -49,6 +49,7 @@ export interface GearViewport3DProps {
   isPaused: boolean;
   reducedMotion: boolean;
   darkSurface?: boolean;
+  suspended?: boolean;
   className?: string;
 }
 
@@ -67,6 +68,7 @@ export function GearViewport3D({
   isPaused,
   reducedMotion,
   darkSurface = false,
+  suspended = false,
   className = "",
 }: GearViewport3DProps) {
   const [angleDeg, setAngleDeg] = useState(targetAngleOffset);
@@ -127,6 +129,7 @@ export function GearViewport3D({
           <WebGLErrorBoundary fallback={svgFallback}>
             <Canvas
               dpr={[1, 2]}
+              frameloop={suspended ? "never" : "always"}
               camera={{ position: [0, 0, 6.2], fov: 38 }}
               gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
               onCreated={({ gl }) => {

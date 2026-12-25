@@ -19,6 +19,7 @@ interface GearContextValue {
   hudBottomLabel?: string;
   isPaused: boolean;
   reducedMotion: boolean;
+  watermarkSuppressed: boolean;
   setGearFocus: (opts: {
     focusPart?: EmblemFocusPart;
     angleOffset?: number;
@@ -28,6 +29,7 @@ interface GearContextValue {
   }) => void;
   resetGearFocus: () => void;
   togglePause: () => void;
+  setWatermarkSuppressed: (suppressed: boolean) => void;
 }
 
 const GearContext = createContext<GearContextValue | null>(null);
@@ -62,6 +64,7 @@ export function GearProvider({ children }: { children: React.ReactNode }) {
   const [hudBottomLabel, setHudBottomLabel] = useState<string | undefined>(undefined);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [watermarkSuppressed, setWatermarkSuppressed] = useState<boolean>(false);
 
   // Reset gear angle offset subtly on route transitions so each route feels responsive
   useEffect(() => {
@@ -197,6 +200,13 @@ export function GearProvider({ children }: { children: React.ReactNode }) {
     setHudBottomLabel(undefined);
   }, []);
 
+  // Ensure watermark resumes automatically when navigating away from Home
+  useEffect(() => {
+    if (pathname !== "/") {
+      setWatermarkSuppressed(false);
+    }
+  }, [pathname]);
+
   const togglePause = useCallback(() => {
     setIsPaused((prev) => !prev);
   }, []);
@@ -218,9 +228,11 @@ export function GearProvider({ children }: { children: React.ReactNode }) {
         hudBottomLabel,
         isPaused,
         reducedMotion,
+        watermarkSuppressed,
         setGearFocus,
         resetGearFocus,
         togglePause,
+        setWatermarkSuppressed,
       }}
     >
       {children}
