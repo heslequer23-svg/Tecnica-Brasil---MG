@@ -12,7 +12,13 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { assetPath } from "@/lib/assets";
-import { ProductionHistorySection } from "@/components/ProductionHistorySection";
+
+const CONSOLIDATED_LINES = [
+  { name: "Fabricação de Spools", total: "31.050 t", share: "74,6%", accent: "bg-cyan-tech" },
+  { name: "Pré-Fabricação de Estrutura Metálica", total: "8.496 t", share: "20,4%", accent: "bg-navy" },
+  { name: "Fabricação de Equipamento de Processo", total: "1.693 t", share: "4,1%", accent: "bg-cyan-dark" },
+  { name: "Fabricação e Integração de Skids", total: "380 t", share: "0,9%", accent: "bg-slate-600" },
+];
 
 type FilterCategory = "todos" | "refinarias" | "inox-liga" | "offshore";
 
@@ -32,8 +38,8 @@ interface ProjectRecord {
 
 const PROJECTS: ProjectRecord[] = [
   {
-    project: "Consórcio SPS — TECAB",
-    unit: "Terminal de Cabiúnas",
+    project: "Terminal de Processamento de Óleo e Gás",
+    unit: "Setor Óleo e Gás · Contrato 01",
     location: "Macaé - RJ",
     category: ["refinarias", "inox-liga", "offshore"],
     tonnage: "1.967,0 t",
@@ -46,8 +52,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação de spools industriais de grande porte, montagem de tubulações e soldagem qualificada em pipe shop.",
   },
   {
-    project: "Consórcio CTT — Tomé / Technip",
-    unit: "RPBC — Refinaria Presidente Bernardes",
+    project: "Unidade de Refino — Spools Multiligas",
+    unit: "Setor Refino · Contrato 02",
     location: "Cubatão - SP",
     category: ["refinarias", "inox-liga"],
     tonnage: "1.000,0 t",
@@ -60,8 +66,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação de spools em múltiplas ligas metálicas de alta criticidade com controle dimensional e rastreabilidade integral.",
   },
   {
-    project: "Construcap — REGAP",
-    unit: "Refinaria Gabriel Passos",
+    project: "Unidade de Refino — Múltiplas Ligas",
+    unit: "Setor Refino · Contrato 03",
     location: "Betim - MG",
     category: ["refinarias", "inox-liga"],
     tonnage: "732,6 t",
@@ -74,8 +80,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação de spools em aço carbono, liga e inox para unidade de refino em Minas Gerais sob inspeção normativa severa.",
   },
   {
-    project: "Jaraguá Equipamentos — COMPERJ",
-    unit: "Complexo Petroquímico",
+    project: "Complexo Petroquímico — Pipe Shop Pesado",
+    unit: "Setor Petroquímico · Contrato 04",
     location: "Itaboraí - RJ",
     category: ["refinarias"],
     tonnage: "360,0 t",
@@ -88,8 +94,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação em pipe shop de conjuntos tubulares pesados em aço carbono com movimentação e soldagem qualificada.",
   },
   {
-    project: "Schahin — UTGCA",
-    unit: "Unidade de Tratamento de Gás",
+    project: "Unidade de Tratamento de Gás Natural",
+    unit: "Setor Gás Natural · Contrato 05",
     location: "Caraguatatuba - SP",
     category: ["refinarias", "inox-liga", "offshore"],
     tonnage: "298,0 t",
@@ -102,8 +108,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação de spools para planta de processamento de gás natural com rastreabilidade de juntas e soldagem especial.",
   },
   {
-    project: "Estaleiro BRASA",
-    unit: "Complexo Naval & Offshore",
+    project: "Módulos Navais e Offshore",
+    unit: "Setor Naval & Offshore · Contrato 06",
     location: "Niterói - RJ",
     category: ["offshore"],
     tonnage: "210,5 t",
@@ -116,8 +122,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação de tubulações e spools em aço carbono para módulos offshore e indústria naval pesada.",
   },
   {
-    project: "Potencial C5+ — REVAP",
-    unit: "Refinaria Henrique Lage",
+    project: "Unidade de Refino — Expansão de Processo",
+    unit: "Setor Refino · Contrato 07",
     location: "São José dos Campos - SP",
     category: ["refinarias"],
     tonnage: "200,0 t",
@@ -127,11 +133,11 @@ const PROJECTS: ProjectRecord[] = [
     materials: "Aço Carbono (200 t)",
     inspectionClass: "Classe 02",
     scope:
-      "Fabricação de spools industriais para unidade C5+ com preparação, montagem, soldagem e expedição controlada.",
+      "Fabricação de spools industriais para unidade de processo com preparação, montagem, soldagem e expedição controlada.",
   },
   {
-    project: "Engecampo",
-    unit: "Implantação Industrial",
+    project: "Implantação Industrial em Regime Acelerado",
+    unit: "Setor Offshore & Industrial · Contrato 08",
     location: "Brasil",
     category: ["offshore"],
     tonnage: "120,0 t",
@@ -144,8 +150,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação de spools de aço carbono em regime acelerado de 594 horas com equipe dedicada de preparação e solda.",
   },
   {
-    project: "Jaraguá — Onerosa",
-    unit: "Pipe Shop Industrial",
+    project: "Pipe Shop Industrial — Prazo Concentrado",
+    unit: "Setor Offshore & Óleo e Gás · Contrato 09",
     location: "Brasil",
     category: ["offshore"],
     tonnage: "56,1 t",
@@ -158,8 +164,8 @@ const PROJECTS: ProjectRecord[] = [
       "Fabricação técnica de spools em prazo concentrado (270 horas) com alta produtividade de soldagem em oficina.",
   },
   {
-    project: "Potencial — Parada REVAP",
-    unit: "Refinaria Henrique Lage",
+    project: "Parada Programada de Unidade de Refino",
+    unit: "Setor Refino (Parada) · Contrato 10",
     location: "São José dos Campos - SP",
     category: ["refinarias", "inox-liga"],
     tonnage: "40,3 t",
@@ -169,7 +175,7 @@ const PROJECTS: ProjectRecord[] = [
     materials: "Aço Carbono (37,3 t) · Aço Liga (3,0 t)",
     inspectionClass: "Classes 02 e 04",
     scope:
-      "Fabricação dedicada para janela crítica de parada programada de refinaria com atendimento em aço carbono e aço liga.",
+      "Fabricação dedicada para janela crítica de parada programada de unidade de refino com atendimento em aço carbono e aço liga.",
   },
 ];
 
@@ -181,39 +187,45 @@ const FIELD_PHOTOS = [
     src: "/media/obras/obra-01-torre-processo.jpg",
   },
   {
-    title: "Rastreabilidade de juntas soldadas — Linha CC-10303-003",
-    caption:
-      "Manifold de processo com marcação técnica de juntas, válvulas industriais e estrutura metálica de suporte.",
-    src: "/media/obras/obra-02-manifold-juntas.jpg",
-  },
-  {
-    title: "Controle de solda em tubulação — Vaso V-30602 A",
-    caption:
-      "Identificação direta em campo de juntas soldadas junto a vaso vertical pressurizado e plataformas metálicas de inspeção.",
-    src: "/media/obras/obra-03-vaso-junta-21.jpg",
-  },
-  {
-    title: "Montagem eletromecânica e suportação — Linha CC-10251-001",
-    caption:
-      "Instalação de tubulação vertical e suportes estruturais sob plataforma de grade metálica com acesso normativo.",
-    src: "/media/obras/obra-04-plataforma-tubulacao.jpg",
-  },
-  {
-    title: "Levantamento e inspeção dimensional em campo",
-    caption:
-      "Verificação metrológica em campo junto a válvulas flangeadas e vaso de processo durante operação no Consórcio SPS.",
-    src: "/media/obras/obra-05-inspecao-dimensional.jpg",
-  },
-  {
     title: "Tanque industrial em PRFV — Teto cônico nervurado (vista aérea)",
     caption:
       "Fabricação sob medida de tanque industrial de grande porte em PRFV (fibra de vidro) com nervuras estruturais radiais, domo central e bocais flangeados.",
     src: "/media/prfv/tanque-prfv-vista-aerea.jpg",
   },
   {
+    title: "Rastreabilidade de juntas soldadas em manifold",
+    caption:
+      "Manifold de processo com válvulas industriais, estrutura metálica de suporte e TAGs removidos (imagem institucional tratada).",
+    src: "/media/obras/obra-02-manifold-juntas.jpg",
+  },
+  {
+    title: "Controle de solda em tubulação junto a vaso vertical",
+    caption:
+      "Inspeção de junta soldada junto a vaso vertical pressurizado e plataformas metálicas de acesso com TAGs removidos (imagem institucional tratada).",
+    src: "/media/obras/obra-03-vaso-junta-21.jpg",
+  },
+  {
+    title: "Montagem eletromecânica e suportação sob plataforma",
+    caption:
+      "Instalação de tubulação vertical e suportes estruturais sob plataforma de grade metálica com acesso normativo (imagem institucional tratada).",
+    src: "/media/obras/obra-04-plataforma-tubulacao.jpg",
+  },
+  {
+    title: "Levantamento e inspeção dimensional em campo",
+    caption:
+      "Verificação metrológica junto a válvulas flangeadas e vaso de processo com equipe uniformizada e EPIs (imagem institucional tratada).",
+    src: "/media/obras/obra-05-inspecao-dimensional.jpg",
+  },
+  {
+    title: "Linhas aéreas de processo com jaquetamento térmico em alumínio",
+    caption:
+      "Tubulações curvas de grande porte integradas a pipe rack misto em aço e concreto, com isolamento térmico acabado em chapa de alumínio.",
+    src: "/media/obras/obra-06-tubulacao-isolamento.jpg",
+  },
+  {
     title: "Equipamento em PRFV de grande porte — Costado e bocais",
     caption:
-      "Tanque industrial em PRFV com acabamento em gelcoat, alta resistência química e movimentação em pátio para plantas industriais severas.",
+      "Tanque industrial em PRFV com acabamento em gelcoat, bocais laminados sob medida e equipe em operação de pátio (imagem institucional tratada).",
     src: "/media/prfv/tanque-prfv-costado-nervuras.jpg",
   },
 ];
@@ -290,8 +302,38 @@ export default function ObrasPage() {
           })}
         </div>
 
-        {/* Consolidated Historical Production Chart & Table (2006-2015) */}
-        <ProductionHistorySection />
+        {/* Consolidated 20-year Production Summary (Numeric Only — Option A, no chart) */}
+        <section className="mt-10 border border-line bg-white/95">
+          <div className="flex flex-col justify-between gap-3 border-b border-line bg-surface-tech px-6 py-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
+                Produção Acumulada · 2006 a 2025 (20 Anos)
+              </span>
+              <h2 className="mt-1 font-display text-lg font-extrabold text-navy uppercase sm:text-xl">
+                Resumo consolidado por linha de negócio
+              </h2>
+            </div>
+            <div className="font-display text-2xl font-extrabold text-navy">
+              41.619 t <span className="font-tech text-xs font-semibold text-ink-muted uppercase">totais</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+            {CONSOLIDATED_LINES.map((line) => (
+              <div key={line.name} className="p-5">
+                <div className="flex items-center justify-between">
+                  <span className={`inline-block h-2 w-2 ${line.accent}`} aria-hidden="true" />
+                  <span className="font-tech text-[11px] font-semibold text-cyan-dark">
+                    {line.share}
+                  </span>
+                </div>
+                <div className="mt-2 font-display text-xl font-extrabold text-navy">
+                  {line.total}
+                </div>
+                <div className="mt-1 text-xs text-ink-muted">{line.name}</div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Filterable Project Matrix */}
         <div className="mt-14">
@@ -441,7 +483,8 @@ export default function ObrasPage() {
             </div>
             <p className="mt-1 text-sm text-ink-muted">
               Precisa de fabricação de spools, caldeiraria pesada ou mobilização para parada?
-              Envie seu escopo para nossa equipe.
+              Portfólio detalhado, atestados de capacidade técnica e Data Books referenciais
+              disponíveis mediante solicitação e validação comercial.
             </p>
           </div>
           <Link

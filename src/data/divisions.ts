@@ -102,17 +102,17 @@ export const DIVISIONS: DivisionData[] = [
       {
         title: "Costado Monolítico e Acabamento em Gelcoat Industrial",
         caption:
-          "Estrutura monolítica em compósito PRFV com alta resistência química e mecânica, bocais laterais e superiores laminados sob medida para plantas químicas e de fertilizantes.",
+          "Estrutura monolítica em compósito PRFV com alta resistência química e mecânica, bocais laterais e superiores laminados sob medida para plantas químicas e de fertilizantes (imagem institucional tratada).",
         image: "/media/prfv/tanque-prfv-costado-nervuras.jpg",
-        alt: "Vista lateral próxima de tanque industrial em PRFV azul destacando costado monolítico, teto nervurado e bocais flangeados",
+        alt: "Tanque industrial em PRFV azul com costado monolítico, teto nervurado e equipe uniformizada com capacetes e EPIs em pátio",
         orientation: "landscape",
       },
       {
-        title: "Fabricação em Pátio e Movimentação com Guindastes em Tandem",
+        title: "Linhas Aéreas de Processo com Jaquetamento em Alumínio",
         caption:
-          "Base circular de moldagem e operação sincronizada de içamento e movimentação em pátio industrial para tanques e equipamentos em PRFV de grande porte.",
-        image: "/media/prfv/tanque-prfv-icamento-tandem.jpg",
-        alt: "Movimentação em tandem de tanque industrial em PRFV sobre base circular de fabricação utilizando dois guindastes",
+          "Tubulações curvas de grande porte integradas a pipe rack misto em aço e concreto, com isolamento térmico acabado em chapa de alumínio.",
+        image: "/media/obras/obra-06-tubulacao-isolamento.jpg",
+        alt: "Tubulações aéreas curvas de grande diâmetro com isolamento térmico e jaquetamento em alumínio sobre pipe rack industrial",
         orientation: "landscape",
       },
     ],
@@ -190,7 +190,7 @@ export const DIVISIONS: DivisionData[] = [
       "Mais de 4.984 toneladas de spools documentados em grandes contratos",
       "Qualificação de soldagem, brasagem e fusão plástica atualizada para ASME Seção IX (ed. 2025)",
       "Memórias de cálculo estrutural FEA, quadro de cargas nas bases e emissão de ART",
-      "Experiência comprovada em refinarias (REGAP, RPBC, REVAP) e terminais (TECAB)",
+      "Experiência comprovada em refinarias, terminais de óleo e gás, unidades petroquímicas e estaleiros",
     ],
     featuredMetric: {
       value: "4.984 t",
@@ -205,23 +205,25 @@ export const DIVISIONS: DivisionData[] = [
     tagline: "Paradas programadas, manutenção preventiva, preditiva e disponibilidade de ativos",
     summary:
       "Especializada em garantir a continuidade operacional de grandes plantas industriais. Mobilizamos equipes multidisciplinares qualificadas para paradas gerais programadas, intervenções críticas de caldeiras, vasos, tubulações e equipamentos rotativos.",
-    heroImage: "/media/obras/obra-05-inspecao-dimensional.jpg",
-    heroImageAlt: "Inspeção dimensional e manutenção técnica em tubulações industriais",
+    heroImage: "/media/divisoes/manutencao-inspecao-campo.jpg",
+    heroImageAlt:
+      "Inspetor de manutenção com uniforme azul-marinho Técnica Brasil - MG, capacete branco com jugular, óculos e luvas de proteção realizando conferência dimensional em tubulação flangeada",
+    heroImagePosition: "top",
     fieldGallery: [
       {
         title: "Ajuste de Folga Radial em Rolamentos e Mancais",
         caption:
-          "Conferência rigorosa de folga interna com calibre de lâminas na montagem de conjuntos rotativos durante intervenções e paradas programadas.",
+          "Conferência rigorosa de folga interna com calibre de lâminas na montagem de conjuntos rotativos durante intervenções e paradas programadas (imagem ilustrativa institucional).",
         image: "/media/divisoes/mecanica-inspecao-rolamento-mancal.jpg",
-        alt: "Inspeção de folga radial em rolamento autocompensador de rolos montado em mancal industrial",
-        orientation: "portrait",
+        alt: "Inspeção de folga radial em rolamento autocompensador de rolos montado em mancal azul-marinho com mãos protegidas por luvas",
+        orientation: "landscape",
       },
       {
         title: "Inspeção Dimensional em Tubulações Industriais",
         caption:
-          "Controle geométrico e acompanhamento em campo para garantir integridade e montagem sem retrabalho nas janelas de parada.",
-        image: "/media/obras/obra-05-inspecao-dimensional.jpg",
-        alt: "Inspeção dimensional em tubulações industriais em campo",
+          "Controle geométrico em campo com esquadro, trena e EPIs completos para montagem sem retrabalho nas janelas de parada (imagem ilustrativa institucional).",
+        image: "/media/divisoes/manutencao-inspecao-campo.jpg",
+        alt: "Inspetor uniformizado com luvas de proteção e capacete verificando spool flangeado com esquadro combinado e trena",
         orientation: "landscape",
       },
     ],
@@ -254,7 +256,7 @@ export const DIVISIONS: DivisionData[] = [
       },
     ],
     deliverables: [
-      "Atuação comprovada em paradas de refinarias como REVAP e REGAP",
+      "Atuação comprovada em paradas programadas de refinarias e plantas industriais de grande porte",
       "Mobilização rápida com controle rigoroso de segurança e APR",
       "Foco na redução do tempo de indisponibilidade dos equipamentos",
     ],
@@ -278,18 +280,18 @@ export const DIVISIONS: DivisionData[] = [
       {
         title: "Usinagem Pesada em Mandrilhadora / Fresadora de Grande Porte",
         caption:
-          "Faceamento e usinagem de precisão de bases e conjuntos estruturais pesados em oficina mecânica com controle dimensional rastreado.",
+          "Faceamento e usinagem de precisão de bases e conjuntos estruturais pesados em oficina mecânica com controle dimensional rastreado (imagem ilustrativa institucional).",
         image: "/media/divisoes/mecanica-mandrilhadora-pesada.jpg",
-        alt: "Mandrilhadora e fresadora pesada usinando base metálica industrial em oficina",
-        orientation: "portrait",
+        alt: "Mandrilhadora e fresadora pesada CNC usinando base metálica industrial em oficina moderna",
+        orientation: "landscape",
       },
       {
         title: "Montagem de Rolamentos e Verificação de Folga em Mancais",
         caption:
-          "Instalação de rolamentos autocompensadores de rolos com medição de folga radial por calibre de lâminas e alinhamento de conjuntos rotativos.",
+          "Instalação de rolamentos autocompensadores de rolos com medição de folga radial por calibre de lâminas e alinhamento de conjuntos rotativos (imagem ilustrativa institucional).",
         image: "/media/divisoes/mecanica-inspecao-rolamento-mancal.jpg",
-        alt: "Verificação de folga radial em rolamento de rolos montado em mancal azul industrial",
-        orientation: "portrait",
+        alt: "Verificação de folga radial em rolamento de rolos montado em mancal bipartido azul-marinho com mãos enluvadas",
+        orientation: "landscape",
       },
     ],
     cnaes: [
@@ -339,7 +341,8 @@ export const DIVISIONS: DivisionData[] = [
     summary:
       "Engenharia elétrica aplicada a ambientes industriais de média e baixa tensão. Executamos infraestrutura de cabos, montagem de painéis, interligação de motores, iluminação fabril e manutenção elétrica corretiva e preventiva.",
     heroImage: "/media/divisoes/eletrica-inspecao-painel.jpg",
-    heroImageAlt: "Engenheiro eletricista realizando medição técnica em painel elétrico industrial com EPIs e multímetro",
+    heroImageAlt:
+      "Engenheiro eletricista com uniforme azul-marinho NR-10 da Técnica Brasil - MG, capacete branco com jugular, óculos e luvas isolantes realizando medição em painel elétrico industrial",
     heroImagePosition: "top",
     officialLogo: "/media/logo-engenharia-eletrica.jpg",
     cnaes: [
@@ -389,7 +392,8 @@ export const DIVISIONS: DivisionData[] = [
     summary:
       "Unidade voltada à modernização e confiabilidade de processos industriais, atuando na montagem de instrumentação de campo, interligação de válvulas e sensores, painéis de comando e comissionamento de malhas automatizadas.",
     heroImage: "/media/divisoes/automacao-scada-cip.jpg",
-    heroImageAlt: "Tela de sistema supervisório SCADA Central CIP-2 com rotas automatizadas, tanques, válvulas e instrumentos de processo em tempo real",
+    heroImageAlt:
+      "Ilustração técnica em alta definição do sistema supervisório SCADA Central CIP-2 com rotas automatizadas, tanques, válvulas, bombas e transmissores de processo",
     heroImageFit: "contain",
     fieldGallery: [
       {

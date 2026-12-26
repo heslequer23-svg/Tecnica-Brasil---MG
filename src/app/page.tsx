@@ -46,22 +46,22 @@ const KEY_FIGURES = [
 
 const FEATURED_WORKS = [
   {
-    name: "Consórcio SPS — TECAB",
-    location: "Terminal de Cabiúnas · Macaé - RJ",
+    name: "Terminal de Óleo e Gás",
+    location: "Setor Óleo e Gás · Macaé - RJ",
     metric: "1.967 t · 398.257 H/H · 282 prof.",
     image: "/media/obras/obra-01-torre-processo.jpg",
   },
   {
-    name: "Construcap — REGAP",
-    location: "Refinaria Gabriel Passos · Betim - MG",
+    name: "Unidade de Refino — Multiligas",
+    location: "Setor Refino · Betim - MG",
     metric: "732,6 t · 165.675 H/H · 104 prof.",
     image: "/media/obras/obra-03-vaso-junta-21.jpg",
   },
   {
-    name: "Consórcio CTT — RPBC",
-    location: "Tomé / Technip · Cubatão - SP",
+    name: "Unidade de Refino — Spools Críticos",
+    location: "Setor Refino · Cubatão - SP",
     metric: "1.000 t · 212.723 H/H · 112 prof.",
-    image: "/media/obras/obra-05-inspecao-dimensional.jpg",
+    image: "/media/obras/obra-06-tubulacao-isolamento.jpg",
   },
 ];
 
