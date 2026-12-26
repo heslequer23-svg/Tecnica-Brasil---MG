@@ -46,22 +46,22 @@ const KEY_FIGURES = [
 
 const FEATURED_WORKS = [
   {
+    code: "CONTRATO 01 · ÓLEO E GÁS",
     name: "Terminal de Óleo e Gás",
-    location: "Setor Óleo e Gás · Macaé - RJ",
+    location: "Macaé - RJ",
     metric: "1.967 t · 398.257 H/H · 282 prof.",
-    image: "/media/obras/obra-01-torre-processo.jpg",
   },
   {
+    code: "CONTRATO 02 · REFINO",
     name: "Unidade de Refino — Multiligas",
-    location: "Setor Refino · Betim - MG",
+    location: "Betim - MG",
     metric: "732,6 t · 165.675 H/H · 104 prof.",
-    image: "/media/obras/obra-03-vaso-junta-21.jpg",
   },
   {
+    code: "CONTRATO 03 · REFINO",
     name: "Unidade de Refino — Spools Críticos",
-    location: "Setor Refino · Cubatão - SP",
+    location: "Cubatão - SP",
     metric: "1.000 t · 212.723 H/H · 112 prof.",
-    image: "/media/obras/obra-06-tubulacao-isolamento.jpg",
   },
 ];
 
@@ -197,7 +197,7 @@ export default function HomePage() {
               href="/obras"
               className="inline-flex items-center gap-1.5 font-tech text-xs font-semibold text-navy uppercase hover:text-cyan-dark"
             >
-              <span>Ver todas as 10 obras e galeria</span>
+              <span>Ver todos os 10 contratos</span>
               <ArrowUpRight strokeWidth={1.5} className="h-4 w-4 text-cyan-tech" />
             </Link>
           </div>
@@ -207,25 +207,19 @@ export default function HomePage() {
               <Link
                 key={work.name}
                 href="/obras"
-                className="group flex flex-col border border-line bg-white/95 transition-colors hover:border-navy"
+                className="group flex flex-col justify-between border border-line border-t-2 border-t-cyan-tech bg-white/95 p-6 transition-colors hover:border-navy"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-navy-deep">
-                  <img
-                    src={assetPath(work.image)}
-                    alt={work.name}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+                <div>
+                  <span className="font-tech text-[11px] font-semibold tracking-[0.1em] text-cyan-dark uppercase">
+                    {work.code}
+                  </span>
+                  <h3 className="mt-2 font-display text-base font-extrabold text-navy uppercase group-hover:text-cyan-dark">
+                    {work.name}
+                  </h3>
+                  <p className="mt-1 text-xs text-ink-muted">{work.location}</p>
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <h3 className="font-display text-base font-extrabold text-navy uppercase group-hover:text-cyan-dark">
-                      {work.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-ink-muted">{work.location}</p>
-                  </div>
-                  <div className="mt-4 border-t border-line pt-3 font-tech text-xs font-semibold text-navy">
-                    {work.metric}
-                  </div>
+                <div className="mt-5 border-t border-line pt-3 font-tech text-xs font-semibold text-navy">
+                  {work.metric}
                 </div>
               </Link>
             ))}

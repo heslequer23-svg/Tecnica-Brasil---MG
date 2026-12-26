@@ -87,35 +87,9 @@ export const DIVISIONS: DivisionData[] = [
       "Caldeiraria pesada, PRFV e PEAD, fabricação de spools, cálculo estrutural FEA e retrofit industrial",
     summary:
       "Unidade voltada à fabricação industrial pesada, compósitos em PRFV e engenharia estrutural sob encomenda — do projeto à operação. Operamos pipe shops de alta capacidade para spools em aço carbono, aço liga, inox e PEAD, além de vasos, tanques, filtros, lavadores, trocadores e estruturas metálicas ou em PRFV sob ASME Seção IX (ed. 2025).",
-    heroImage: "/media/obras/obra-01-torre-processo.jpg",
-    heroImageAlt: "Torre de processo e estruturas industriais em planta pesada",
+    heroImage: "/media/fachada-industrial.jpg",
+    heroImageAlt: "Fachada industrial da Técnica Brasil - MG com identidade visual oficial",
     officialLogo: "/media/logo-engenharia-industrial.jpg",
-    fieldGallery: [
-      {
-        title: "Tanque Industrial em PRFV — Vista Aérea de Teto Nervurado",
-        caption:
-          "Fabricação em PRFV (fibra de vidro) de grande diâmetro com teto cônico estrutural de nervuras radiais, domo central e bocais flangeados sob ASME RTP-1 / ABNT NBR 15708.",
-        image: "/media/prfv/tanque-prfv-vista-aerea.jpg",
-        alt: "Vista aérea superior de tanque industrial azul em PRFV com nervuras estruturais radiais no teto cônico e bocais flangeados",
-        orientation: "landscape",
-      },
-      {
-        title: "Costado Monolítico e Acabamento em Gelcoat Industrial",
-        caption:
-          "Estrutura monolítica em compósito PRFV com alta resistência química e mecânica, bocais laterais e superiores laminados sob medida para plantas químicas e de fertilizantes (imagem institucional tratada).",
-        image: "/media/prfv/tanque-prfv-costado-nervuras.jpg",
-        alt: "Tanque industrial em PRFV azul com costado monolítico, teto nervurado e equipe uniformizada com capacetes e EPIs em pátio",
-        orientation: "landscape",
-      },
-      {
-        title: "Linhas Aéreas de Processo com Jaquetamento em Alumínio",
-        caption:
-          "Tubulações curvas de grande porte integradas a pipe rack misto em aço e concreto, com isolamento térmico acabado em chapa de alumínio.",
-        image: "/media/obras/obra-06-tubulacao-isolamento.jpg",
-        alt: "Tubulações aéreas curvas de grande diâmetro com isolamento térmico e jaquetamento em alumínio sobre pipe rack industrial",
-        orientation: "landscape",
-      },
-    ],
     cnaes: [
       "25.13-6-00 — Fabricação de obras de caldeiraria pesada",
       "33.11-2-00 — Manutenção e reparação de tanques, reservatórios metálicos e caldeiras",
@@ -273,18 +247,10 @@ export const DIVISIONS: DivisionData[] = [
     tagline: "Usinagem de precisão, tornearia, soldagem especial e montagens mecânicas",
     summary:
       "Divisão focada em fabricação e recuperação dimensional de peças mecânicas complexas, usinagem pesada, tratamento superficial de metais, alinhamento de conjuntos motrizes e montagem de equipamentos industriais.",
-    heroImage: "/media/obras/obra-03-vaso-junta-21.jpg",
-    heroImageAlt: "Soldagem e controle de junta em tubulação industrial junto a vaso de pressão",
+    heroImage: "/media/divisoes/mecanica-mandrilhadora-pesada.jpg",
+    heroImageAlt: "Mandrilhadora e fresadora pesada CNC usinando base metálica industrial em oficina moderna",
     officialLogo: "/media/logo-engenharia-mecanica.jpg",
     fieldGallery: [
-      {
-        title: "Usinagem Pesada em Mandrilhadora / Fresadora de Grande Porte",
-        caption:
-          "Faceamento e usinagem de precisão de bases e conjuntos estruturais pesados em oficina mecânica com controle dimensional rastreado (imagem ilustrativa institucional).",
-        image: "/media/divisoes/mecanica-mandrilhadora-pesada.jpg",
-        alt: "Mandrilhadora e fresadora pesada CNC usinando base metálica industrial em oficina moderna",
-        orientation: "landscape",
-      },
       {
         title: "Montagem de Rolamentos e Verificação de Folga em Mancais",
         caption:
@@ -395,16 +361,6 @@ export const DIVISIONS: DivisionData[] = [
     heroImageAlt:
       "Ilustração técnica em alta definição do sistema supervisório SCADA Central CIP-2 com rotas automatizadas, tanques, válvulas, bombas e transmissores de processo",
     heroImageFit: "contain",
-    fieldGallery: [
-      {
-        title: "Instrumentação de Campo e Manifolds de Processo",
-        caption:
-          "Montagem de transmissores, válvulas de controle, tubing em aço inox e interligação completa de linhas industriais.",
-        image: "/media/obras/obra-02-manifold-juntas.jpg",
-        alt: "Manifold industrial com válvulas e linhas de processo",
-        orientation: "landscape",
-      },
-    ],
     cnaes: [
       "43.21-5-00 — Instalação e manutenção elétrica",
       "33.21-0-00 — Instalação de máquinas e equipamentos industriais",

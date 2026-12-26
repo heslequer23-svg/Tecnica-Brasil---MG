@@ -1,17 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   FileSpreadsheet,
   Users,
   Scale,
   Clock,
-  Maximize2,
-  X,
   ArrowRight,
 } from "lucide-react";
-import { assetPath } from "@/lib/assets";
 
 const CONSOLIDATED_LINES = [
   { name: "Fabricação de Spools", total: "31.050 t", share: "74,6%", accent: "bg-cyan-tech" },
@@ -179,57 +176,6 @@ const PROJECTS: ProjectRecord[] = [
   },
 ];
 
-const FIELD_PHOTOS = [
-  {
-    title: "Torre de processo, forno e piperack industrial",
-    caption:
-      "Vista geral de unidade petroquímica pesada com torre vertical, plataformas de acesso, içamento por guindaste e linhas de interligação.",
-    src: "/media/obras/obra-01-torre-processo.jpg",
-  },
-  {
-    title: "Tanque industrial em PRFV — Teto cônico nervurado (vista aérea)",
-    caption:
-      "Fabricação sob medida de tanque industrial de grande porte em PRFV (fibra de vidro) com nervuras estruturais radiais, domo central e bocais flangeados.",
-    src: "/media/prfv/tanque-prfv-vista-aerea.jpg",
-  },
-  {
-    title: "Rastreabilidade de juntas soldadas em manifold",
-    caption:
-      "Manifold de processo com válvulas industriais, estrutura metálica de suporte e TAGs removidos (imagem institucional tratada).",
-    src: "/media/obras/obra-02-manifold-juntas.jpg",
-  },
-  {
-    title: "Controle de solda em tubulação junto a vaso vertical",
-    caption:
-      "Inspeção de junta soldada junto a vaso vertical pressurizado e plataformas metálicas de acesso com TAGs removidos (imagem institucional tratada).",
-    src: "/media/obras/obra-03-vaso-junta-21.jpg",
-  },
-  {
-    title: "Montagem eletromecânica e suportação sob plataforma",
-    caption:
-      "Instalação de tubulação vertical e suportes estruturais sob plataforma de grade metálica com acesso normativo (imagem institucional tratada).",
-    src: "/media/obras/obra-04-plataforma-tubulacao.jpg",
-  },
-  {
-    title: "Levantamento e inspeção dimensional em campo",
-    caption:
-      "Verificação metrológica junto a válvulas flangeadas e vaso de processo com equipe uniformizada e EPIs (imagem institucional tratada).",
-    src: "/media/obras/obra-05-inspecao-dimensional.jpg",
-  },
-  {
-    title: "Linhas aéreas de processo com jaquetamento térmico em alumínio",
-    caption:
-      "Tubulações curvas de grande porte integradas a pipe rack misto em aço e concreto, com isolamento térmico acabado em chapa de alumínio.",
-    src: "/media/obras/obra-06-tubulacao-isolamento.jpg",
-  },
-  {
-    title: "Equipamento em PRFV de grande porte — Costado e bocais",
-    caption:
-      "Tanque industrial em PRFV com acabamento em gelcoat, bocais laminados sob medida e equipe em operação de pátio (imagem institucional tratada).",
-    src: "/media/prfv/tanque-prfv-costado-nervuras.jpg",
-  },
-];
-
 const CONSOLIDATED_KPIS = [
   { value: "4.984,5 t", label: "Em spools fabricados", icon: Scale },
   { value: "1.032.152", label: "Homens-Hora (H/H) executados", icon: Clock },
@@ -246,21 +192,6 @@ const FILTERS: { id: FilterCategory; label: string }[] = [
 
 export default function ObrasPage() {
   const [filter, setFilter] = useState<FilterCategory>("todos");
-  const [lightboxPhoto, setLightboxPhoto] = useState<(typeof FIELD_PHOTOS)[number] | null>(null);
-  const closeLightboxRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    if (!lightboxPhoto) return;
-    closeLightboxRef.current?.focus();
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightboxPhoto(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxPhoto]);
 
   const visibleProjects =
     filter === "todos" ? PROJECTS : PROJECTS.filter((p) => p.category.includes(filter));
@@ -280,8 +211,8 @@ export default function ObrasPage() {
 
           <div className="lg:col-span-5">
             <p className="text-sm leading-relaxed text-ink-muted">
-              Indicadores consolidados diretamente dos histogramas de mão de obra e registros reais
-              de campo em refinarias, terminais, unidades de gás e estaleiros.
+              Indicadores consolidados diretamente dos histogramas de mão de obra em refinarias,
+              terminais, unidades de gás e estaleiros — preservando sigilo contratual (NDA).
             </p>
           </div>
         </div>
@@ -423,58 +354,6 @@ export default function ObrasPage() {
           </div>
         </div>
 
-        {/* Real Field Photography Gallery */}
-        <div className="mt-16">
-          <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-end">
-            <div>
-              <span className="font-tech text-xs font-semibold tracking-[0.14em] text-cyan-dark uppercase">
-                Registros Reais de Campo
-              </span>
-              <h2 className="mt-1.5 font-display text-2xl font-extrabold text-navy uppercase">
-                Galeria de execução e inspeção
-              </h2>
-            </div>
-            <p className="max-w-sm text-xs text-ink-muted">
-              Clique em qualquer fotografia para ampliar e inspecionar os detalhes em campo.
-            </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FIELD_PHOTOS.map((photo, idx) => (
-              <button
-                key={photo.src}
-                type="button"
-                onClick={() => setLightboxPhoto(photo)}
-                className={`group flex flex-col border border-line bg-white/95 text-left transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-cyan-tech ${
-                  idx === 0 ? "sm:col-span-2 lg:col-span-2" : ""
-                }`}
-              >
-                <div
-                  className={`relative w-full overflow-hidden bg-navy-deep ${
-                    idx === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
-                  }`}
-                >
-                  <img
-                    src={assetPath(photo.src)}
-                    alt={photo.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-navy/85 text-white transition-colors group-hover:text-cyan-tech">
-                    <Maximize2 strokeWidth={1.5} className="h-3.5 w-3.5" />
-                  </div>
-                </div>
-
-                <div className="flex-1 p-5">
-                  <h3 className="font-display text-sm font-extrabold text-navy uppercase">
-                    {photo.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">{photo.caption}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Bottom CTA */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border border-line bg-white/95 p-6 sm:flex-row sm:items-center">
           <div>
@@ -496,47 +375,6 @@ export default function ObrasPage() {
           </Link>
         </div>
       </div>
-
-      {/* Clean Lightbox */}
-      {lightboxPhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxPhoto.title}
-          onClick={() => setLightboxPhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/92 p-4 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl border border-white/20 bg-navy-deep"
-          >
-            <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
-              <div className="font-tech text-xs font-semibold text-white uppercase">
-                {lightboxPhoto.title}
-              </div>
-              <button
-                ref={closeLightboxRef}
-                type="button"
-                onClick={() => setLightboxPhoto(null)}
-                className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white hover:border-cyan-tech hover:text-cyan-tech focus-visible:outline-2 focus-visible:outline-cyan-tech"
-                aria-label="Fechar ampliação"
-              >
-                <X strokeWidth={1.5} className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="bg-navy-deep">
-              <img
-                src={assetPath(lightboxPhoto.src)}
-                alt={lightboxPhoto.title}
-                className="max-h-[72vh] w-full object-contain"
-              />
-            </div>
-            <div className="border-t border-white/15 px-5 py-3.5 text-xs text-slate-300">
-              {lightboxPhoto.caption}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
